@@ -9,7 +9,8 @@ export default defineConfig({
     name: "tampiloka-web",
     domains: ["tampiloka.site"],
     entrypoint: "vinext/server/fetch-handler",
-    compatibilityDate: "2026-11-21",
+    // Keep the production date supported by the pinned Vite/Miniflare runtime.
+    compatibilityDate: "2026-09-30",
     compatibilityFlags: ["nodejs_compat"],
     assets: {
       htmlHandling: "none",

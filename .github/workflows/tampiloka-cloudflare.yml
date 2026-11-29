@@ -65,6 +65,31 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build Worker
         run: pnpm --filter "${{ matrix.package }}" run build:cloudflare
+      - name: Verify Tampiloka in the local Workers runtime
+        if: matrix.app == 'tampiloka'
+        working-directory: apps/tampiloka
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/workers-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/workers-preview.log"' EXIT
+          for attempt in {1..30}; do
+            if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
+            if curl --silent --max-time 10 --output "$RUNNER_TEMP/worker-pricing.html" --write-out "%{http_code}" 'http://127.0.0.1:4173/paket?family=cafe&billing=annual' > "$RUNNER_TEMP/worker-status"; then
+              status=$(cat "$RUNNER_TEMP/worker-status")
+              if [ "$status" = 200 ]; then break; fi
+              if [ "$status" = 500 ]; then
+                echo "::error::Local Cloudflare Worker returned HTTP 500"
+                exit 1
+              fi
+            fi
+            sleep 2
+          done
+          test "$(cat "$RUNNER_TEMP/worker-status")" = 200
+          grep -q '499.000' "$RUNNER_TEMP/worker-pricing.html"
+          grep -q '690.000' "$RUNNER_TEMP/worker-pricing.html"
+          curl --fail --silent --max-time 20 'http://127.0.0.1:4173/en/pricing?family=cafe&billing=annual' > /dev/null
       - name: Save exact build output for production
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
