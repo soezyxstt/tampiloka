@@ -103,7 +103,7 @@ export function ServicePricing({ locale, initialFamily }: { locale: Locale; init
       <div className="family-picker" ref={node => { if (node) node.dataset.hydrated = "true"; }}>
         <SelectField id="pricing-family" label={t("Pilih jenis layanan", "Choose a service")} value={familyId} onChange={value => {
           const url = new URL(familyUrl(window.location.href, value), window.location.origin);
-          url.searchParams.set("billing", normalizeBillingCycle(requestedBilling, value));
+          // The viewed family may restrict its displayed invoice without changing a saved estimate.
           window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
         }} options={[...families.map(item => ({ value: item.id, label: item.name[lang] })), { value: "operations", label: t("Operasional multilokasi", "Multi-location operations") }]} />
       </div>

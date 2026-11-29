@@ -259,6 +259,16 @@ try {
   await estimate.getByRole("checkbox", { name: "Kafe dan restoran", exact: true }).check();
   await select("estimate-billing", "monthly");
   await waitSavedEstimate({ billingCycle: "monthly", level: ["cafe", 0] });
+  // Changing only the displayed family must not alter the saved calculator period.
+  await select("pricing-family", "website");
+  assert.equal(await page.locator("#pricing-billing").getAttribute("data-value"), "semiannual");
+  assert.equal(await page.locator("#estimate-billing").getAttribute("data-value"), "monthly");
+  assert.equal(new URL(page.url()).searchParams.get("billing"), "monthly");
+  await waitSavedEstimate({ billingCycle: "monthly", level: ["cafe", 0] });
+  await totals({ period: "Tagihan per bulan", amounts: [499000, 69000, 69000, 1327000, 828000] });
+  await select("pricing-family", "cafe");
+  assert.equal(await page.locator("#pricing-billing").getAttribute("data-value"), "monthly");
+  assert.equal(await page.locator("#estimate-billing").getAttribute("data-value"), "monthly");
   const separateScope = new URL(page.url());
   separateScope.searchParams.set("family", "website");
   await visit(`${separateScope.pathname}${separateScope.search}${separateScope.hash}`);
