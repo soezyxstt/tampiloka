@@ -17,7 +17,7 @@ Follow the root `AGENTS.md` section **Shared Tampiloka template discovery**. `/t
 - Use the project-installed [copywriting-bahasa-indonesia skill](../../.agents/skills/copywriting-bahasa-indonesia/SKILL.md) for public-facing copy changes. Read the relevant references before editing.
 - Use clear, concise Indonesian, with `kami` for Tampiloka and `Anda` when a direct address helps. Prefer functional headings and CTAs that match their destination.
 - Keep the presentation minimal: no sparkle icons, pill-shaped controls, eyebrow titles, decorative badges, or repeated supporting copy. Keep labels needed to use forms and understand prices.
-- Preserve verified prices, the 40% launch discount, package limits, payment terms, service boundaries, project names, URLs, and the distinction between concept demos and client work. Do not treat examples in the skill as Tampiloka product facts.
+- Preserve the explicit promotional and normal prices in the current pricing data, package limits, payment terms, service boundaries, project names, URLs, and the distinction between concept demos and client work. The 2026-11-29 pricing update replaces the old flat 40% discount: never derive normal prices from a universal discount rate. Annual service billing charges 10 months for 12 months of service; information websites require six-month or annual billing and have explicit six-month totals. Do not treat examples in the skill as Tampiloka product facts.
 
 # Shared UI and motion
 

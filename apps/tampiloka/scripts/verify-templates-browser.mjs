@@ -109,7 +109,13 @@ try {
       await page.screenshot({ path: new URL(`gallery-${width}.png`, output).pathname.replace(/^\/([A-Z]:)/, '$1'), fullPage: true, animations: 'disabled' });
     }
     await page.goto(`${origin}/paket`, { waitUntil: 'networkidle' });
-    assert.deepEqual(await fieldStyle(page.locator('#estimate-domain')), gallerySelectStyle, 'Pricing and gallery use the same select field appearance');
+    const standardToggle = page.getByRole('button', { name: 'Paket website sekali bayar', exact: true });
+    await standardToggle.click();
+    assert.equal(await standardToggle.getAttribute('aria-expanded'), 'true', 'Standard website packages open from the pricing accordion');
+    const standardDomain = page.locator('#standard-estimate-domain');
+    await standardDomain.waitFor({ state: 'visible' });
+    await standardDomain.scrollIntoViewIfNeeded();
+    assert.deepEqual(await fieldStyle(standardDomain), gallerySelectStyle, 'Pricing and gallery use the same select field appearance');
     assert.deepEqual(errors, [], 'No browser runtime errors');
     await page.close();
   }

@@ -1,0 +1,57 @@
+name: Temura web CI
+
+on:
+  push:
+    paths:
+      - "apps/temura/**"
+      - "packages/brand-system/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "turbo.json"
+      - "AGENTS.md"
+      - ".github/workflows/temura-ci.yml"
+  pull_request:
+    paths:
+      - "apps/temura/**"
+      - "packages/brand-system/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "turbo.json"
+      - "AGENTS.md"
+      - ".github/workflows/temura-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temura-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Types and production build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: "https://temura.tampiloka.site"
+      NEXTAUTH_URL: "https://temura.tampiloka.site"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.19.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      # Prisma generation produces the local client; it does not access or mutate a database.
+      - name: Generate route types and typecheck
+        run: pnpm --filter @temura/web typecheck
+      - name: Build Temura
+        run: pnpm --filter @temura/web build

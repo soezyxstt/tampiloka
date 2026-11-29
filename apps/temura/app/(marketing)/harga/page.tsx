@@ -9,7 +9,7 @@ import {
 
 const pageTitle = "Harga undangan digital";
 const pageDescription =
-  "Bandingkan harga paket undangan digital Temura berdasarkan pilihan desain dan penyesuaiannya.";
+  "Bandingkan paket Dasar, Standar, dan Lengkap untuk undangan digital Temura beserta fitur acara dan tamunya.";
 
 export const metadata = createPageMetadata({
   path: "/harga",

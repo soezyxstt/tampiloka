@@ -38,7 +38,7 @@ try {
 
   await desktop.goto(new URL('/paket?family=invalid&estimate=invalid#estimasi', origin).toString(), { waitUntil: 'networkidle' });
   assert.equal(await desktop.locator('#pricing-family').getAttribute('data-value'), 'cafe', 'Invalid family falls back to cafe');
-  await desktop.getByRole('button', { name: 'Butuh kombinasi layanan? Hitung biaya' }).click();
+  await desktop.locator('#estimate-plan-cafe').waitFor({ state: 'visible' });
   assert.equal(await desktop.locator('#estimate-plan-cafe').getAttribute('data-value'), '0', 'Invalid estimate restores the default package');
 
   await desktop.goto(estimateUrl.toString(), { waitUntil: 'networkidle' });
