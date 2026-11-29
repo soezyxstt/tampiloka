@@ -64,7 +64,22 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Worker
-        run: pnpm --filter "${{ matrix.package }}" run build:cloudflare
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if pnpm --filter "${{ matrix.package }}" run build:cloudflare 2>&1 | tee "$RUNNER_TEMP/worker-build.log"; then
+              exit 0
+            fi
+            if [ "${{ matrix.app }}" != temura ] || ! grep -q 'An error occurred in `next/font`' "$RUNNER_TEMP/worker-build.log" || [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            echo "::warning::Retrying transient Next font build failure ($attempt/3)"
+            sleep 3
+          done
+      - name: Install Chromium for Workers browser checks
+        if: matrix.app == 'tampiloka'
+        run: pnpm exec playwright install --with-deps chromium
       - name: Verify Tampiloka in the local Workers runtime
         if: matrix.app == 'tampiloka'
         working-directory: apps/tampiloka
@@ -90,6 +105,14 @@ jobs:
           grep -q '499.000' "$RUNNER_TEMP/worker-pricing.html"
           grep -q '690.000' "$RUNNER_TEMP/worker-pricing.html"
           curl --fail --silent --max-time 20 'http://127.0.0.1:4173/en/pricing?family=cafe&billing=annual' > /dev/null
+          node scripts/verify-worker-ui.mjs http://127.0.0.1:4173 "$RUNNER_TEMP/worker-ui"
+      - name: Save Workers browser evidence
+        if: always() && matrix.app == 'tampiloka'
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-ui-${{ github.sha }}
+          path: ${{ runner.temp }}/worker-ui
+          if-no-files-found: warn
       - name: Save exact build output for production
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
@@ -169,3 +192,17 @@ jobs:
             grep -q '79.000' "$RUNNER_TEMP/pricing.html"
             grep -q '249.000' "$RUNNER_TEMP/pricing.html"
           fi
+      - name: Install Chromium for production UI check
+        if: matrix.app == 'tampiloka'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Verify production browser layout
+        if: matrix.app == 'tampiloka'
+        working-directory: apps/tampiloka
+        run: node scripts/verify-worker-ui.mjs https://tampiloka.site "$RUNNER_TEMP/production-ui"
+      - name: Save production browser evidence
+        if: always() && matrix.app == 'tampiloka'
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-ui-${{ github.sha }}
+          path: ${{ runner.temp }}/production-ui
+          if-no-files-found: warn
