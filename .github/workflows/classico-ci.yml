@@ -2,7 +2,7 @@ name: Classico CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - demos/classico-coffee/**
       - .github/workflows/classico-ci.yml

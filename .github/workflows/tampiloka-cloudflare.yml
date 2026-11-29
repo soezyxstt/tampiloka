@@ -10,7 +10,7 @@ on:
       - "pnpm-workspace.yaml"
       - ".github/workflows/tampiloka-cloudflare.yml"
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - "apps/tampiloka/**"
       - "apps/temura/**"
@@ -66,7 +66,7 @@ jobs:
       - name: Build Worker
         run: pnpm --filter "${{ matrix.package }}" run build:cloudflare
       - name: Save exact build output for production
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: worker-${{ matrix.app }}-${{ github.sha }}
@@ -82,7 +82,7 @@ jobs:
   deploy:
     name: Deploy ${{ matrix.app }} Worker
     needs: build
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: cloudflare-production
