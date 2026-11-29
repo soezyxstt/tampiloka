@@ -29,7 +29,8 @@ export function ServicePricing({ locale, initialFamily }: { locale: Locale; init
   const requestedBilling = searchParams.getAll("billing").length === 1 && billingCycles.includes(searchParams.get("billing") as BillingCycle)
     ? searchParams.get("billing") as BillingCycle
     : savedEstimate?.billingCycle;
-  const billingCycle = normalizeBillingCycle(requestedBilling, familyId);
+  const topBillingFamilyIds = openSections.includes("estimate") && savedEstimate ? [familyId, ...Object.keys(savedEstimate.levels)] : [familyId];
+  const billingCycle = normalizeBillingCycle(requestedBilling, topBillingFamilyIds);
   const en = locale === "en", lang = en ? 1 : 0;
   const t = (id: string, english: string) => en ? english : id;
   const money = (amount: number) => `Rp${new Intl.NumberFormat("id-ID").format(amount)}`;
@@ -106,7 +107,7 @@ export function ServicePricing({ locale, initialFamily }: { locale: Locale; init
           window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
         }} options={[...families.map(item => ({ value: item.id, label: item.name[lang] })), { value: "operations", label: t("Operasional multilokasi", "Multi-location operations") }]} />
       </div>
-      {family && <BillingControl id="pricing-billing" locale={locale} familyIds={openSections.includes("estimate") && savedEstimate ? [familyId, ...Object.keys(savedEstimate.levels)] : familyId} value={billingCycle} onChange={changeBilling} />}
+      {family && <BillingControl id="pricing-billing" locale={locale} familyIds={topBillingFamilyIds} value={billingCycle} onChange={changeBilling} />}
     </div>
 
     {family ? <section className="service-family" aria-labelledby="family-title">

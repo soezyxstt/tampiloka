@@ -270,6 +270,23 @@ try {
   await page.screenshot({ path: resolve(screenshots, "pricing-desktop.png") });
   console.log("Website six-month invoices Rp290,000/Rp470,000 and annual invoices Rp490,000/Rp790,000 passed exactly.");
 
+  // Reopening a saved website estimate must also restrict the top billing control.
+  await waitSavedEstimate({ billingCycle: "annual", level: ["website", 0] });
+  await page.getByRole("button", { name: "Hitung biaya dan kombinasi layanan", exact: true }).click();
+  await estimate.waitFor({ state: "hidden" });
+  await select("pricing-family", "cafe");
+  await select("pricing-billing", "monthly");
+  assert.equal(await page.locator("#pricing-billing").getAttribute("data-value"), "monthly");
+  await page.getByRole("button", { name: "Hitung biaya dan kombinasi layanan", exact: true }).click();
+  await estimate.waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.getElementById("estimate-plan-website")?.getAttribute("data-value") === "0");
+  assert.equal(await page.locator("#pricing-family").getAttribute("data-value"), "cafe");
+  assert.equal(await page.locator("#pricing-billing").getAttribute("data-value"), "semiannual");
+  assert.equal(await page.locator("#estimate-billing").getAttribute("data-value"), "semiannual");
+  await assertBillingOptions("pricing-billing", ["semiannual", "annual"]);
+  await assertBillingOptions("estimate-billing", ["semiannual", "annual"]);
+  await totals({ period: "Tagihan per 6 bulan", amounts: [599000, 49000, 290000, 1179000, 580000] });
+
   await visit("/paket?family=cafe&billing=annual&source=standard-qa#estimasi-website-signature");
   const standard = page.locator("#estimasi-website");
   await standard.waitFor({ state: "visible" });
