@@ -12,7 +12,7 @@
     "typecheck": "prisma generate && next typegen && tsc --noEmit",
     "build:favicon": "node scripts/create-favicon.mjs",
     "check:brand": "node scripts/verify-brand.mjs",
-    "build:cloudflare": "prisma generate && next build --webpack && opennextjs-cloudflare build --skipNextBuild",
+    "build:cloudflare": "prisma generate && opennextjs-cloudflare build",
     "deploy:cloudflare": "opennextjs-cloudflare deploy"
   },
   "prisma": {
