@@ -11,7 +11,9 @@
     "db:seed": "bun prisma/seed.ts",
     "typecheck": "prisma generate && next typegen && tsc --noEmit",
     "build:favicon": "node scripts/create-favicon.mjs",
-    "check:brand": "node scripts/verify-brand.mjs"
+    "check:brand": "node scripts/verify-brand.mjs",
+    "build:cloudflare": "prisma generate && next build --webpack && opennextjs-cloudflare build --skipNextBuild",
+    "deploy:cloudflare": "opennextjs-cloudflare deploy"
   },
   "prisma": {
     "seed": "bun prisma/seed.ts"
@@ -37,7 +39,8 @@
     "@base-ui/react": "^1.8.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
-    "@tampiloka/brand-system": "workspace:*"
+    "@tampiloka/brand-system": "workspace:*",
+    "@opennextjs/cloudflare": "1.20.18"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -49,7 +52,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.165.0"
   },
   "ignoreScripts": [
     "sharp",

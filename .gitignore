@@ -27,3 +27,10 @@ apps/tampiloka/.drizzle-snapshot-repair/
 apps/temura/app/generated/prisma
 artifacts/*
 !artifacts/image-review.jpg
+
+# Cloudflare generated build output
+.cloudflare
+.open-next
+.wrangler
+.dev.vars*
+dist
