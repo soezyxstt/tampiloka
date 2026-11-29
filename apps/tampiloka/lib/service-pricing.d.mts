@@ -1,4 +1,10 @@
-export type Plan = [string, string, string, string, number, number, number, number];
+export type Plan = [nameId: string, nameEn: string, descriptionId: string, descriptionEn: string, setupPromo: number, monthlyPromo: number, setupNormal: number, monthlyNormal: number | null, semiannualPromo?: number];
 export type Family = {id:string; name:[string,string]; scope:[string,string]; plans:Plan[]; rows: [[string,string], (string|number)[]][]};
+export type BillingCycle = 'monthly' | 'quarterly' | 'semiannual' | 'annual';
+export type BillingTotals = {setup:number; monthly:number; quarterly:number; billingCycle:BillingCycle; billingMonths:number; invoiceAmount:number; annualRecurring:number; annualSavings:number; firstYear:number; secondYear:number};
 export const families: Family[];
-export function totals(setup:number, monthly:number): {setup:number;monthly:number;quarterly:number;firstYear:number};
+export function availableBillingCycles(familyIds: string | string[]): BillingCycle[];
+export function normalizeBillingCycle(cycle: BillingCycle | undefined, familyIds: string | string[]): BillingCycle;
+export function billingTotals(setup:number, monthly:number, cycle:BillingCycle, semiannualAdjustment?:number): BillingTotals;
+export function serviceBilling(familyId:string, level:number, cycle?:BillingCycle): BillingTotals & {normalSetup:number; normalMonthly:number|null; normalInvoiceAmount:number|null};
+export function totals(setup:number, monthly:number): BillingTotals;

@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { DesignShowcase } from "@/components/design-showcase";
 import { PortfolioSection, PricingSection, ProductSections } from "@/components/marketing-sections";
 import { JsonLd } from "@/components/json-ld";
-import { TEMPLATE_TIERS } from "@/lib/template-catalog";
+import { INVITATION_PLANS } from "@tampiloka/brand-system/creative-pricing";
 import { createPageMetadata, temuraProductSchema, temuraWebPageSchema } from "@/lib/seo";
 
 const pageTitle = "Undangan Pernikahan Digital";
@@ -55,7 +55,7 @@ export default function LandingPage() {
                 <ArrowUpRight size={16} />
               </Link>
             </div>
-            <p className="type-body temura-hero-note">Mulai Rp{TEMPLATE_TIERS.essential.priceIdr.toLocaleString("id-ID")}</p>
+            <p className="type-body temura-hero-note">Mulai Rp{Math.min(...INVITATION_PLANS.map((plan) => plan.price)).toLocaleString("id-ID")}</p>
           </div>
         </div>
       </section>

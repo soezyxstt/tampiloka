@@ -17,7 +17,8 @@
     "./showcase": "./src/showcase/index.tsx",
     "./styles.css": "./styles.css",
     "./styles/*": "./styles/*",
-    "./lib/utils": "./src/lib/utils.ts"
+    "./lib/utils": "./src/lib/utils.ts",
+    "./creative-pricing": "./src/lib/creative-pricing.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

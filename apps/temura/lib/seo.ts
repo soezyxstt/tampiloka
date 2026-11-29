@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteOrigin } from "@/lib/site";
-import { TEMPLATE_TIERS } from "@/lib/template-catalog";
+import { INVITATION_PLANS } from "@tampiloka/brand-system/creative-pricing";
 
 export const TEMURA_NAME = "Temura";
 export const TEMURA_ORIGIN = siteOrigin;
@@ -248,7 +248,7 @@ export function temuraWebPageSchema({
 }
 
 export function temuraProductSchema(): JsonLdNode {
-  const prices = Object.values(TEMPLATE_TIERS).map((tier) => tier.priceIdr);
+  const prices = INVITATION_PLANS.map((plan) => plan.price);
 
   return {
     "@type": "Product",
@@ -277,19 +277,19 @@ export function temuraOfferCatalogSchema(): JsonLdNode {
     "@type": "OfferCatalog",
     "@id": `${TEMURA_ORIGIN}/#paket`,
     name: "Paket undangan digital Temura",
-    itemListElement: Object.values(TEMPLATE_TIERS).map((tier, index) => ({
+    itemListElement: INVITATION_PLANS.map((plan, index) => ({
       "@type": "Offer",
       position: index + 1,
-      name: `Paket ${tier.label}`,
-      description: tier.note,
-      price: tier.priceIdr,
+      name: `Paket ${plan.name[0]}`,
+      description: plan.description[0],
+      price: plan.price,
       priceCurrency: "IDR",
       availability: "https://schema.org/InStock",
       url: absoluteTemuraUrl("/harga"),
       itemOffered: {
         "@type": "Service",
-        name: `Undangan digital ${tier.label}`,
-        description: tier.note,
+        name: `Undangan digital ${plan.name[0]}`,
+        description: plan.description[0],
       },
     })),
   };

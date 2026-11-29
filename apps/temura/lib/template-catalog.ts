@@ -14,23 +14,19 @@ export const TEMURA_CATEGORIES = [
 export type TemuraTemplateCategoryId = (typeof TEMURA_CATEGORIES)[number]["id"];
 export type TemuraTemplateTierId = "essential" | "standard" | "studio";
 
+// Design categories are independent of the public invitation feature packages.
+// Keep these IDs stable for existing template references.
 export const TEMPLATE_TIERS = {
   essential: {
     label: "Essential",
-    priceIdr: 125_000,
-    originalPriceIdr: 175_000,
     note: "Desain islami dan minimalis dengan penyesuaian dasar.",
   },
   standard: {
     label: "Standard",
-    priceIdr: 149_000,
-    originalPriceIdr: 199_000,
     note: "Desain adat, retro, game, dan kartun dengan penyesuaian desain serta ornamen.",
   },
   studio: {
     label: "Custom",
-    priceIdr: 249_000,
-    originalPriceIdr: 349_000,
     note: "Desain khusus sesuai kebutuhan kalian.",
   },
 } as const;
@@ -42,7 +38,6 @@ export type TemuraTemplateCatalogItem = {
   styleName: string;
   description: string;
   tier: TemuraTemplateTierId;
-  priceIdr: number;
   customizationLevel: "Ringkas" | "Sedang" | "Luas";
   previewCoupleNames: "Nara & Aruna";
   /** Null until generated assets and finished previews are ready. */
@@ -62,126 +57,126 @@ export const TEMPLATE_CATALOG: readonly TemuraTemplateCatalogItem[] = [
   {
     id: "adat-sunda", name: "Sawala", categoryId: "adat", styleName: "Sunda Priangan",
     description: "Batik Garut, bunga lembut, dan warna bumi yang teduh.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-adat-sunda.webp", assetStatus: "ready",
     assetIds: ["bg-adat-sunda", ...ids("orn-adat-sunda", 1, 6), ...sharedRomance],
   },
   {
     id: "adat-bali", name: "Purnama", categoryId: "adat", styleName: "Bali tropis",
     description: "Kamboja, dedaunan tropis, dan aksen hangat yang anggun.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-adat-bali.webp", assetStatus: "ready",
     assetIds: ["bg-adat-bali", ...ids("orn-adat-bali", 1, 6), ...sharedRomance],
   },
   {
     id: "adat-jawa", name: "Sekar Mataram", categoryId: "adat", styleName: "Jawa klasik",
     description: "Geometri batik, melati, dan tata letak klasik yang lapang.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-adat-jawa.webp", assetStatus: "ready",
     assetIds: ["bg-adat-jawa", ...ids("orn-adat-jawa", 1, 6), ...sharedRomance],
   },
   {
     id: "adat-minang", name: "Rangkiang", categoryId: "adat", styleName: "Minangkabau",
     description: "Songket berwarna emas dan siluet rumah gadang yang halus.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-adat-minang.webp", assetStatus: "ready",
     assetIds: ["bg-adat-minang", ...ids("orn-adat-minang", 1, 6), ...sharedRomance],
   },
   {
     id: "adat-betawi", name: "Kembang Kelapa", categoryId: "adat", styleName: "Betawi",
     description: "Warna cerah, sulur kembang kelapa, dan bordir encim.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-adat-betawi.webp", assetStatus: "ready",
     assetIds: ["bg-adat-betawi", ...ids("orn-adat-betawi", 1, 6), ...sharedRomance],
   },
   {
     id: "game-minecraft", name: "Dunia Balok", categoryId: "game-kartun", styleName: "Minecraft",
     description: "Petualangan voxel dengan blok, bunga, dan kejutan kecil.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-game-minecraft.webp", assetStatus: "ready",
     assetIds: ["bg-game-minecraft", ...ids("orn-game-minecraft", 1, 6)],
   },
   {
     id: "game-tom-jerry", name: "Tom & Jerry", categoryId: "game-kartun", styleName: "Tom & Jerry",
     description: "Kartun klasik dengan detail pernikahan yang ceria.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-game-tom-jerry.webp", assetStatus: "ready",
     assetIds: ["bg-game-tom-jerry", ...ids("orn-game-tom-jerry", 1, 6)],
   },
   {
     id: "game-block-blast", name: "Susun Bahagia", categoryId: "game-kartun", styleName: "Block Blast",
     description: "Balok warna-warni dan bentuk puzzle yang terasa playful.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-game-block-blast.webp", assetStatus: "ready",
     assetIds: ["bg-game-block-blast", ...ids("orn-game-block-blast", 1, 6)],
   },
   {
     id: "game-upin-ipin", name: "Kampung Ceria", categoryId: "game-kartun", styleName: "Upin & Ipin",
     description: "Kampung yang akrab, teman-teman ceria, dan warna hangat.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Luas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-game-upin-ipin.webp", assetStatus: "ready",
     assetIds: ["bg-game-upin-ipin", ...ids("orn-game-upin-ipin", 1, 6)],
   },
   {
     id: "minimalist-eunoia", name: "Eunoia", categoryId: "minimalist", styleName: "Editorial romance",
     description: "Tipografi berkarakter, bidang kosong, dan satu aksen bunga.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-minimalist-eunoia.webp", assetStatus: "ready",
     assetIds: ["bg-minimalist-eunoia", ...ids("orn-minimalist-eunoia", 1, 6), ...sharedRomance],
   },
   {
     id: "minimalist-ruang-rindu", name: "Ruang Rindu", categoryId: "minimalist", styleName: "Romantic whitespace",
     description: "Ruang putih yang luas, garis tipis, dan gerak yang lembut.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-minimalist-ruang-rindu.webp", assetStatus: "ready",
     assetIds: ["bg-minimalist-ruang-rindu", ...ids("orn-minimalist-ruang-rindu", 1, 6), ...sharedRomance],
   },
   {
     id: "minimalist-senja", name: "Senja", categoryId: "minimalist", styleName: "Soft botanical",
     description: "Latar lembut dengan ornamen botani kecil dan ritme tenang.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-minimalist-senja.webp", assetStatus: "ready",
     assetIds: ["bg-minimalist-senja", ...ids("orn-minimalist-senja", 1, 6), ...sharedRomance],
   },
   {
     id: "islamic-sakinah", name: "Sakinah", categoryId: "islamic", styleName: "Arch minimal",
     description: "Lengkung arsitektural sederhana dengan warna netral hangat.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-islamic-sakinah.webp", assetStatus: "ready",
     assetIds: ["bg-islamic-sakinah", ...ids("orn-islamic", 1, 2), ...sharedRomance],
   },
   {
     id: "islamic-mawaddah", name: "Mawaddah", categoryId: "islamic", styleName: "Garden geometry",
     description: "Motif geometri yang tertata dengan aksen dedaunan lembut.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-islamic-mawaddah.webp", assetStatus: "ready",
     assetIds: ["bg-islamic-mawaddah", ...ids("orn-islamic", 3, 4), ...sharedRomance],
   },
   {
     id: "islamic-rahmah", name: "Rahmah", categoryId: "islamic", styleName: "Ivory and gold",
     description: "Garis keemasan, ruang bersih, dan ornamen floral yang ringan.", tier: "essential",
-    priceIdr: TEMPLATE_TIERS.essential.priceIdr, customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Ringkas", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-islamic-rahmah.webp", assetStatus: "ready",
     assetIds: ["bg-islamic-rahmah", ...ids("orn-islamic", 5, 6), ...sharedRomance],
   },
   {
     id: "retro-kabar-bahagia", name: "Kabar Bahagia", categoryId: "retro-nostalgia", styleName: "Indonesia tempo dulu",
     description: "Kartu pos lawas, kertas krem, dan aksen merah bata.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-retro-kabar-bahagia.webp", assetStatus: "ready",
     assetIds: ["bg-retro-kabar-bahagia", ...ids("orn-retro", 1, 2), ...sharedRomance],
   },
   {
     id: "retro-layar-tancep", name: "Layar Tancep", categoryId: "retro-nostalgia", styleName: "Bioskop keliling",
     description: "Palet film lawas, tiket bioskop, dan suasana malam kampung.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-retro-layar-tancep.webp", assetStatus: "ready",
     assetIds: ["bg-retro-layar-tancep", ...ids("orn-retro", 3, 4), ...sharedRomance],
   },
   {
     id: "retro-sundown-letters", name: "Sundown Letters", categoryId: "retro-nostalgia", styleName: "Western vintage",
     description: "Surat berstempel, bunga kering, dan rona matahari terbenam.", tier: "standard",
-    priceIdr: TEMPLATE_TIERS.standard.priceIdr, customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
+    customizationLevel: "Sedang", previewCoupleNames: "Nara & Aruna",
     coverImage: "/assets/templates/backgrounds/bg-retro-sundown-letters.webp", assetStatus: "ready",
     assetIds: ["bg-retro-sundown-letters", ...ids("orn-retro", 5, 6), ...sharedRomance],
   },

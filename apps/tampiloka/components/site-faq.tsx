@@ -13,12 +13,12 @@ export function SiteFaq() {
   const locale = useLocale() as Locale
   const copy = shellCopy(locale)
   const items = usePathname() === "/paket" ? (locale === "en" ? [
-    {question:"How are payments scheduled?", answer:"Setup requires a 50% deposit and the balance after acceptance testing. Subscription starts on activation and is paid three months in advance."},
-    {question:"What does the subscription include?", answer:"Hosting, maintenance, fixes for system errors and backups subject to tested recovery. Usage support is limited by the monthly rate; content and design changes are separate."},
+    {question:"How are payments scheduled?", answer:"Setup requires a 50% deposit and the balance after acceptance testing. Subscriptions start on activation, with monthly, quarterly, six-month, or annual billing. Information websites use six-month or annual billing; annual plans provide 12 months for the price of 10. Care is billed quarterly."},
+    {question:"What does an operational subscription include?", answer:"Hosting, maintenance, fixes for system errors and backups subject to tested recovery. Usage support follows the agreed plan; content and design changes are separate. Care and Care Plus cover content updates for standard websites, with hosting renewal charged separately after the first year."},
     {question:"Are these final prices?", answer:"These are draft estimates. Promotion eligibility, scope, readiness and final price are confirmed during consultation."}
   ] : [
-    {question:"Bagaimana jadwal pembayarannya?", answer:"Penyiapan dibayar dengan DP 50% dan pelunasan setelah uji penerimaan. Langganan dimulai saat aktif dan dibayar tiga bulan di muka."},
-    {question:"Apa yang termasuk langganan?", answer:"Hosting, pemeliharaan, perbaikan kesalahan sistem dan cadangan sesuai hasil uji pemulihan. Bantuan penggunaan dibatasi sesuai tarif bulanan; perubahan isi dan desain terpisah."},
+    {question:"Bagaimana jadwal pembayarannya?", answer:"Bayar DP penyiapan 50% dan lunasi setelah uji penerimaan. Langganan mulai saat aktif, dengan pilihan tagihan per bulan, 3 bulan, 6 bulan, atau tahun. Website informasi memakai tagihan 6 bulanan atau tahunan; bayar tahunan mendapat masa aktif 12 bulan dengan biaya 10 bulan. Care memakai tagihan 3 bulanan."},
+    {question:"Apa yang termasuk langganan operasional?", answer:"Hosting, pemeliharaan, perbaikan kesalahan sistem dan cadangan sesuai hasil uji pemulihan. Bantuan penggunaan mengikuti paket yang disepakati; perubahan isi dan desain terpisah. Care dan Care Plus mencakup pembaruan konten website standar, dengan biaya perpanjangan hosting terpisah mulai tahun kedua."},
     {question:"Apakah harga ini sudah final?", answer:"Ini estimasi rancangan. Kelayakan promo, cakupan, kesiapan dan harga akhir dikonfirmasi saat konsultasi."}
   ]) : getFaqItems(locale)
   return (

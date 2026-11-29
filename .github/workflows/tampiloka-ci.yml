@@ -65,6 +65,9 @@ jobs:
         run: pnpm --filter @tampiloka/web check:brand
       - name: Verify the runtime catalog contract
         run: pnpm --filter @tampiloka/web verify:catalog
+      - name: Verify pricing and saved estimates
+        working-directory: apps/tampiloka
+        run: node --test scripts/test-pricing-engine.mjs scripts/test-pricing-integration-copy.mjs lib/estimate-url.test.mjs
       - name: Build Tampiloka
         run: pnpm --filter @tampiloka/web build
       - name: Install Chromium
@@ -87,6 +90,8 @@ jobs:
         run: pnpm --filter @tampiloka/web verify:templates-browser
       - name: Verify shared navigation and contact controls
         run: pnpm --filter @tampiloka/web verify:ui-browser
+      - name: Verify package prices and billing controls
+        run: pnpm --filter @tampiloka/web verify:pricing
       - name: Upload browser evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -94,6 +99,7 @@ jobs:
           name: tampiloka-templates-browser
           path: |
             artifacts/templates-qa
+            apps/tampiloka/artifacts/pricing-qa
             ${{ runner.temp }}/tampiloka-next.log
           if-no-files-found: warn
 

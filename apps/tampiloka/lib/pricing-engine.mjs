@@ -1,4 +1,4 @@
-import { families } from './service-pricing.mjs';
+import { families, billingTotals, normalizeBillingCycle, serviceBilling } from './service-pricing.mjs';
 import { rates, version } from './pricing-rates-v1.mjs';
 
 const goods = new Set(['cafe', 'commerce', 'operations']);
@@ -55,7 +55,8 @@ export function normalizePricingInput(input) {
  if (!Array.isArray(flags) || flags.some(x=>!allowed.includes(x))) throw new RangeError('Invalid flags');
  if (membership && !seen.has('commerce')) throw new RangeError('Membership requires commerce');
  if (gateway && !requirements.some(r=>['cafe','commerce','booking'].includes(r.family))) throw new RangeError('Gateway requires cafe, commerce or booking');
- return {requirements, attendance, membership, gateway, website, flags:[...new Set(flags)]};
+ const billingCycle = normalizeBillingCycle(input.billingCycle, requirements.map(r=>r.family));
+ return {requirements, attendance, membership, gateway, website, billingCycle, flags:[...new Set(flags)]};
 }
 
 const packagePrice = (family, level) => family === 'operations' ? rates.operations[level] : families.find(f=>f.id===family).plans[level].slice(4,6);
@@ -108,7 +109,16 @@ function calculateCandidate(input, selected) {
  if(input.attendance) {add('attendance',[0,rates.attendance[0]+Math.ceil(Math.max(0,input.attendance-10)/10)*rates.attendance[1]]); unknown.add('attendanceReadiness');}
  if(input.membership) {add('membership',rates.membership); unknown.add('membershipEmailOtp');}
  const setup=lines.reduce((a,x)=>a+x.setup,0)*1000, monthly=lines.reduce((a,x)=>a+x.monthly,0)*1000;
- return {version,lines,savings:{setup:savings[0]*1000,monthly:savings[1]*1000},unknown:[...unknown],setup,monthly,quarterly:monthly*3,firstYear:setup+12*monthly,normalizedInput:input,selected:input.requirements.map((r,i)=>({family:r.family,level:selected[i],minLevel:r.minLevel}))};
+ // Apply a website's explicit six-month tariff once, after shared components are
+ // deducted. This preserves the Rp290,000/Rp470,000 invoices without treating
+ // a rounded monthly reference as a bill, or applying the annual discount twice.
+ const semiannualAdjustment = input.requirements.reduce((sum, r, i) => {
+  if (r.family !== 'website') return sum;
+  const websiteBilling = serviceBilling(r.family, selected[i], 'semiannual');
+  return sum + websiteBilling.invoiceAmount - websiteBilling.monthly * 6;
+ }, 0);
+ const billing = billingTotals(setup, monthly, input.billingCycle, semiannualAdjustment);
+ return {version,lines,savings:{setup:savings[0]*1000,monthly:savings[1]*1000},unknown:[...unknown],...billing,normalizedInput:input,selected:input.requirements.map((r,i)=>({family:r.family,level:selected[i],minLevel:r.minLevel}))};
 }
 export function calculatePricing(raw) {
  const input=normalizePricingInput(raw); let best;

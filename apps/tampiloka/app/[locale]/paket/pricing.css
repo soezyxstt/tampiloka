@@ -24,3 +24,36 @@
 .service-hero{padding-bottom:20px}.family-picker{margin-top:20px}.service-family-head{display:block}.service-grid{display:grid;border:1px solid #dfe5df}.service-card{padding:28px 24px;min-height:460px}.service-card--featured{background:#f0f5ed}.service-description{min-height:76px;margin:14px 0;color:#516457}.service-prices{border:0;padding:0;margin:0 0 24px;gap:6px}.service-prices s{color:#647267}.service-prices strong{color:#203b2c}.price-label{color:#647267}.service-card .service-button{width:100%;justify-content:center;margin:0}.card-benefits{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}.card-benefits span{color:#24613d;font-weight:600}.comparison-section{padding-top:72px}.comparison-section h3{margin:0 0 18px}.comparison-scroll{overflow-x:auto}.comparison-scroll:focus-visible{outline:3px solid #80a787;outline-offset:3px}.comparison-table{width:100%;min-width:680px;border-collapse:collapse}.comparison-table th,.comparison-table td{padding:18px 14px;border-bottom:1px solid #dfe5df;text-align:center}.comparison-table th:first-child{text-align:left;width:32%}.comparison-table tbody th{font-weight:400}.comparison-table td:nth-child(3),.comparison-table thead th:nth-child(3){background:#f0f5ed}.scope-note{color:#586a5c}.scroll-hint{display:none}.calculator-toggle{margin-top:72px;border-top:1px solid #dfe5df}.calculator-toggle .service-estimate{margin-top:24px}.service-terms{padding-top:32px}.service-terms p{color:#586a5c}.service-other{padding-top:72px}
 @media(max-width:900px){.service-card{min-height:400px}}
 @media(max-width:600px){.service-grid{display:grid;grid-template-columns:1fr}.service-card{min-height:0;padding:26px}.service-description{min-height:0}.service-prices{margin-top:16px}.comparison-section{padding-top:56px}.scroll-hint{display:block;color:#586a5c}.comparison-table{table-layout:fixed}.comparison-table th:first-child{position:sticky;left:0;background:white;z-index:1;width:130px;overflow-wrap:anywhere}.comparison-table th,.comparison-table td{padding:14px 10px}.service-other{padding-top:56px}}
+
+/* Billing controls and one-time service prices share the existing page layout. */
+.service-selectors{display:grid;grid-template-columns:minmax(0,380px) minmax(0,340px);align-items:end;gap:24px;margin-top:32px;scroll-margin-top:32px}
+.service-selectors .family-picker{margin:0;max-width:none}
+.service-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-recurring{display:grid;gap:6px;margin-top:12px;padding-top:16px;border-top:1px solid #dfe5df}
+.service-recurring [data-price=recurring]{line-height:1.5;overflow-wrap:anywhere}
+.service-card>.card-benefits{margin-top:24px}
+.creative-pricing{padding-top:72px;scroll-margin-top:32px}
+.creative-price-list{margin:24px 0}
+.creative-price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,auto);gap:32px;padding:24px 0;border-top:1px solid #dfe5df}
+.creative-price-row:last-child{border-bottom:1px solid #dfe5df}
+.creative-price-row h3,.creative-price-row p{margin:0}
+.creative-price-row p{max-width:660px;margin-top:8px}
+.creative-amount{display:grid;align-content:start;gap:6px;text-align:right}
+.creative-amount s{color:#647267}
+.standard-website-pricing{padding-bottom:32px}
+.standard-website-pricing .service-card{scroll-margin-top:32px}
+#website-sekali-bayar{scroll-margin-top:32px}
+.service-estimate>div,.service-summary{min-width:0}
+.service-summary output{overflow-wrap:anywhere}
+.service-fields .estimate-addon label small{color:#516457;font-weight:400}
+@media(max-width:900px){.service-grid--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .service-selectors{grid-template-columns:1fr;gap:20px}
+  .service-grid--two,.service-grid--three{grid-template-columns:1fr}
+  .creative-pricing{padding-top:56px}
+  .creative-price-row{grid-template-columns:1fr;gap:16px}
+  .creative-amount{text-align:left}
+  .service-summary dl div{flex-wrap:wrap}
+  .service-summary dd{margin-left:auto}
+}

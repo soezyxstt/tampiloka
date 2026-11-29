@@ -44,12 +44,13 @@ try {
         assert.equal(await page.locator('.contact-page__social, .inner-page__end-link').count(), 0);
         assert.equal(await page.locator('.inner-page__intro a[href^="mailto:"]').count(), 2, 'Email icon and address remain together with main contact content');
       } else {
-        const heading = page.locator('#domain-title');
+        await page.getByRole('button', { name: path.startsWith('/en/') ? 'One-time website packages' : 'Paket website sekali bayar', exact: true }).click();
+        const heading = page.locator('#standard-domain-title');
         await heading.waitFor({ state: 'attached' });
-        await page.waitForFunction(() => document.querySelector('#domain-title')?.hasAttribute('data-reveal'));
+        await page.waitForFunction(() => document.querySelector('#standard-domain-title')?.hasAttribute('data-reveal'));
         assert.ok((await heading.evaluate((node) => getComputedStyle(node).transitionDuration)).includes('0.75s'), 'Pricing uses shared reveal duration');
         await heading.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => document.querySelector('#domain-title')?.getAttribute('data-revealed') === 'true');
+        await page.waitForFunction(() => document.querySelector('#standard-domain-title')?.getAttribute('data-revealed') === 'true');
         await page.emulateMedia({ reducedMotion: 'reduce' });
         assert.equal(await heading.evaluate((node) => getComputedStyle(node).opacity), '1', 'Reduced motion keeps content readable');
         await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -62,8 +63,9 @@ try {
       assert.deepEqual(await headerStyle(page), baseline, 'Pricing stylesheet does not alter navbar after navigation');
       await page.locator('.header-desktop-nav a[href="/en/pricing"]').click();
       await page.waitForURL((url) => url.pathname === '/en/pricing');
-      await page.locator('#domain-title').scrollIntoViewIfNeeded();
-      await page.waitForFunction(() => document.querySelector('#domain-title')?.getAttribute('data-revealed') === 'true');
+      await page.getByRole('button', { name: 'One-time website packages', exact: true }).click();
+      await page.locator('#standard-domain-title').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('#standard-domain-title')?.getAttribute('data-revealed') === 'true');
     }
     assert.deepEqual(errors, []);
     console.log(`Verified shared navbar, icon-only contact links, number visibility, pricing motion, and navigation at ${width}px.`);

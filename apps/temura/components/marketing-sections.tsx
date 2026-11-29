@@ -2,19 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { contactLink } from "@/lib/site";
-import { TEMPLATE_TIERS } from "@/lib/template-catalog";
+import { INVITATION_PLANS } from "@tampiloka/brand-system/creative-pricing";
 
-const plans = Object.values(TEMPLATE_TIERS);
+const plans = INVITATION_PLANS;
 
 export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   return <section id="paket" className="temura-section temura-container">
-    <div className="temura-section-heading">{headingLevel === "h1" ? <h1 className="type-display">Harga</h1> : <h2 className="type-display">Harga</h2>}<p className="type-body temura-muted">Harga mengikuti pilihan desain dan penyesuaiannya.</p></div>
+    <div className="temura-section-heading">{headingLevel === "h1" ? <h1 className="type-display">Harga</h1> : <h2 className="type-display">Harga</h2>}<p className="type-body temura-muted">Pilih fitur undangan yang sesuai dengan kebutuhan acara.</p></div>
     <div className="temura-pricing-grid">
-      {plans.map((plan) => <article key={plan.label} className="temura-price-card">
-        <h3 className="type-heading-4">{plan.label}</h3>
-        <div className="temura-plan-price"><s className="type-body-sm temura-muted"><span className="sr-only">Harga normal </span>Rp{plan.originalPriceIdr.toLocaleString("id-ID")}</s><p className="type-heading-3"><span className="sr-only">Harga sekarang </span>Rp{plan.priceIdr.toLocaleString("id-ID")}</p></div>
-        <p className="type-body temura-muted">{plan.note}</p>
-        <a className="temura-inline-link type-label" href={contactLink(plan.label)}>Tanya paket<ArrowUpRight size={16} /></a>
+      {plans.map((plan) => <article key={plan.id} className="temura-price-card">
+        <h3 className="type-heading-4">{plan.name[0]}</h3>
+        <div className="temura-plan-price"><s className="type-body-sm temura-muted"><span className="sr-only">Harga normal </span>Rp{plan.normalPrice.toLocaleString("id-ID")}</s><p className="type-heading-3"><span className="sr-only">Harga sekarang </span>Rp{plan.price.toLocaleString("id-ID")}</p></div>
+        <p className="type-body temura-muted">{plan.description[0]}</p>
+        <a className="temura-inline-link type-label" href={contactLink(plan.name[0])}>Tanya paket<ArrowUpRight size={16} /></a>
       </article>)}
     </div>
   </section>;
