@@ -64,7 +64,19 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Worker
-        run: pnpm --filter "${{ matrix.package }}" run build:cloudflare
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if pnpm --filter "${{ matrix.package }}" run build:cloudflare 2>&1 | tee "$RUNNER_TEMP/worker-build.log"; then
+              exit 0
+            fi
+            if [ "${{ matrix.app }}" != temura ] || ! grep -q 'An error occurred in `next/font`' "$RUNNER_TEMP/worker-build.log" || [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            echo "::warning::Retrying transient Next font build failure ($attempt/3)"
+            sleep 3
+          done
       - name: Install Chromium for Workers browser checks
         if: matrix.app == 'tampiloka'
         run: pnpm exec playwright install --with-deps chromium

@@ -47,7 +47,9 @@ try {
       assert.equal(styles.mobile.display, width >= 768 ? "none" : "flex", label + ": mobile visibility");
       assert.equal(styles.panel.position, "absolute", label + ": dropdown is positioned");
       assert.equal(styles.panel.visibility, "hidden", label + ": dropdown initially hidden");
-      assert.deepEqual(styles.language, ["inline-flex"], label + ": only one styled language switcher");
+      // A flex item blockifies inline-flex to flex in computed styles.
+      assert.equal(styles.language.length, 1, label + ": only one visible language switcher");
+      assert.ok(["flex", "inline-flex"].includes(styles.language[0]), label + ": language switcher uses flex layout");
       assert.equal(styles.footer.display, "grid", label + ": shared footer CSS loaded");
       assert.equal(styles.overflow, false, label + ": no horizontal overflow");
       await page.locator(".site-loader").waitFor({ state: "detached" });
