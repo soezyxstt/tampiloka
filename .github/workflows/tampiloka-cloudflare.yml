@@ -1,63 +1,59 @@
-name: Deploy Tampiloka to Cloudflare
+name: Cloudflare Workers release
 
 on:
+  pull_request:
+    paths:
+      - "apps/tampiloka/**"
+      - "apps/temura/**"
+      - "packages/brand-system/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/tampiloka-cloudflare.yml"
+  push:
+    branches: [master]
+    paths:
+      - "apps/tampiloka/**"
+      - "apps/temura/**"
+      - "packages/brand-system/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/tampiloka-cloudflare.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-
 concurrency:
-  group: tampiloka-cloudflare-production
+  group: cloudflare-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    if: github.ref == 'refs/heads/master'
+  build:
+    name: Build ${{ matrix.app }} Worker
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: cloudflare-production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: tampiloka
+            package: "@tampiloka/web"
+            site: "https://tampiloka.site"
+          - app: temura
+            package: "@temura/web"
+            site: "https://temura.tampiloka.site"
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
-      NEXT_PUBLIC_TEMURA_URL: ${{ vars.NEXT_PUBLIC_TEMURA_URL }}
+      NEXT_PUBLIC_SITE_URL: ${{ matrix.site }}
+      NEXT_PUBLIC_TEMURA_URL: "https://temura.tampiloka.site"
+      NEXTAUTH_URL: "https://temura.tampiloka.site"
       NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
       NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
       NEXT_PUBLIC_YANDEX_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION }}
+      NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check deployment prerequisites
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        shell: bash
-        run: |
-          missing=0
-          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_TEMURA_URL; do
-            if [[ -z "${!key}" ]]; then
-              echo "::error::Configure $key in cloudflare-production. See docs/tampiloka-cloudflare-workflow.md."
-              missing=1
-            fi
-          done
-          node <<'NODE'
-          const fs = require('node:fs');
-          const scripts = JSON.parse(fs.readFileSync('apps/tampiloka/package.json', 'utf8')).scripts;
-          for (const name of ['build:cloudflare', 'deploy:cloudflare']) {
-            if (!scripts?.[name]) {
-              console.error(`::error::Missing ${name} in apps/tampiloka/package.json. Complete the Cloudflare adapter setup described in docs/tampiloka-cloudflare-workflow.md.`);
-              process.exitCode = 1;
-            }
-          }
-          for (const name of ['NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_TEMURA_URL']) {
-            try {
-              const url = new URL(process.env[name]);
-              if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
-            } catch {
-              console.error(`::error::${name} must be a valid public HTTPS URL.`);
-              process.exitCode = 1;
-            }
-          }
-          NODE
-          if [[ "$missing" != 0 ]]; then exit 1; fi
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: "11.19.0"
@@ -67,10 +63,84 @@ jobs:
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build Cloudflare application
-        run: pnpm --filter @tampiloka/web run build:cloudflare
-      - name: Deploy Cloudflare application
+      - name: Build Worker
+        run: pnpm --filter "${{ matrix.package }}" run build:cloudflare
+      - name: Save exact build output for production
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-${{ matrix.app }}-${{ github.sha }}
+          path: |
+            apps/${{ matrix.app }}/.cloudflare
+            apps/${{ matrix.app }}/.open-next
+            apps/${{ matrix.app }}/dist
+            apps/${{ matrix.app }}/.next
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy ${{ matrix.app }} Worker
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: cloudflare-production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: tampiloka
+            package: "@tampiloka/web"
+            site: "https://tampiloka.site"
+          - app: temura
+            package: "@temura/web"
+            site: "https://temura.tampiloka.site"
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: ${{ matrix.site }}
+      NEXT_PUBLIC_TEMURA_URL: "https://temura.tampiloka.site"
+      NEXTAUTH_URL: "https://temura.tampiloka.site"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deployment credentials are configured
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm --filter @tampiloka/web run deploy:cloudflare
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Set CLOUDFLARE_API_TOKEN in cloudflare-production"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Set CLOUDFLARE_ACCOUNT_ID in cloudflare-production"; exit 1; }
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.19.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Install locked deployment dependencies
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-${{ matrix.app }}-${{ github.sha }}
+          path: apps/${{ matrix.app }}
+      - name: Deploy tested build
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter "${{ matrix.package }}" run deploy:cloudflare
+      - name: Verify production pricing response
+        env:
+          SITE: ${{ matrix.site }}
+          APP: ${{ matrix.app }}
+        run: |
+          if [ "$APP" = tampiloka ]; then
+            curl --fail --silent --show-error --retry 3 --max-time 30 "$SITE/paket?family=cafe&billing=annual" -o "$RUNNER_TEMP/pricing.html"
+            grep -q '499.000' "$RUNNER_TEMP/pricing.html"
+            grep -q '690.000' "$RUNNER_TEMP/pricing.html"
+          else
+            curl --fail --silent --show-error --retry 3 --max-time 30 "$SITE/harga" -o "$RUNNER_TEMP/pricing.html"
+            grep -q '79.000' "$RUNNER_TEMP/pricing.html"
+            grep -q '249.000' "$RUNNER_TEMP/pricing.html"
+          fi
