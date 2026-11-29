@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { families } from "../lib/service-pricing.mjs";
@@ -118,10 +119,24 @@ try {
   const listbox = page.getByRole("listbox");
   await listbox.waitFor({ state: "visible" });
   assert.equal(await listbox.locator('[role="option"][data-value="cafe"]').getAttribute("aria-selected"), "true");
+  // Base UI mounts and focuses its popup separately. Anchor keyboard navigation
+  // to the first option, then wait for each focus/highlight update before Enter.
+  await listbox.locator('[role="option"][data-value="cafe"]').focus();
+  await page.keyboard.press("Home");
+  await page.waitForFunction(() => {
+    const option = document.querySelector('[role="listbox"] [role="option"][data-value="cafe"]');
+    return option === document.activeElement && option?.hasAttribute("data-highlighted");
+  });
   await page.keyboard.press("ArrowDown");
+  await page.waitForFunction(() => {
+    const option = document.querySelector('[role="listbox"] [role="option"][data-value="commerce"]');
+    return option === document.activeElement && option?.hasAttribute("data-highlighted");
+  });
   await page.keyboard.press("Enter");
+  await listbox.waitFor({ state: "hidden" });
   await page.waitForFunction(() => document.getElementById("pricing-family")?.getAttribute("data-value") === "commerce");
   await picker.press("Enter");
+  await listbox.waitFor({ state: "visible" });
   await page.keyboard.press("Escape");
   await listbox.waitFor({ state: "hidden" });
   assert.equal(await picker.getAttribute("data-value"), "commerce");
@@ -368,6 +383,24 @@ try {
   assert.equal(new URL(page.url()).hash, "#estimasi-website-signature", "Legacy standard package anchors still select the requested plan");
   assert.deepEqual(errors, [], "No uncaught browser errors");
   console.log(`Responsive widths and browser runtime passed. Screenshots: ${screenshots}`);
+} catch (error) {
+  const ui = await page.evaluate(() => ({
+    url: location.href,
+    activeElement: document.activeElement?.outerHTML,
+    selects: [...document.querySelectorAll('[role="combobox"]')].map(element => ({
+      id: element.id, value: element.getAttribute("data-value"), expanded: element.getAttribute("aria-expanded"), controls: element.getAttribute("aria-controls"),
+    })),
+    options: [...document.querySelectorAll('[role="listbox"] [role="option"]')].map(element => ({
+      value: element.getAttribute("data-value"), selected: element.getAttribute("aria-selected"), highlighted: element.hasAttribute("data-highlighted"), focused: element === document.activeElement, text: element.textContent,
+    })),
+    summaries: [...document.querySelectorAll(".service-summary")].map(element => element.textContent),
+  })).catch(failure => ({ inspectionError: String(failure) }));
+  await Promise.allSettled([
+    writeFile(resolve(screenshots, "pricing-failure.json"), JSON.stringify({ error: String(error), browserErrors: errors, ui }, null, 2)),
+    page.screenshot({ path: resolve(screenshots, "pricing-failure.png"), timeout: 10000 }),
+  ]);
+  console.error(`Pricing QA failed at ${page.url()}. Diagnostics: ${screenshots}`);
+  throw error;
 } finally {
   await browser.close();
 }
