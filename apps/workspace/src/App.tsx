@@ -1,0 +1,552 @@
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  Bell,
+  Building2,
+  ChevronRight,
+  ExternalLink,
+  Home,
+  LogOut,
+  Plus,
+  Settings,
+  ShieldAlert,
+  Ticket,
+} from "lucide-react";
+import {
+  acceptInvitation,
+  createOrganization,
+  fetchWorkspaceContext,
+  formatRoleLabel,
+  getIdentityBaseUrl,
+  getInitials,
+  loadLastWorkspace,
+  saveLastWorkspace,
+  signInWithEmail,
+  signOut,
+  signUpWithEmail,
+  type WorkspaceContext,
+  type WorkspaceEntry,
+} from "./lib/identity-client";
+
+type NavTab = "beranda" | "bisnis" | "notifikasi" | "pengaturan";
+
+export function App() {
+  const [context, setContext] = useState<WorkspaceContext | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<NavTab>("bisnis");
+  const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
+
+  // Auth form state
+  const [authMode, setAuthMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // New org & invitation forms
+  const [newOrgName, setNewOrgName] = useState("");
+  const [inviteToken, setInviteToken] = useState("");
+
+  const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const ws = await fetchWorkspaceContext({
+        returnTo,
+        lastWorkspace: loadLastWorkspace(),
+      });
+      setContext(ws);
+      if (ws?.workspaces.length === 1) {
+        setSelectedOrgId(ws.workspaces[0]!.organization.id);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal memuat sesi.");
+    } finally {
+      setLoading(false);
+    }
+  }, [returnTo]);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  async function handleAuthSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    try {
+      if (authMode === "sign-in") {
+        await signInWithEmail(email, password);
+      } else {
+        await signUpWithEmail(name, email, password);
+      }
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Autentikasi gagal.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleCreateOrg(e: FormEvent) {
+    e.preventDefault();
+    const slug = newOrgName
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (!slug) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await createOrganization({ name: newOrgName.trim(), slug });
+      setNewOrgName("");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal membuat bisnis.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleAcceptInvite(e: FormEvent) {
+    e.preventDefault();
+    if (!inviteToken.trim()) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await acceptInvitation(inviteToken.trim());
+      setInviteToken("");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Undangan gagal diproses.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function openService(ws: WorkspaceEntry, serviceUrl: string, serviceId: string) {
+    saveLastWorkspace({
+      organizationId: ws.organization.id,
+      outletId: ws.outlets[0]?.id ?? null,
+      serviceInstanceId: serviceId,
+    });
+    window.location.assign(serviceUrl);
+  }
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-stone-50 text-sm text-zinc-500">
+        Memuat ruang kerja Tampiloka...
+      </div>
+    );
+  }
+
+  // Unauthenticated view
+  if (!context) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4 py-12">
+        <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+          <div className="mb-6">
+            <div className="text-xl font-bold tracking-tight text-zinc-900">
+              tampiloka.
+            </div>
+            <h1 className="mt-2 text-2xl font-semibold text-zinc-900">
+              {authMode === "sign-in"
+                ? "Masuk ke akun Tampiloka"
+                : "Buat akun Tampiloka"}
+            </h1>
+            <p className="mt-1 text-sm text-zinc-500">
+              Satu akun untuk seluruh bisnis, kasir, dan layanan Anda.
+            </p>
+          </div>
+
+          {error && (
+            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleAuthSubmit} className="space-y-4">
+            {authMode === "sign-up" && (
+              <div>
+                <label className="mb-1 block text-xs font-medium text-zinc-700">
+                  Nama Lengkap
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Andi Pratama"
+                  className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900"
+                />
+              </div>
+            )}
+            <div>
+              <label className="mb-1 block text-xs font-medium text-zinc-700">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="nama@bisnis.id"
+                className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-zinc-700">
+                Kata Sandi
+              </label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimal 8 karakter"
+                className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-50"
+            >
+              {submitting
+                ? "Memproses..."
+                : authMode === "sign-in"
+                  ? "Masuk"
+                  : "Daftar"}
+            </button>
+          </form>
+
+          <div className="mt-4">
+            <a
+              href={`${getIdentityBaseUrl()}/api/auth/sign-in/social?provider=google`}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
+            >
+              Lanjutkan dengan Google
+            </a>
+          </div>
+
+          <div className="mt-6 text-center text-xs text-zinc-500">
+            {authMode === "sign-in" ? (
+              <>
+                Belum punya akun?{" "}
+                <button
+                  type="button"
+                  onClick={() => setAuthMode("sign-up")}
+                  className="font-medium text-zinc-900 underline"
+                >
+                  Daftar sekarang
+                </button>
+              </>
+            ) : (
+              <>
+                Sudah punya akun?{" "}
+                <button
+                  type="button"
+                  onClick={() => setAuthMode("sign-in")}
+                  className="font-medium text-zinc-900 underline"
+                >
+                  Masuk
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const selectedWorkspace =
+    context.workspaces.find((w) => w.organization.id === selectedOrgId) ?? null;
+
+  return (
+    <div className="min-h-screen bg-stone-50 pb-24">
+      <header className="border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
+          <div className="text-lg font-bold tracking-tight text-zinc-900">
+            tampiloka.
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-zinc-500">{context.user.email}</span>
+            <button
+              type="button"
+              onClick={async () => {
+                await signOut();
+                setContext(null);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
+            >
+              <LogOut className="h-3.5 w-3.5" /> Keluar
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-5 py-8">
+        {context.recommendedDestination.action === "access_denied" && (
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
+            <div>
+              <div className="font-semibold">Akses ditolak</div>
+              <p className="mt-0.5 text-xs">
+                {context.recommendedDestination.reason}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {context.recommendedDestination.action === "redirect_return_to" && (
+          <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-zinc-900 bg-zinc-900 p-4 text-white">
+            <div>
+              <div className="text-sm font-semibold">
+                Lanjutkan ke layanan tujuan
+              </div>
+              <div className="text-xs text-zinc-300">
+                {context.recommendedDestination.url}
+              </div>
+            </div>
+            <a
+              href={context.recommendedDestination.url}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-900"
+            >
+              Buka <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
+
+        {error && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+            {activeTab === "bisnis" && "Bisnis Anda"}
+            {activeTab === "beranda" && `Halo, ${context.user.name}`}
+            {activeTab === "notifikasi" && "Notifikasi & Undangan"}
+            {activeTab === "pengaturan" && "Pengaturan Akun"}
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">
+            {activeTab === "bisnis" &&
+              "Pilih bisnis yang ingin Anda kelola hari ini."}
+            {activeTab === "beranda" &&
+              "Ringkasan ruang kerja dan akses cepat ke layanan aktif."}
+            {activeTab === "notifikasi" &&
+              "Terima undangan bergabung ke bisnis atau outlet."}
+            {activeTab === "pengaturan" &&
+              "Kelola profil akun Tampiloka terpusat Anda."}
+          </p>
+        </div>
+
+        {(activeTab === "bisnis" || activeTab === "beranda") && (
+          <div className="space-y-4">
+            {context.workspaces.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center">
+                <p className="text-sm font-medium text-zinc-900">
+                  Belum ada bisnis yang terhubung dengan akun ini.
+                </p>
+                <p className="mt-1 text-xs text-zinc-500">
+                  Buat bisnis baru di bawah ini atau masukkan token undangan
+                  dari pemilik bisnis.
+                </p>
+              </div>
+            ) : (
+              context.workspaces.map((ws) => {
+                const isSelected = selectedOrgId === ws.organization.id;
+                const serviceSummary =
+                  ws.services.map((s) => s.serviceType).join(", ") || "Layanan";
+                return (
+                  <div
+                    key={ws.organization.id}
+                    className="overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:border-zinc-300"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedOrgId(isSelected ? null : ws.organization.id)
+                      }
+                      className="flex w-full items-center justify-between gap-4 p-4 text-left"
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-sm font-semibold text-white">
+                          {getInitials(ws.organization.name)}
+                        </div>
+                        <div>
+                          <div className="font-semibold text-zinc-900">
+                            {ws.organization.name}
+                          </div>
+                          <div className="text-xs text-zinc-500 capitalize">
+                            {serviceSummary} · {ws.outlets.length} outlet
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+                          {formatRoleLabel(ws.primaryRole)}
+                        </span>
+                        <ChevronRight
+                          className={`h-4 w-4 text-zinc-400 transition ${
+                            isSelected ? "rotate-90" : ""
+                          }`}
+                        />
+                      </div>
+                    </button>
+
+                    {isSelected && selectedWorkspace && (
+                      <div className="border-t border-zinc-100 bg-stone-50/70 px-4 py-3.5">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                          Layanan Aktif
+                        </div>
+                        {selectedWorkspace.services.length === 0 ? (
+                          <p className="mt-2 text-xs text-zinc-500">
+                            Belum ada layanan terdaftar untuk bisnis ini.
+                          </p>
+                        ) : (
+                          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                            {selectedWorkspace.services.map((svc) => (
+                              <button
+                                key={svc.id}
+                                type="button"
+                                onClick={() =>
+                                  openService(ws, svc.baseUrl, svc.id)
+                                }
+                                className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-left text-sm hover:border-zinc-900"
+                              >
+                                <div>
+                                  <div className="font-medium text-zinc-900">
+                                    {svc.label}
+                                  </div>
+                                  <div className="text-xs text-zinc-500">
+                                    {svc.baseUrl}
+                                  </div>
+                                </div>
+                                <ExternalLink className="h-4 w-4 text-zinc-400" />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            )}
+
+            <form
+              onSubmit={handleCreateOrg}
+              className="mt-6 flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-4 sm:flex-row"
+            >
+              <input
+                type="text"
+                value={newOrgName}
+                onChange={(e) => setNewOrgName(e.target.value)}
+                placeholder="Tambah bisnis baru (mis. Gula Padi)"
+                className="flex-1 rounded-xl border border-zinc-200 px-3.5 py-2 text-sm outline-none focus:border-zinc-900"
+              />
+              <button
+                type="submit"
+                disabled={submitting || !newOrgName.trim()}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              >
+                <Plus className="h-4 w-4" /> Buat Bisnis
+              </button>
+            </form>
+          </div>
+        )}
+
+        {activeTab === "notifikasi" && (
+          <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
+              <Ticket className="h-4 w-4" /> Terima Undangan Bisnis
+            </div>
+            <p className="mt-1 text-xs text-zinc-500">
+              Undangan tertunda untuk akun Anda:{" "}
+              <strong>{context.pendingInvitationCount}</strong>
+            </p>
+            <form
+              onSubmit={handleAcceptInvite}
+              className="mt-4 flex flex-col gap-2 sm:flex-row"
+            >
+              <input
+                type="text"
+                value={inviteToken}
+                onChange={(e) => setInviteToken(e.target.value)}
+                placeholder="Masukkan token undangan (tok_...)"
+                className="flex-1 rounded-xl border border-zinc-200 px-3.5 py-2 text-sm outline-none focus:border-zinc-900"
+              />
+              <button
+                type="submit"
+                disabled={submitting || !inviteToken.trim()}
+                className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              >
+                Gabung
+              </button>
+            </form>
+          </div>
+        )}
+
+        {activeTab === "pengaturan" && (
+          <div className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
+            <div className="grid gap-3">
+              <div>
+                <div className="text-xs text-zinc-500">Nama</div>
+                <div className="font-medium text-zinc-900">
+                  {context.user.name}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-zinc-500">Email</div>
+                <div className="font-medium text-zinc-900">
+                  {context.user.email}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-zinc-500">Identity Server</div>
+                <div className="font-mono text-xs text-zinc-700">
+                  {getIdentityBaseUrl()}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto grid max-w-3xl grid-cols-4 px-2 py-2">
+          {(
+            [
+              { id: "beranda", label: "Beranda", icon: Home },
+              { id: "bisnis", label: "Bisnis", icon: Building2 },
+              { id: "notifikasi", label: "Notifikasi", icon: Bell },
+              { id: "pengaturan", label: "Pengaturan", icon: Settings },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-medium transition ${
+                activeTab === id
+                  ? "text-zinc-900"
+                  : "text-zinc-400 hover:text-zinc-700"
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+}

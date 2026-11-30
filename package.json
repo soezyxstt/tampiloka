@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "dev:tampiloka": "turbo run dev --filter=@tampiloka/web",
+    "dev:workspace": "turbo run dev --filter=@tampiloka/workspace",
     "dev:temura": "turbo run dev --filter=@temura/web",
     "build": "turbo run build",
     "lint": "turbo run lint",
