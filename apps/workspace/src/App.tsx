@@ -9,6 +9,7 @@ import {
   Plus,
   Settings,
   ShieldAlert,
+  ShieldCheck,
   Ticket,
 } from "lucide-react";
 import {
@@ -21,19 +22,36 @@ import {
   loadLastWorkspace,
   saveLastWorkspace,
   signInWithEmail,
+  signInWithGoogle,
   signOut,
   signUpWithEmail,
   type WorkspaceContext,
   type WorkspaceEntry,
 } from "./lib/identity-client";
+import { AdminConsole } from "./admin/AdminConsole";
+import { fetchAdminCapabilities, type Capability } from "./admin/api";
+import { WorkspaceFeedbackForm } from "./admin/WorkspaceFeedbackForm";
 
-type NavTab = "beranda" | "bisnis" | "notifikasi" | "pengaturan";
+type NavTab = "beranda" | "bisnis" | "notifikasi" | "pengaturan" | "administrasi";
+
+const defaultNavigation = [
+  { id: "beranda", label: "Beranda", icon: Home },
+  { id: "bisnis", label: "Bisnis", icon: Building2 },
+  { id: "notifikasi", label: "Notifikasi", icon: Bell },
+  { id: "pengaturan", label: "Pengaturan", icon: Settings },
+] as const;
+const adminNavigation = { id: "administrasi", label: "Administrasi", icon: ShieldCheck } as const;
 
 export function App() {
   const [context, setContext] = useState<WorkspaceContext | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<NavTab>("bisnis");
+  const [requestedTab, setActiveTab] = useState<NavTab>("bisnis");
+  const [adminAccess, setAdminAccess] = useState<{ userId: string; capabilities: Capability[] }>();
+  const verifiedUserId = context?.user.emailVerified ? context.user.id : undefined;
+  const capabilities = adminAccess?.userId === verifiedUserId ? adminAccess?.capabilities : undefined;
+  const canUseAdmin = Boolean(capabilities?.length);
+  const activeTab = requestedTab === "administrasi" && !canUseAdmin ? "bisnis" : requestedTab;
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
 
   // Auth form state
@@ -72,6 +90,16 @@ export function App() {
     void refresh();
   }, [refresh]);
 
+  useEffect(() => {
+    if (!verifiedUserId) return;
+    const abort = new AbortController();
+    fetchAdminCapabilities(abort.signal).then(
+      (grants) => { if (!abort.signal.aborted) setAdminAccess({ userId: verifiedUserId, capabilities: grants }); },
+      () => { if (!abort.signal.aborted) setAdminAccess(undefined); },
+    );
+    return () => abort.abort();
+  }, [verifiedUserId]);
+
   async function handleAuthSubmit(e: FormEvent) {
     e.preventDefault();
     setSubmitting(true);
@@ -107,6 +135,17 @@ export function App() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal membuat bisnis.");
     } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setSubmitting(true);
+    setError(null);
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal masuk dengan Google.");
       setSubmitting(false);
     }
   }
@@ -227,12 +266,14 @@ export function App() {
           </form>
 
           <div className="mt-4">
-            <a
-              href={`${getIdentityBaseUrl()}/api/auth/sign-in/social?provider=google`}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleGoogleSignIn}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50 disabled:opacity-50"
             >
               Lanjutkan dengan Google
-            </a>
+            </button>
           </div>
 
           <div className="mt-6 text-center text-xs text-zinc-500">
@@ -282,6 +323,7 @@ export function App() {
               onClick={async () => {
                 await signOut();
                 setContext(null);
+                setAdminAccess(undefined);
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
             >
@@ -335,6 +377,7 @@ export function App() {
             {activeTab === "beranda" && `Halo, ${context.user.name}`}
             {activeTab === "notifikasi" && "Notifikasi & Undangan"}
             {activeTab === "pengaturan" && "Pengaturan Akun"}
+            {activeTab === "administrasi" && "Administrasi Tampiloka"}
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
             {activeTab === "bisnis" &&
@@ -495,6 +538,10 @@ export function App() {
           </div>
         )}
 
+        {activeTab === "notifikasi" && <WorkspaceFeedbackForm workspaces={context.workspaces} />}
+
+        {activeTab === "administrasi" && capabilities && <AdminConsole capabilities={capabilities} />}
+
         {activeTab === "pengaturan" && (
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
             <div className="grid gap-3">
@@ -521,19 +568,13 @@ export function App() {
         )}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto grid max-w-3xl grid-cols-4 px-2 py-2">
-          {(
-            [
-              { id: "beranda", label: "Beranda", icon: Home },
-              { id: "bisnis", label: "Bisnis", icon: Building2 },
-              { id: "notifikasi", label: "Notifikasi", icon: Bell },
-              { id: "pengaturan", label: "Pengaturan", icon: Settings },
-            ] as const
-          ).map(({ id, label, icon: Icon }) => (
+      <nav aria-label="Ruang kerja" className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-white/95 backdrop-blur">
+        <div className={`mx-auto grid max-w-3xl px-2 py-2 ${canUseAdmin ? "grid-cols-5" : "grid-cols-4"}`}>
+          {(canUseAdmin ? [...defaultNavigation, adminNavigation] : defaultNavigation).map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
+              aria-current={activeTab === id ? "page" : undefined}
               onClick={() => setActiveTab(id)}
               className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-medium transition ${
                 activeTab === id
