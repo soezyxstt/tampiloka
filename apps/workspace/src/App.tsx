@@ -593,7 +593,7 @@ export function App() {
               onClick={() => setActiveTab(id)}
               className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-medium transition ${
                 activeTab === id
-                  ? "text-zinc-900"
+                  ? "bg-zinc-900 text-white"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >

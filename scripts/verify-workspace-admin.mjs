@@ -96,7 +96,9 @@ try {
   await login(admin, operator);
   await admin.getByText("Akses administrasi gagal diperiksa.").waitFor();
   await admin.getByRole("button", { name: "Coba lagi" }).click();
-  await admin.getByRole("button", { name: "Administrasi", exact: true }).click();
+  const adminNavigation = admin.getByRole("button", { name: "Administrasi", exact: true });
+  await adminNavigation.click();
+  assert.equal(await adminNavigation.getAttribute("aria-current"), "page");
   await admin.getByText("Organisasi baru", { exact: true }).click();
   await admin.getByLabel("Nama organisasi").fill("Studio Pilot");
   await admin.getByLabel("Slug organisasi").fill("studio-pilot");
@@ -114,6 +116,7 @@ try {
   await admin.getByLabel("Radius dalam meter").fill("100");
   await admin.getByRole("button", { name: "Simpan geofence" }).click();
   await admin.getByRole("button", { name: "Hapus geofence" }).waitFor();
+  assert.equal(await adminNavigation.getAttribute("aria-current"), "page");
   await admin.getByText("Outlet baru", { exact: true }).click();
 
   const screenshots = process.env.WORKSPACE_SCREENSHOTS_DIR;
