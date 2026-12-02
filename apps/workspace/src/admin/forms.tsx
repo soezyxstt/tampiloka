@@ -1,16 +1,16 @@
 import { cloneElement, useId, useState, type FormEvent, type ReactElement, type ReactNode } from "react";
 import type { EntityStatus } from "./api";
 
-export const fieldClass = "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800";
-export const primaryClass = "min-h-10 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-50";
-export const secondaryClass = "min-h-10 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-50 disabled:opacity-50";
+export const fieldClass = "type-body w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800";
+export const primaryClass = "type-label min-h-10 rounded-lg bg-zinc-900 px-3 py-2 text-white hover:bg-zinc-700 disabled:opacity-50";
+export const secondaryClass = "type-label min-h-10 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 hover:bg-zinc-50 disabled:opacity-50";
 export const sectionClass = "space-y-3 rounded-xl border border-zinc-200 bg-white p-4 sm:p-5";
 
 export function Field({ label, children }: { label: string; children: ReactElement<{ id?: string }> }) {
   const id = useId();
   return (
-    <div className="min-w-0 space-y-1 text-sm font-medium text-zinc-700">
-      <label className="block" htmlFor={id}>{label}</label>
+    <div className="min-w-0 space-y-1">
+      <label className="type-label block text-zinc-700" htmlFor={id}>{label}</label>
       {cloneElement(children, { id })}
     </div>
   );
@@ -51,7 +51,7 @@ export function AdminForm({
         <div className="flex flex-wrap items-center gap-2">
           <button type="submit" className={primaryClass}>{saving ? "Menyimpan…" : submitLabel}</button>
           {result && (
-            <p role={result.error ? "alert" : "status"} className={`text-sm ${result.error ? "text-red-700" : "text-emerald-700"}`}>
+            <p role={result.error ? "alert" : "status"} className={`type-caption ${result.error ? "text-red-700" : "text-emerald-700"}`}>
               {result.message}
             </p>
           )}

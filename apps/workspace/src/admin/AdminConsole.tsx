@@ -66,7 +66,7 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
         )}
         {capabilities.includes("directory") && (
           <details>
-            <summary className="cursor-pointer text-sm font-medium">Organisasi baru</summary>
+            <summary className="type-label cursor-pointer">Organisasi baru</summary>
             <div className="mt-3"><OrganizationEditor changed={(organization) => {
               setSelected(organization);
               setPanel("directory");

@@ -170,7 +170,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
         <h3 className="font-semibold">Outlet</h3>
         {resources.outlets.map((outlet) => (
           <details key={outlet.id} className="rounded-lg border border-zinc-200 p-3">
-            <summary className="cursor-pointer text-sm font-medium">{outlet.name}</summary>
+            <summary className="type-label cursor-pointer">{outlet.name}</summary>
             <div className="mt-3">
               <OutletEditor outlet={outlet} orgPath={orgPath} changed={changed} />
               <GeofenceEditor outlet={outlet} orgPath={orgPath} changed={changed} />
@@ -178,7 +178,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
           </details>
         ))}
         <details className="rounded-lg border border-zinc-200 p-3">
-          <summary className="cursor-pointer text-sm font-medium">Outlet baru</summary>
+          <summary className="type-label cursor-pointer">Outlet baru</summary>
           <div className="mt-3"><OutletEditor orgPath={orgPath} changed={changed} /></div>
         </details>
       </section>
@@ -186,7 +186,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
         <h3 className="font-semibold">Instans layanan</h3>
         {resources.services.map((service) => (
           <details key={service.id} className="rounded-lg border border-zinc-200 p-3">
-            <summary className="cursor-pointer text-sm font-medium">{service.label}</summary>
+            <summary className="type-label cursor-pointer">{service.label}</summary>
             <div className="mt-3">
               <ServiceEditor service={service} orgPath={orgPath} changed={changed} />
               <ServiceDomains service={service} orgPath={orgPath} />
@@ -194,7 +194,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
           </details>
         ))}
         <details className="rounded-lg border border-zinc-200 p-3">
-          <summary className="cursor-pointer text-sm font-medium">Layanan baru</summary>
+          <summary className="type-label cursor-pointer">Layanan baru</summary>
           <div className="mt-3"><ServiceEditor orgPath={orgPath} changed={changed} /></div>
         </details>
       </section>

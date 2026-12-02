@@ -378,7 +378,7 @@ export function App() {
         {currentAdminAccess?.failed && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3">
             <p role="alert" className="text-sm text-zinc-700">Akses administrasi gagal diperiksa.</p>
-            <button type="button" className="text-sm font-medium text-zinc-900 underline" onClick={() => {
+            <button type="button" className="type-label text-zinc-900 underline" onClick={() => {
               setAdminAccess(undefined);
               setAdminAccessAttempt((attempt) => attempt + 1);
             }}>Coba lagi</button>
@@ -591,7 +591,7 @@ export function App() {
               aria-label={label}
               aria-current={activeTab === id ? "page" : undefined}
               onClick={() => setActiveTab(id)}
-              className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-medium transition ${
+              className={`type-label-sm flex flex-col items-center gap-1 rounded-xl py-1.5 transition ${
                 activeTab === id
                   ? "bg-zinc-900 text-white"
                   : "text-zinc-600 hover:text-zinc-900"

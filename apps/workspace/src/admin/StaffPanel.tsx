@@ -98,7 +98,7 @@ export function StaffPanel({ resources, orgPath }: { resources: Resources; orgPa
             {roster.data.members.length === 0 && <p className="text-sm text-zinc-600">Belum ada anggota.</p>}
             {roster.data.members.map((member) => (
               <details key={member.id} className="rounded-lg border border-zinc-200 p-3">
-                <summary className="cursor-pointer text-sm">
+                <summary className="type-label cursor-pointer">
                   <strong>{member.name}</strong> <span className="break-all text-zinc-600">{member.email}</span>
                 </summary>
                 <div className="mt-3 space-y-3">

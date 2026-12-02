@@ -100,9 +100,21 @@ try {
   await adminNavigation.click();
   assert.equal(await adminNavigation.getAttribute("aria-current"), "page");
   await admin.getByText("Organisasi baru", { exact: true }).click();
-  await admin.getByLabel("Nama organisasi").fill("Studio Pilot");
+  const organizationName = admin.getByLabel("Nama organisasi");
+  const createOrganization = admin.getByRole("button", { name: "Buat organisasi" });
+  const typography = await organizationName.evaluate(async (field) => {
+    await document.fonts.ready;
+    const input = getComputedStyle(field);
+    const label = getComputedStyle(field.labels[0]);
+    const interLoaded = Array.from(document.fonts).some((face) =>
+      face.family === "Inter" && face.status === "loaded");
+    return { inputSize: input.fontSize, inputWeight: input.fontWeight, labelWeight: label.fontWeight, interLoaded };
+  });
+  assert.deepEqual(typography, { inputSize: "16px", inputWeight: "400", labelWeight: "600", interLoaded: true });
+  assert.equal(await createOrganization.evaluate((button) => getComputedStyle(button).fontWeight), "600");
+  await organizationName.fill("Studio Pilot");
   await admin.getByLabel("Slug organisasi").fill("studio-pilot");
-  await admin.getByRole("button", { name: "Buat organisasi" }).click();
+  await createOrganization.click();
   await admin.getByRole("heading", { name: "Studio Pilot (studio-pilot)" }).waitFor();
   await admin.getByRole("option", { name: "Studio Pilot (studio-pilot)" }).waitFor({ state: "attached" });
   await admin.getByText("Organisasi baru", { exact: true }).click();
