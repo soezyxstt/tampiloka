@@ -3,11 +3,27 @@ import test from "node:test";
 import {
   getAuthorizationResult,
   getOAuthContinuation,
+  getSignInOrigin,
+  getSignInRestartUrl,
 } from "../app/auth/sign-in/oauth-continuation.ts";
 
 const origin = "https://app.tampiloka.site";
 const callback = origin + "/auth/callback";
 
+test("returns a failed native sign-in to the installed application", () => {
+  const start = origin + "/auth/start";
+  assert.equal(getSignInRestartUrl("tampiloka://auth/callback", start), "tampiloka://auth/start");
+  assert.equal(getSignInRestartUrl(callback, start), start);
+});
+
+test("requires an explicitly configured safe Identity or portal origin", () => {
+  assert.equal(getSignInOrigin(undefined), null);
+  assert.equal(getSignInOrigin(" "), null);
+  assert.equal(getSignInOrigin("http://app.tampiloka.site"), null);
+  assert.equal(getSignInOrigin(origin + "/auth/start"), null);
+  assert.equal(getSignInOrigin(origin + "/"), origin);
+  assert.equal(getSignInOrigin("http://127.0.0.1:5175"), "http://127.0.0.1:5175");
+});
 test("forwards the signed OAuth parameter set and pins the callback destination", () => {
   const query = {
     sig: "fixture-signature",

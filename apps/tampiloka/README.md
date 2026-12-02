@@ -16,8 +16,9 @@ voice and presentation constraints are recorded in this app's `AGENTS.md`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL and metadata origin for production | `https://tampiloka.site` |
 | `NEXT_PUBLIC_TEMURA_URL` | Origin for the Temura digital-invitation application | Development: `http://localhost:3001`<br />Production: `https://temura.tampiloka.site` |
-| `IDENTITY_ORIGIN` | Identity origin used by the sign-in page | `https://auth.tampiloka.site` |
-| `PORTAL_ORIGIN` | Workspace origin that starts OAuth and receives web callbacks | `https://app.tampiloka.site` |
+| `IDENTITY_ORIGIN` | Identity origin used by the sign-in page | unset |
+| `PORTAL_ORIGIN` | Workspace origin that starts OAuth and receives web callbacks | unset |
+| `GOOGLE_SIGN_IN_ENABLED` | Shows Google sign-in after the matching Identity environment is configured | `false` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag token | empty |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` token | empty |
 | `NEXT_PUBLIC_YANDEX_SITE_VERIFICATION` | Yandex Webmaster verification token | empty |
@@ -67,7 +68,9 @@ pnpm --filter @tampiloka/web run deploy:cloudflare --env staging
 
 Run deployment using the Cloudflare credentials from the confirmed Tampiloka
 staging project and folder in Infisical. Test the linked staging Identity and
-portal before activating the matching production sign-in route.
+portal before activating the matching production sign-in route. Enable
+production sign-in by setting both production origins after Identity readiness,
+OAuth client registration, and portal callback routing pass.
 
 ## SEO
 

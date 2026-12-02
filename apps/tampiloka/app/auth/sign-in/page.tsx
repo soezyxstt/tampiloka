@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getOAuthContinuation } from "./oauth-continuation";
+import { getOAuthContinuation, getSignInOrigin, getSignInRestartUrl } from "./oauth-continuation";
 import { SignInForm } from "./sign-in-form";
 
 export const dynamic = "force-dynamic";
@@ -15,17 +15,16 @@ export default async function SignInPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
-  const identityBaseUrl =
-    process.env.IDENTITY_ORIGIN ??
-    process.env.NEXT_PUBLIC_IDENTITY_URL ??
-    "https://auth.tampiloka.site";
-  const workspaceBaseUrl =
-    process.env.PORTAL_ORIGIN ??
-    process.env.NEXT_PUBLIC_WORKSPACE_URL ??
-    "https://app.tampiloka.site";
-  const startUrl = new URL("/auth/start", workspaceBaseUrl).href;
-  if (!query.sig) redirect(startUrl);
-  const continuation = getOAuthContinuation(query, workspaceBaseUrl);
+  const identityBaseUrl = getSignInOrigin(
+    process.env.IDENTITY_ORIGIN ?? process.env.NEXT_PUBLIC_IDENTITY_URL,
+  );
+  const workspaceBaseUrl = getSignInOrigin(
+    process.env.PORTAL_ORIGIN ?? process.env.NEXT_PUBLIC_WORKSPACE_URL,
+  );
+  const startUrl = workspaceBaseUrl && new URL("/auth/start", workspaceBaseUrl).href;
+  if (identityBaseUrl && startUrl && !query.sig) redirect(startUrl);
+  const continuation = workspaceBaseUrl && getOAuthContinuation(query, workspaceBaseUrl);
+  const restartUrl = startUrl && getSignInRestartUrl(query.redirect_uri, startUrl);
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
@@ -41,17 +40,23 @@ export default async function SignInPage({
             Satu akun Tampiloka untuk seluruh bisnis, outlet, dan layanan.
           </p>
         </div>
-        {continuation ? (
+        {!identityBaseUrl || !restartUrl ? (
+          <p className="text-sm text-zinc-700">
+            Halaman masuk belum tersedia.{" "}
+            <a className="underline" href="/">Kembali ke beranda</a>
+          </p>
+        ) : continuation ? (
           <SignInForm
             identityBaseUrl={identityBaseUrl}
             continuation={continuation}
+            googleEnabled={process.env.GOOGLE_SIGN_IN_ENABLED === "true"}
             googleFailed={Boolean(query.error)}
-            startUrl={startUrl}
+            restartUrl={restartUrl}
           />
         ) : (
           <p className="text-sm text-zinc-700">
             Permintaan masuk tidak valid.{" "}
-            <a className="underline" href={startUrl}>Mulai lagi</a>
+            <a className="underline" href={restartUrl}>Mulai lagi</a>
           </p>
         )}
       </div>

@@ -2,6 +2,9 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
 export default defineConfig(async ({ mode }) => {
+  const googleSignInEnabled = bindings.text(
+    process.env.GOOGLE_SIGN_IN_ENABLED === "true" ? "true" : "false",
+  );
   if (mode === "staging") {
     return {
       worker: defineWorker({
@@ -20,12 +23,15 @@ export default defineConfig(async ({ mode }) => {
           ASSETS: bindings.assets(),
           IDENTITY_ORIGIN: bindings.text("https://auth-staging.tampiloka.site"),
           PORTAL_ORIGIN: bindings.text("https://app-staging.tampiloka.site"),
+          GOOGLE_SIGN_IN_ENABLED: googleSignInEnabled,
         },
       }),
     };
   }
 
   const cache = await createWorkersCacheConfig();
+  const identityOrigin = process.env.IDENTITY_ORIGIN;
+  const portalOrigin = process.env.PORTAL_ORIGIN;
   const worker = defineWorker({
     ...cache,
     name: "tampiloka-web",
@@ -45,6 +51,11 @@ export default defineConfig(async ({ mode }) => {
       IMAGES: bindings.images(),
       VINEXT_KV_CACHE: bindings.kv({ id: "66e67dc6192d4d3b981918982c884912" }),
       HOSTING_PLATFORM: bindings.text("cloudflare"),
+      GOOGLE_SIGN_IN_ENABLED: googleSignInEnabled,
+      ...(identityOrigin && portalOrigin && {
+        IDENTITY_ORIGIN: bindings.text(identityOrigin),
+        PORTAL_ORIGIN: bindings.text(portalOrigin),
+      }),
       ADMIN_EMAIL_ALLOWLIST: bindings.secret(),
       BETTER_AUTH_SECRET: bindings.secret(),
       BETTER_AUTH_URL: bindings.secret(),

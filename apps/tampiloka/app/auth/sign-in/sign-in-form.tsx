@@ -6,15 +6,17 @@ import { getAuthorizationResult } from "./oauth-continuation";
 interface SignInFormProps {
   identityBaseUrl: string;
   continuation: { signedQuery: string; redirectUri: string; state: string };
+  googleEnabled: boolean;
   googleFailed: boolean;
-  startUrl: string;
+  restartUrl: string;
 }
 
 export function SignInForm({
   identityBaseUrl,
   continuation,
+  googleEnabled,
   googleFailed,
-  startUrl,
+  restartUrl,
 }: SignInFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,7 +35,7 @@ export function SignInForm({
       const retryUrl = new URL(window.location.pathname, window.location.origin);
       retryUrl.search = continuation.signedQuery;
       const input = social
-        ? { provider: "google", callbackURL: startUrl, errorCallbackURL: retryUrl.href, disableRedirect: true }
+        ? { provider: "google", callbackURL: retryUrl.href, errorCallbackURL: retryUrl.href, disableRedirect: true }
         : { email, password };
       const res = await fetch(new URL(`/api/auth/sign-in/${endpoint}`, identityBaseUrl), {
         method: "POST",
@@ -85,7 +87,7 @@ export function SignInForm({
       {error && (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           {error}
-          {" "}<a className="underline" href={startUrl}>Mulai lagi</a>
+          {" "}<a className="underline" href={restartUrl}>Mulai lagi</a>
         </div>
       )}
       <div>
@@ -125,14 +127,16 @@ export function SignInForm({
       >
         {submitting === "email" ? "Memproses..." : "Masuk ke Tampiloka"}
       </button>
-      <button
-        type="button"
-        disabled={submitting !== null}
-        onClick={() => void signIn("google")}
-        className="flex w-full items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
-      >
-        {submitting === "google" ? "Membuka Google..." : "Lanjutkan dengan Google"}
-      </button>
+      {googleEnabled && (
+        <button
+          type="button"
+          disabled={submitting !== null}
+          onClick={() => void signIn("google")}
+          className="flex w-full items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50 disabled:opacity-50"
+        >
+          {submitting === "google" ? "Membuka Google..." : "Lanjutkan dengan Google"}
+        </button>
+      )}
     </form>
   );
 }

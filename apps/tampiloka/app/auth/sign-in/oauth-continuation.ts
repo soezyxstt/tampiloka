@@ -2,6 +2,25 @@ type SearchParams = Record<string, string | string[] | undefined>;
 
 const NATIVE_CALLBACK = "tampiloka://auth/callback";
 
+export function getSignInRestartUrl(redirectUri: string | string[] | undefined, portalStart: string): string {
+  return redirectUri === NATIVE_CALLBACK ? "tampiloka://auth/start" : portalStart;
+}
+
+export function getSignInOrigin(value: string | undefined): string | null {
+  let url: URL;
+  try {
+    url = new URL(value ?? "");
+  } catch {
+    return null;
+  }
+  const loopback = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (
+    (url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) ||
+    url.username || url.password || url.pathname !== "/" || url.search || url.hash
+  ) return null;
+  return url.origin;
+}
+
 export function getOAuthContinuation(query: SearchParams, workspaceOrigin: string) {
   const webCallback = new URL("/auth/callback", workspaceOrigin).href;
   const { sig, redirect_uri: redirectUri, state, response_type: responseType } = query;
