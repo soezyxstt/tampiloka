@@ -149,6 +149,25 @@ export async function signUpWithEmail(
   }
 }
 
+export async function signInWithGoogle(): Promise<void> {
+  const response = await fetch(new URL("/api/auth/sign-in/social", getIdentityBaseUrl()), {
+    method: "POST",
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      provider: "google",
+      callbackURL: window.location.href,
+      disableRedirect: true,
+    }),
+  });
+  const payload = await response.json().catch(() => null) as { url?: string } | null;
+  const destination = payload?.url ? new URL(payload.url) : null;
+  if (!response.ok || destination?.origin !== "https://accounts.google.com") {
+    throw new Error("Gagal membuka login Google. Coba lagi.");
+  }
+  window.location.assign(destination.href);
+}
+
 export async function signOut(): Promise<void> {
   await fetch(`${getIdentityBaseUrl()}/api/auth/sign-out`, {
     method: "POST",

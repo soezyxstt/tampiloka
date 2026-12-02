@@ -1,0 +1,82 @@
+name: Workspace CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/workspace/**'
+      - 'packages/brand-system/styles.css'
+      - 'packages/brand-system/styles/**'
+      - 'demos/historia/app/fonts/**'
+      - 'scripts/verify-workspace-admin.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/workspace-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/workspace/**'
+      - 'packages/brand-system/styles.css'
+      - 'packages/brand-system/styles/**'
+      - 'demos/historia/app/fonts/**'
+      - 'scripts/verify-workspace-admin.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/workspace-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workspace-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VITE_IDENTITY_BASE_URL: http://127.0.0.1:18788
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: workspace
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: soezyxstt/tampiloka-core
+          ref: f26fb1c9866c5f337c88d3f5ccda28e85ac18098
+          path: identity
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        id: identity-pnpm
+        with:
+          dest: ${{ runner.temp }}/identity-pnpm
+          package_json_file: identity/package.json
+      - name: Prepare the local Identity service
+        working-directory: identity
+        env:
+          PNPM_BIN: ${{ steps.identity-pnpm.outputs.bin_dest }}/pnpm
+        run: |
+          "$PNPM_BIN" --filter @tampiloka/identity... install --frozen-lockfile
+          "$PNPM_BIN" --filter @tampiloka/contracts build
+      - uses: pnpm/action-setup@v4
+        id: workspace-pnpm
+        with:
+          dest: ${{ runner.temp }}/workspace-pnpm
+          package_json_file: workspace/package.json
+      - name: Build and test the workspace
+        working-directory: workspace
+        env:
+          WORKSPACE_PNPM_BIN: ${{ steps.workspace-pnpm.outputs.bin_dest }}/pnpm
+        run: |
+          "$WORKSPACE_PNPM_BIN" --filter . --filter @tampiloka/workspace... install --frozen-lockfile
+          "$WORKSPACE_PNPM_BIN" --filter @tampiloka/workspace typecheck
+          "$WORKSPACE_PNPM_BIN" --filter @tampiloka/workspace build
+          export WORKSPACE_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          "$WORKSPACE_CHROMIUM_EXECUTABLE" --version
+          node scripts/verify-workspace-admin.mjs ../identity
