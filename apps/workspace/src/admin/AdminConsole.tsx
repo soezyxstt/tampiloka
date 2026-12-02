@@ -31,7 +31,8 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
   const refresh = () => setRevision((value) => value + 1);
   const options = organizations?.data?.organizations ?? [];
   const visibleOptions = selected && !options.some(({ id }) => id === selected.id) ? [selected, ...options] : options;
-  const selectedName = resources?.data?.organization.name ?? selected?.name;
+  const currentOrganization = resources?.data?.organization ?? selected;
+  const selectedName = currentOrganization?.name;
 
   return (
     <div className="space-y-5">
@@ -46,7 +47,9 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
               setSelected(visibleOptions.find((option) => option.id === event.target.value));
             }}>
               <option value="">Pilih organisasi</option>
-              {visibleOptions.map((option) => <option key={option.id} value={option.id}>{option.name}</option>)}
+              {visibleOptions.map((option) => (
+                <option key={option.id} value={option.id}>{option.name} ({option.slug})</option>
+              ))}
             </select>
           </Field>
         </div>
@@ -76,7 +79,9 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
       {orgPath && (
         <section className="space-y-4" aria-label={selectedName ? `Kelola ${selectedName}` : "Kelola organisasi"}>
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold">{selectedName}</h2>
+            <h2 className="text-lg font-semibold">
+              {selectedName} <span className="text-sm font-normal text-zinc-600">({currentOrganization?.slug})</span>
+            </h2>
             <div className="flex flex-wrap gap-2" aria-label="Bagian administrasi">
               {availableSections.map(({ id, label }) => (
                 <button type="button" key={id} className={activePanel === id ? primaryClass : secondaryClass}

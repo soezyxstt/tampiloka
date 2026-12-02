@@ -47,9 +47,13 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [requestedTab, setActiveTab] = useState<NavTab>("bisnis");
-  const [adminAccess, setAdminAccess] = useState<{ userId: string; capabilities: Capability[] }>();
+  const [adminAccess, setAdminAccess] = useState<{
+    userId: string; capabilities?: Capability[]; failed?: true;
+  }>();
+  const [adminAccessAttempt, setAdminAccessAttempt] = useState(0);
   const verifiedUserId = context?.user.emailVerified ? context.user.id : undefined;
-  const capabilities = adminAccess?.userId === verifiedUserId ? adminAccess?.capabilities : undefined;
+  const currentAdminAccess = adminAccess?.userId === verifiedUserId ? adminAccess : undefined;
+  const capabilities = currentAdminAccess?.capabilities;
   const canUseAdmin = Boolean(capabilities?.length);
   const activeTab = requestedTab === "administrasi" && !canUseAdmin ? "bisnis" : requestedTab;
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
@@ -95,10 +99,10 @@ export function App() {
     const abort = new AbortController();
     fetchAdminCapabilities(abort.signal).then(
       (grants) => { if (!abort.signal.aborted) setAdminAccess({ userId: verifiedUserId, capabilities: grants }); },
-      () => { if (!abort.signal.aborted) setAdminAccess(undefined); },
+      () => { if (!abort.signal.aborted) setAdminAccess({ userId: verifiedUserId, failed: true }); },
     );
     return () => abort.abort();
-  }, [verifiedUserId]);
+  }, [verifiedUserId, adminAccessAttempt]);
 
   async function handleAuthSubmit(e: FormEvent) {
     e.preventDefault();
@@ -368,6 +372,16 @@ export function App() {
         {error && (
           <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
+          </div>
+        )}
+
+        {currentAdminAccess?.failed && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3">
+            <p role="alert" className="text-sm text-zinc-700">Akses administrasi gagal diperiksa.</p>
+            <button type="button" className="text-sm font-medium text-zinc-900 underline" onClick={() => {
+              setAdminAccess(undefined);
+              setAdminAccessAttempt((attempt) => attempt + 1);
+            }}>Coba lagi</button>
           </div>
         )}
 

@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: soezyxstt/tampiloka-core
-          ref: 250cdd68e5074fe5676c0c439383c461210e625e
+          ref: f26fb1c9866c5f337c88d3f5ccda28e85ac18098
           path: identity
           persist-credentials: false
       - uses: actions/setup-node@v4

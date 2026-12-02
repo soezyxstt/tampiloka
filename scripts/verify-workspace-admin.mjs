@@ -89,13 +89,20 @@ try {
 
   browser = await chromium.launch({ executablePath: process.env.WORKSPACE_CHROMIUM_EXECUTABLE });
   const admin = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await admin.route(`${identityOrigin}/v1/admin/access`, (route) => route.fulfill({
+    status: 503,
+    headers: { "access-control-allow-origin": workspaceOrigin, "access-control-allow-credentials": "true" },
+  }), { times: 1 });
   await login(admin, operator);
+  await admin.getByText("Akses administrasi gagal diperiksa.").waitFor();
+  await admin.getByRole("button", { name: "Coba lagi" }).click();
   await admin.getByRole("button", { name: "Administrasi", exact: true }).click();
   await admin.getByText("Organisasi baru", { exact: true }).click();
   await admin.getByLabel("Nama organisasi").fill("Studio Pilot");
   await admin.getByLabel("Slug organisasi").fill("studio-pilot");
   await admin.getByRole("button", { name: "Buat organisasi" }).click();
-  await admin.getByRole("heading", { name: "Studio Pilot" }).waitFor();
+  await admin.getByRole("heading", { name: "Studio Pilot (studio-pilot)" }).waitFor();
+  await admin.getByRole("option", { name: "Studio Pilot (studio-pilot)" }).waitFor({ state: "attached" });
   await admin.getByText("Organisasi baru", { exact: true }).click();
   await admin.getByText("Outlet baru", { exact: true }).click();
   await admin.getByLabel("Nama outlet").fill("Garut");
