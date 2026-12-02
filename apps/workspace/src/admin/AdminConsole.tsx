@@ -2,7 +2,7 @@ import { useState } from "react";
 import { type Capability, type Organization, type Resources } from "./api";
 import { DirectoryPanel, OrganizationEditor } from "./DirectoryPanel";
 import { EntitlementsPanel, FeedbackPanel } from "./FeaturesPanel";
-import { Field, fieldClass, secondaryClass, sectionClass } from "./forms";
+import { Field, fieldClass, primaryClass, secondaryClass, sectionClass } from "./forms";
 import { StaffPanel } from "./StaffPanel";
 import { useAdminData } from "./use-admin-data";
 
@@ -79,7 +79,8 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
             <h2 className="text-lg font-semibold">{selectedName}</h2>
             <div className="flex flex-wrap gap-2" aria-label="Bagian administrasi">
               {availableSections.map(({ id, label }) => (
-                <button type="button" key={id} className={secondaryClass} aria-pressed={activePanel === id}
+                <button type="button" key={id} className={activePanel === id ? primaryClass : secondaryClass}
+                  aria-pressed={activePanel === id}
                   onClick={() => setPanel(id)}>{label}</button>
               ))}
             </div>

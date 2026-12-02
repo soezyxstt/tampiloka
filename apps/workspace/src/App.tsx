@@ -574,16 +574,22 @@ export function App() {
             <button
               key={id}
               type="button"
+              aria-label={label}
               aria-current={activeTab === id ? "page" : undefined}
               onClick={() => setActiveTab(id)}
               className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-medium transition ${
                 activeTab === id
                   ? "text-zinc-900"
-                  : "text-zinc-400 hover:text-zinc-700"
+                  : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
               <Icon className="h-4 w-4" />
-              {label}
+              {id === "administrasi" ? (
+                <>
+                  <span className="sm:hidden">Admin</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </>
+              ) : label}
             </button>
           ))}
         </div>
