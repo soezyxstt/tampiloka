@@ -6,7 +6,7 @@ export function WorkspaceFeedbackForm({ workspaces }: { workspaces: WorkspaceEnt
   if (workspaces.length === 0) return null;
   return (
     <section className={`mt-5 ${sectionClass}`}>
-      <h2 className="font-semibold">Kirim masukan</h2>
+      <h2 className="type-heading-5">Kirim masukan</h2>
       <AdminForm reset submitLabel="Kirim ke Tampiloka" successMessage="Masukan terkirim." submit={async (form) => {
         await sendWorkspaceFeedback(formValue(form, "organizationId"), formValue(form, "message"));
       }}>

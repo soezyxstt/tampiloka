@@ -66,7 +66,7 @@ export function StaffPanel({ resources, orgPath }: { resources: Resources; orgPa
   return (
     <div className="space-y-5">
       <section className={sectionClass}>
-        <h3 className="font-semibold">Undang pemilik atau staf</h3>
+        <h3 className="type-heading-5">Undang pemilik atau staf</h3>
         <AdminForm reset submitLabel="Buat undangan" submit={async (form) => {
           setIssuedToken("");
           const result = await adminRequest<{ invitation: { token: string } }>(`${orgPath}/invitations`, {
@@ -94,7 +94,7 @@ export function StaffPanel({ resources, orgPath }: { resources: Resources; orgPa
       {roster?.data && (
         <>
           <section className={sectionClass}>
-            <h3 className="font-semibold">Anggota dan peran</h3>
+            <h3 className="type-heading-5">Anggota dan peran</h3>
             {roster.data.members.length === 0 && <p className="text-sm text-zinc-600">Belum ada anggota.</p>}
             {roster.data.members.map((member) => (
               <details key={member.id} className="rounded-lg border border-zinc-200 p-3">
@@ -126,7 +126,7 @@ export function StaffPanel({ resources, orgPath }: { resources: Resources; orgPa
             ))}
           </section>
           <section className={sectionClass}>
-            <h3 className="font-semibold">Undangan tertunda</h3>
+            <h3 className="type-heading-5">Undangan tertunda</h3>
             {roster.data.invitations.length === 0 && <p className="text-sm text-zinc-600">Tidak ada undangan tertunda.</p>}
             {roster.data.invitations.map((invitation) => (
               <div key={invitation.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-2">

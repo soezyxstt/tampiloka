@@ -22,7 +22,7 @@ export function EntitlementsPanel({ orgPath, outlets }: { orgPath: string; outle
 
   return (
     <section className={sectionClass}>
-      <h3 className="font-semibold">Presensi swafoto</h3>
+      <h3 className="type-heading-5">Presensi swafoto</h3>
       <Field label="Cakupan add-on">
         <select className={fieldClass} value={outletId} onChange={(event) => setOutletId(event.target.value)}>
           <option value="">Organisasi</option>

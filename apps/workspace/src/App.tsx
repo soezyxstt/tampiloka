@@ -386,7 +386,7 @@ export function App() {
         )}
 
         <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+          <h1 className={activeTab === "administrasi" ? "type-heading-3 text-zinc-900" : "text-2xl font-bold tracking-tight text-zinc-900"}>
             {activeTab === "bisnis" && "Bisnis Anda"}
             {activeTab === "beranda" && `Halo, ${context.user.name}`}
             {activeTab === "notifikasi" && "Notifikasi & Undangan"}

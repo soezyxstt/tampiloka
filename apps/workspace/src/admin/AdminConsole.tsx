@@ -79,7 +79,7 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
       {orgPath && (
         <section className="space-y-4" aria-label={selectedName ? `Kelola ${selectedName}` : "Kelola organisasi"}>
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold">
+            <h2 className="type-heading-4">
               {selectedName} <span className="text-sm font-normal text-zinc-600">({currentOrganization?.slug})</span>
             </h2>
             <div className="flex flex-wrap gap-2" aria-label="Bagian administrasi">

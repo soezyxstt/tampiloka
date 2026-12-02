@@ -67,7 +67,7 @@ function GeofenceEditor({ outlet, orgPath, changed }: DirectoryProps & { outlet:
   const path = `${orgPath}/outlets/${encodeURIComponent(outlet.id)}/geofence`;
   return (
     <div className="mt-4 space-y-3 border-t border-zinc-200 pt-4">
-      <h4 className="font-medium">Geofence</h4>
+      <h4 className="type-label-lg">Geofence</h4>
       <AdminForm submitLabel="Simpan geofence" key={JSON.stringify(outlet.geofence)} submit={async (form) => {
         await adminRequest(path, { method: "PUT", data: {
           latitude: Number(formValue(form, "latitude")),
@@ -137,7 +137,7 @@ function ServiceDomains({ orgPath, service }: { orgPath: string; service: Servic
   const loaded = useAdminData<{ domains: Array<{ hostname: string }> }>(path, revision);
   return (
     <div className="mt-4 space-y-3 border-t border-zinc-200 pt-4">
-      <h4 className="font-medium">Domain khusus</h4>
+      <h4 className="type-label-lg">Domain khusus</h4>
       <p className="text-sm text-zinc-600">Pendaftaran mencatat domain untuk penyiapan DNS dan hosting.</p>
       {loaded?.error && <p role="alert" className="text-sm text-red-700">{loaded.error}</p>}
       {!loaded && <p role="status" className="text-sm text-zinc-600">Memuat domain…</p>}
@@ -167,7 +167,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
     <div className="space-y-5">
       <OrganizationEditor organization={resources.organization} changed={changed} />
       <section className={sectionClass}>
-        <h3 className="font-semibold">Outlet</h3>
+        <h3 className="type-heading-5">Outlet</h3>
         {resources.outlets.map((outlet) => (
           <details key={outlet.id} className="rounded-lg border border-zinc-200 p-3">
             <summary className="type-label cursor-pointer">{outlet.name}</summary>
@@ -183,7 +183,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
         </details>
       </section>
       <section className={sectionClass}>
-        <h3 className="font-semibold">Instans layanan</h3>
+        <h3 className="type-heading-5">Instans layanan</h3>
         {resources.services.map((service) => (
           <details key={service.id} className="rounded-lg border border-zinc-200 p-3">
             <summary className="type-label cursor-pointer">{service.label}</summary>
