@@ -1,17 +1,31 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getOAuthContinuation } from "./oauth-continuation";
 import { SignInForm } from "./sign-in-form";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
 
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ returnTo?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { returnTo } = await searchParams;
+  const query = await searchParams;
   const identityBaseUrl =
-    process.env.NEXT_PUBLIC_IDENTITY_URL ?? "https://auth.tampiloka.site";
+    process.env.IDENTITY_ORIGIN ??
+    process.env.NEXT_PUBLIC_IDENTITY_URL ??
+    "https://auth.tampiloka.site";
   const workspaceBaseUrl =
-    process.env.NEXT_PUBLIC_WORKSPACE_URL ?? "https://app.tampiloka.site";
+    process.env.PORTAL_ORIGIN ??
+    process.env.NEXT_PUBLIC_WORKSPACE_URL ??
+    "https://app.tampiloka.site";
+  const startUrl = new URL("/auth/start", workspaceBaseUrl).href;
+  if (!query.sig) redirect(startUrl);
+  const continuation = getOAuthContinuation(query, workspaceBaseUrl);
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
@@ -27,11 +41,19 @@ export default async function SignInPage({
             Satu akun Tampiloka untuk seluruh bisnis, outlet, dan layanan.
           </p>
         </div>
-        <SignInForm
-          identityBaseUrl={identityBaseUrl}
-          workspaceBaseUrl={workspaceBaseUrl}
-          returnTo={returnTo}
-        />
+        {continuation ? (
+          <SignInForm
+            identityBaseUrl={identityBaseUrl}
+            continuation={continuation}
+            googleFailed={Boolean(query.error)}
+            startUrl={startUrl}
+          />
+        ) : (
+          <p className="text-sm text-zinc-700">
+            Permintaan masuk tidak valid.{" "}
+            <a className="underline" href={startUrl}>Mulai lagi</a>
+          </p>
+        )}
       </div>
     </main>
   );

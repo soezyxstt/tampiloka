@@ -16,6 +16,8 @@ voice and presentation constraints are recorded in this app's `AGENTS.md`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL and metadata origin for production | `https://tampiloka.site` |
 | `NEXT_PUBLIC_TEMURA_URL` | Origin for the Temura digital-invitation application | Development: `http://localhost:3001`<br />Production: `https://temura.tampiloka.site` |
+| `IDENTITY_ORIGIN` | Identity origin used by the sign-in page | `https://auth.tampiloka.site` |
+| `PORTAL_ORIGIN` | Workspace origin that starts OAuth and receives web callbacks | `https://app.tampiloka.site` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag token | empty |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` token | empty |
 | `NEXT_PUBLIC_YANDEX_SITE_VERIFICATION` | Yandex Webmaster verification token | empty |
@@ -51,6 +53,21 @@ Set `MARKETING_ORIGIN` if the dev server runs on another port or URL.
 ## Deployment on Vercel
 
 Configure a Next.js project with Root Directory `apps/tampiloka`. Set `NEXT_PUBLIC_SITE_URL` to the assigned domain and optionally configure `NEXT_PUBLIC_TEMURA_URL` when Temura runs on a custom domain.
+
+## Cloudflare sign-in staging
+
+The `staging` mode targets the `tampiloka-web-staging` Worker at
+`https://staging.tampiloka.site`, with a dedicated staging Identity and portal
+origin. It uses no production cache or CMS bindings.
+
+```sh
+pnpm --filter @tampiloka/web run build:cloudflare --mode staging
+pnpm --filter @tampiloka/web run deploy:cloudflare --env staging
+```
+
+Run deployment using the Cloudflare credentials from the confirmed Tampiloka
+staging project and folder in Infisical. Test the linked staging Identity and
+portal before activating the matching production sign-in route.
 
 ## SEO
 

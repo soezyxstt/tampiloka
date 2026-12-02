@@ -63,6 +63,9 @@ jobs:
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - name: Test sign-in continuation
+        if: matrix.app == 'tampiloka'
+        run: node --test apps/tampiloka/scripts/oauth-continuation.test.mjs
       - name: Build Worker
         shell: bash
         run: |
@@ -102,6 +105,8 @@ jobs:
             sleep 2
           done
           test "$(cat "$RUNNER_TEMP/worker-status")" = 200
+          sign_in_redirect=$(curl --fail --silent --max-time 10 --output /dev/null --write-out "%{redirect_url}" 'http://127.0.0.1:4173/auth/sign-in')
+          test "$sign_in_redirect" = 'https://app.tampiloka.site/auth/start'
           grep -q '499.000' "$RUNNER_TEMP/worker-pricing.html"
           grep -q '690.000' "$RUNNER_TEMP/worker-pricing.html"
           curl --fail --silent --max-time 20 'http://127.0.0.1:4173/api/template-catalog' -o "$RUNNER_TEMP/worker-catalog.json"
