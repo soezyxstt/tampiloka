@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getOAuthContinuation, getSignInOrigin, getSignInRestartUrl } from "./oauth-continuation";
 import { SignInForm } from "./sign-in-form";
@@ -43,7 +44,7 @@ export default async function SignInPage({
         {!identityBaseUrl || !restartUrl ? (
           <p className="text-sm text-zinc-700">
             Halaman masuk belum tersedia.{" "}
-            <a className="underline" href="/">Kembali ke beranda</a>
+            <Link className="underline" href="/">Kembali ke beranda</Link>
           </p>
         ) : continuation ? (
           <SignInForm
