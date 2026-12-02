@@ -104,6 +104,8 @@ jobs:
           test "$(cat "$RUNNER_TEMP/worker-status")" = 200
           grep -q '499.000' "$RUNNER_TEMP/worker-pricing.html"
           grep -q '690.000' "$RUNNER_TEMP/worker-pricing.html"
+          curl --fail --silent --max-time 20 'http://127.0.0.1:4173/api/template-catalog' -o "$RUNNER_TEMP/worker-catalog.json"
+          node -e 'const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); if (!Array.isArray(c.entries) || c.entries.length === 0) process.exit(1);' "$RUNNER_TEMP/worker-catalog.json"
           curl --fail --silent --max-time 20 'http://127.0.0.1:4173/en/pricing?family=cafe&billing=annual' > /dev/null
           node scripts/verify-worker-ui.mjs http://127.0.0.1:4173 "$RUNNER_TEMP/worker-ui"
       - name: Save Workers browser evidence
@@ -187,6 +189,8 @@ jobs:
             curl --fail --silent --show-error --retry 3 --max-time 30 "$SITE/paket?family=cafe&billing=annual" -o "$RUNNER_TEMP/pricing.html"
             grep -q '499.000' "$RUNNER_TEMP/pricing.html"
             grep -q '690.000' "$RUNNER_TEMP/pricing.html"
+            curl --fail --silent --show-error --retry 3 --max-time 30 "$SITE/api/template-catalog" -o "$RUNNER_TEMP/prod-catalog.json"
+            node -e 'const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); if (!Array.isArray(c.entries) || c.entries.length === 0) process.exit(1);' "$RUNNER_TEMP/prod-catalog.json"
           else
             curl --fail --silent --show-error --retry 3 --max-time 30 "$SITE/harga" -o "$RUNNER_TEMP/pricing.html"
             grep -q '79.000' "$RUNNER_TEMP/pricing.html"

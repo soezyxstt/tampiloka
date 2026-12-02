@@ -7,7 +7,8 @@ export async function GET() {
     return Response.json(await loadTemplateCatalog(), {
       headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
     });
-  } catch {
+  } catch (error) {
+    console.error("[template-catalog] Failed to load catalog:", error);
     return Response.json({ error: "catalog_unavailable" }, {
       status: 503,
       headers: { "Cache-Control": "no-store", "Retry-After": "60" },

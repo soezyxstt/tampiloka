@@ -141,8 +141,11 @@ export async function fetchTemplateCatalog(source: string, fetcher: typeof fetch
   const url = new URL(httpsUrl(source, "catalog source"));
   const response = await fetcher(url, {
     cache: "no-store", headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(6000), redirect: "error",
+    signal: AbortSignal.timeout(6000), redirect: "manual",
   });
+  if (response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400)) {
+    throw new Error("Catalog source redirected unexpectedly");
+  }
   if (!response.ok) throw new Error("Catalog source is unavailable");
   const limit = 1_000_000;
   if (Number(response.headers.get("content-length")) > limit) throw new Error("Catalog exceeds the size limit");

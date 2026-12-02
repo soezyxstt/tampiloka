@@ -11,7 +11,7 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     // Keep the production date supported by the pinned Vite/Miniflare runtime.
     compatibilityDate: "2026-09-30",
-    compatibilityFlags: ["nodejs_compat"],
+    compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

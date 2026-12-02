@@ -125,14 +125,17 @@ test("each request reads a fresh manifest without a build snapshot", async () =>
   assert.equal(requests.length, 2);
   for (const { options } of requests) {
     assert.equal(options.cache, "no-store");
-    assert.equal(options.redirect, "error");
+    assert.equal(options.redirect, "manual");
     assert.ok(options.signal instanceof AbortSignal);
   }
 });
 
-test("loader rejects failed, malformed and oversized upstream responses", async () => {
+test("loader rejects failed, redirected, malformed and oversized upstream responses", async () => {
   for (const response of [
     new Response("unavailable", { status: 503 }),
+    new Response("", { status: 301, headers: { Location: "https://evil.example.test/catalog.json" } }),
+    new Response("", { status: 302, headers: { Location: "https://evil.example.test/catalog.json" } }),
+    new Response("", { status: 307, headers: { Location: "https://evil.example.test/catalog.json" } }),
     new Response("{"),
     new Response("{}", { headers: { "Content-Length": "1000001" } }),
     new Response(" ".repeat(1000001)),
