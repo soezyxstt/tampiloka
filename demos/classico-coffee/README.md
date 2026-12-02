@@ -9,6 +9,11 @@ npm run dev
 
 Development: http://localhost:3026. `npm run build` generates `out/`; `npm start` serves the export at http://127.0.0.1:3036. Node 22 or newer. The user explicitly authorized local build and QA for this run. Browser review uses Chrome through Codex's browser tools.
 
+With Node 22.12 or newer, run `npm run lint:oxlint` from this directory.
+The pilot reports selected Next.js, React, accessibility, and TypeScript findings in
+`app` and `components`. CI still requires `npm run lint` with the full ESLint
+preset and `npm run typecheck` for TypeScript diagnostics.
+
 Prices reproduce inspected business source material; current validity and reuse rights need confirmation before publication. The source menu has 25 raster pages; the F&B catalogue includes pages 1–24 plus newer official pizza and ricebowl posts. Tobacco advertising on page 25 is outside the cafe F&B demo scope. Asset crops retain page coordinates in `research/prepared/media/crop-manifest.json`.
 
 UI provenance: official shadcn base-nova registry, Base UI primitives. Registry originals archived under `research/registry/design/`; only theme and Lucide icon adapter changed. Font downloads are TrueType (TTF), locally hosted Barlow Condensed and DM Sans, sourced from Google Fonts. Shape matches, not claimed exact proprietary brand fonts.
