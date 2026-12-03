@@ -9,15 +9,6 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/tampiloka-cloudflare.yml"
-  push:
-    branches: [main]
-    paths:
-      - "apps/tampiloka/**"
-      - "apps/temura/**"
-      - "packages/brand-system/**"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - ".github/workflows/tampiloka-cloudflare.yml"
   workflow_dispatch:
 
 permissions:
@@ -132,7 +123,7 @@ jobs:
   deploy:
     name: Deploy ${{ matrix.app }} Worker
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: cloudflare-production

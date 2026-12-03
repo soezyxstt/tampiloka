@@ -48,6 +48,27 @@ pnpm --filter @tampiloka/web verify:marketing
 
 Set `MARKETING_ORIGIN` if the dev server runs on another port or URL.
 
+## Staging on Cloudflare Workers
+
+The **Tampiloka web staging** workflow builds and verifies the staging Worker
+on PRs. Dispatch it from `main` to deploy the verified build using the GitHub
+`staging` environment. Configure its Cloudflare credentials through the confirmed
+Tampiloka staging configuration. Use **Deploy Identity staging** in
+`tampiloka-core` first so the Identity sign-in and consent routes are available.
+
+To verify the same staging artifact locally:
+
+```sh
+NEXT_PUBLIC_SITE_URL=https://staging.tampiloka.site pnpm --filter @tampiloka/web run build:cloudflare --mode staging
+node apps/tampiloka/staging/check-worker-config.mjs
+node --test apps/tampiloka/staging/auth-redirect.test.mjs
+```
+
+The artifact targets `tampiloka-web-staging` and its custom domain
+`staging.tampiloka.site`. Requests to `/auth/sign-in` and `/auth/consent` are
+forwarded to Identity staging. The separate **Cloudflare Workers release**
+workflow deploys to production only when manually dispatched from `main`.
+
 ## Deployment on Vercel
 
 Configure a Next.js project with Root Directory `apps/tampiloka`. Set `NEXT_PUBLIC_SITE_URL` to the assigned domain and optionally configure `NEXT_PUBLIC_TEMURA_URL` when Temura runs on a custom domain.

@@ -5,12 +5,13 @@ import { workersCacheCdnAdapter } from "@vinext/cloudflare/cache/workers-cache-c
 import { kvDataAdapter } from "@vinext/cloudflare/cache/kv-data-adapter";
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  ...(mode === "staging" && { preview: { allowedHosts: ["staging.tampiloka.site"] } }),
   plugins: [
-    vinext({
+    vinext(mode === "staging" ? {} : {
       cache: { cdn: workersCacheCdnAdapter(), data: kvDataAdapter() },
       images: { optimizer: imagesOptimizer() },
     }),
     cloudflare({ viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] } }),
   ],
-});
+}));

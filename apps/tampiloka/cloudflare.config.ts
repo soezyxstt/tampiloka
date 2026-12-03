@@ -1,10 +1,33 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
-const cache = await createWorkersCacheConfig();
+export default defineConfig(async ({ mode }) => {
+  if (mode === "staging") {
+    return {
+      worker: defineWorker({
+        name: "tampiloka-web-staging",
+        domains: ["staging.tampiloka.site"],
+        workersDev: false,
+        previewUrls: false,
+        observability: { enabled: false },
+        entrypoint: "vinext/server/fetch-handler",
+        compatibilityDate: "2026-09-30",
+        compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
+        assets: {
+          htmlHandling: "none",
+          notFoundHandling: "none",
+          runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+        },
+        env: {
+          ASSETS: bindings.assets(),
+          STAGING_IDENTITY_ORIGIN: bindings.text("https://auth-staging.tampiloka.site"),
+        },
+      }),
+    };
+  }
 
-export default defineConfig({
-  worker: defineWorker({
+  const cache = await createWorkersCacheConfig();
+  return { worker: defineWorker({
     ...cache,
     name: "tampiloka-web",
     domains: ["tampiloka.site"],
@@ -36,5 +59,5 @@ export default defineConfig({
       GOOGLE_CLIENT_ID: bindings.secret(),
       GOOGLE_CLIENT_SECRET: bindings.secret(),
     },
-  }),
+  }) };
 });
