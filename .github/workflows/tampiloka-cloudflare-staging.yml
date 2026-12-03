@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "apps/tampiloka/**"
+      - "deploy/staging/tampiloka/**"
       - "packages/brand-system/**"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -35,15 +36,17 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node --test apps/tampiloka/staging/auth-redirect.test.mjs
-      - run: pnpm --filter @tampiloka/web run build:cloudflare --mode staging
-      - run: node apps/tampiloka/staging/check-worker-config.mjs
+      - run: node --test deploy/staging/tampiloka/auth-redirect.test.mjs
+      - run: bash deploy/staging/tampiloka/prepare-app.sh "$RUNNER_TEMP/tampiloka-staging"
+      - run: ./node_modules/.bin/vite build --mode staging
+        working-directory: ${{ runner.temp }}/tampiloka-staging
+      - run: node deploy/staging/tampiloka/check-worker-config.mjs "$RUNNER_TEMP/tampiloka-staging"
       - name: Verify the staging Worker locally
-        working-directory: apps/tampiloka
+        working-directory: ${{ runner.temp }}/tampiloka-staging
         shell: bash
         run: |
           set -euo pipefail
-          pnpm exec vite preview --mode staging --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/staging-preview.log" 2>&1 &
+          ./node_modules/.bin/vite preview --mode staging --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/staging-preview.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
@@ -55,12 +58,13 @@ jobs:
             result=$(curl --fail --silent --max-time 10 -H 'Host: staging.tampiloka.site' -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:4173/auth/$route?test=one&test=two")
             test "$result" = "302 https://auth-staging.tampiloka.site/$route?test=one&test=two"
           done
-          curl --fail --silent --max-time 15 -H 'Host: staging.tampiloka.site' -o /dev/null http://127.0.0.1:4173/
+          status=$(curl --fail --silent --max-time 15 -H 'Host: staging.tampiloka.site' -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/)
+          test "$status" = 200
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           name: tampiloka-staging-worker-${{ github.sha }}
-          path: apps/tampiloka/.cloudflare/output
+          path: ${{ runner.temp }}/tampiloka-staging/.cloudflare/output
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
@@ -81,12 +85,14 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: bash deploy/staging/tampiloka/prepare-app.sh "$RUNNER_TEMP/tampiloka-staging"
       - uses: actions/download-artifact@v4
         with:
           name: tampiloka-staging-worker-${{ github.sha }}
-          path: apps/tampiloka/.cloudflare/output
-      - run: node apps/tampiloka/staging/check-worker-config.mjs
+          path: ${{ runner.temp }}/tampiloka-staging/.cloudflare/output
+      - run: node deploy/staging/tampiloka/check-worker-config.mjs "$RUNNER_TEMP/tampiloka-staging"
       - name: Deploy the verified staging Worker
+        working-directory: ${{ runner.temp }}/tampiloka-staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -94,7 +100,7 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          pnpm --filter @tampiloka/web run deploy:cloudflare --env staging
+          ./node_modules/.bin/cf deploy --prebuilt --mode staging --no-provision
       - name: Verify hosted redirects
         shell: bash
         run: |

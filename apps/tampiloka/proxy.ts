@@ -1,7 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, pathnames, routing } from "@/i18n/routing";
-import { stagingAuthResponse } from "./staging/auth-redirect";
 
 const handleI18nRouting = createMiddleware(routing);
 
@@ -13,11 +12,6 @@ function isLocalizedPublicPath(pathname: string, locale: string): boolean {
 }
 
 export default async function proxy(request: NextRequest) {
-  if (process.env.STAGING_IDENTITY_ORIGIN === "https://auth-staging.tampiloka.site") {
-    const staging = stagingAuthResponse(request);
-    if (staging) return staging;
-  }
-
   const publicForm = /^\/f\/([^/]+)\/?$/.exec(request.nextUrl.pathname);
   if (publicForm && ["GET", "HEAD"].includes(request.method)) {
     const { getPublicForm, FormError } = await import("@/lib/forms/service");
