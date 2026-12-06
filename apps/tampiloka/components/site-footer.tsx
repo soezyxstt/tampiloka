@@ -19,6 +19,8 @@ export async function SiteFooter() {
     { label: locale === "en" ? "Website pricing" : "Paket website", href: "/paket?family=website" },
     { label: copy.nav.about, href: "/tentang" },
     { label: copy.nav.contact, href: "/contact" },
+    { label: copy.footer.privacy, href: "/privacy" },
+    { label: copy.footer.terms, href: "/terms" },
   ];
 
   const serviceLinks = [

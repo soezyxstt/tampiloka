@@ -13,6 +13,8 @@ export const pathnames = {
   "/paket": { id: "/paket", en: "/pricing" },
   "/tentang": { id: "/tentang", en: "/about" },
   "/contact": { id: "/contact", en: "/contact" },
+  "/privacy": { id: "/privacy", en: "/privacy" },
+  "/terms": { id: "/terms", en: "/terms" },
 } as const;
 export type InternalPathname = keyof typeof pathnames;
 

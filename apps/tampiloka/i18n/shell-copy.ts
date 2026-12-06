@@ -35,6 +35,8 @@ export const SHELL_COPY = {
       weddingInvitations: "Undangan pernikahan",
       contactUs: "Hubungi",
       footerLinks: "Tautan footer",
+      privacy: "Kebijakan Privasi",
+      terms: "Ketentuan Layanan",
     },
     faq: {
       title: "Pertanyaan umum.",
@@ -74,6 +76,8 @@ export const SHELL_COPY = {
       weddingInvitations: "Wedding invitations",
       contactUs: "Contact us",
       footerLinks: "Footer links",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
     },
     faq: {
       title: "Frequently asked questions.",

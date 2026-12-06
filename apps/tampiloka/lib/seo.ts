@@ -75,6 +75,8 @@ export const PUBLIC_PAGE_PATHS = [
   "/templates",
   "/tentang",
   "/contact",
+  "/privacy",
+  "/terms",
 ] as const;
 
 export type PublicPagePath = (typeof PUBLIC_PAGE_PATHS)[number];
@@ -126,6 +128,16 @@ export const PUBLIC_PAGES: Record<PublicPagePath, PageSitemapDetails> = {
     changeFrequency: "yearly",
     updatedAt: SITE_UPDATED_AT,
     images: ["/images/studio-workspace.webp"],
+  },
+  "/privacy": {
+    priority: 0.5,
+    changeFrequency: "yearly",
+    updatedAt: "2026-12-06",
+  },
+  "/terms": {
+    priority: 0.5,
+    changeFrequency: "yearly",
+    updatedAt: "2026-12-06",
   },
 };
 
