@@ -50,6 +50,9 @@ jobs:
       NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
       NEXT_PUBLIC_YANDEX_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION }}
       NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+      IDENTITY_ORIGIN: ${{ vars.IDENTITY_ORIGIN }}
+      PORTAL_ORIGIN: ${{ vars.PORTAL_ORIGIN }}
+      GOOGLE_SIGN_IN_ENABLED: ${{ vars.GOOGLE_SIGN_IN_ENABLED }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,6 +66,9 @@ jobs:
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - name: Test sign-in continuation
+        if: matrix.app == 'tampiloka'
+        run: node --test apps/tampiloka/scripts/oauth-continuation.test.mjs
       - name: Build Worker
         shell: bash
         run: |
@@ -102,6 +108,12 @@ jobs:
             sleep 2
           done
           test "$(cat "$RUNNER_TEMP/worker-status")" = 200
+          sign_in_redirect=$(curl --fail --silent --max-time 10 --output "$RUNNER_TEMP/worker-sign-in.html" --write-out "%{redirect_url}" 'http://127.0.0.1:4173/auth/sign-in')
+          if [ -n "$IDENTITY_ORIGIN" ] && [ -n "$PORTAL_ORIGIN" ]; then
+            test "$sign_in_redirect" = "${PORTAL_ORIGIN%/}/auth/start"
+          else
+            grep -q 'Halaman masuk belum tersedia' "$RUNNER_TEMP/worker-sign-in.html"
+          fi
           grep -q '499.000' "$RUNNER_TEMP/worker-pricing.html"
           grep -q '690.000' "$RUNNER_TEMP/worker-pricing.html"
           curl --fail --silent --max-time 20 'http://127.0.0.1:4173/api/template-catalog' -o "$RUNNER_TEMP/worker-catalog.json"
