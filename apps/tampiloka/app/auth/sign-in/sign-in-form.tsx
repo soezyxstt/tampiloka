@@ -1,65 +1,103 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { getAuthorizationResult } from "./oauth-continuation";
 
 interface SignInFormProps {
   identityBaseUrl: string;
-  workspaceBaseUrl: string;
-  returnTo?: string;
+  continuation: { signedQuery: string; redirectUri: string; state: string };
+  googleEnabled: boolean;
+  googleFailed: boolean;
+  restartUrl: string;
 }
 
 export function SignInForm({
   identityBaseUrl,
-  workspaceBaseUrl,
-  returnTo,
+  continuation,
+  googleEnabled,
+  googleFailed,
+  restartUrl,
 }: SignInFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(
+    googleFailed ? "Gagal masuk dengan Google. Coba lagi." : null,
+  );
+  const [submitting, setSubmitting] = useState<"email" | "google" | null>(null);
+  const [nativeDestination, setNativeDestination] = useState<string | null>(null);
 
-  const destination = returnTo
-    ? `${workspaceBaseUrl}?returnTo=${encodeURIComponent(returnTo)}`
-    : workspaceBaseUrl;
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setSubmitting(true);
+  async function signIn(method: "email" | "google") {
+    setSubmitting(method);
     setError(null);
     try {
-      const res = await fetch(`${identityBaseUrl}/api/auth/sign-in/email`, {
+      const social = method === "google";
+      const endpoint = social ? "social" : "email";
+      const retryUrl = new URL(window.location.pathname, window.location.origin);
+      retryUrl.search = continuation.signedQuery;
+      const input = social
+        ? { provider: "google", callbackURL: retryUrl.href, errorCallbackURL: retryUrl.href, disableRedirect: true }
+        : { email, password };
+      const res = await fetch(new URL(`/api/auth/sign-in/${endpoint}`, identityBaseUrl), {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", accept: "application/json" },
         credentials: "include",
-        body: JSON.stringify({ email, password }),
+        redirect: "error",
+        body: JSON.stringify({ ...input, oauth_query: continuation.signedQuery }),
       });
-      if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as {
-          message?: string;
-        } | null;
-        throw new Error(body?.message || "Email atau kata sandi salah.");
+      if (res.status === 401 && !social) {
+        setError("Email atau kata sandi salah.");
+        return;
       }
-      window.location.assign(destination);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal masuk.");
+      if (!res.ok) {
+        throw new Error("Sign-in failed");
+      }
+      const result = (await res.json()) as { url?: unknown };
+      if (typeof result.url !== "string") throw new Error("Missing sign-in continuation");
+
+      let destination: string | null = null;
+      if (social) {
+        const url = new URL(result.url);
+        if (url.origin === "https://accounts.google.com" && !url.username && !url.password) {
+          destination = url.href;
+        }
+      } else {
+        destination = getAuthorizationResult(result.url, continuation.redirectUri, continuation.state);
+      }
+      if (!destination) throw new Error("Invalid sign-in continuation");
+      if (destination.startsWith("tampiloka://")) setNativeDestination(destination);
+      window.location.replace(destination);
+    } catch {
+      setError("Gagal masuk. Coba lagi.");
     } finally {
-      setSubmitting(false);
+      setSubmitting(null);
     }
+  }
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    void signIn("email");
+  }
+
+  if (nativeDestination) {
+    return <a className="underline" href={nativeDestination}>Buka aplikasi Tampiloka</a>;
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           {error}
+          {" "}<a className="underline" href={restartUrl}>Mulai lagi</a>
         </div>
       )}
       <div>
-        <label className="mb-1 block text-xs font-medium text-zinc-700">
+        <label htmlFor="account-email" className="mb-1 block text-xs font-medium text-zinc-700">
           Email
         </label>
         <input
           type="email"
+          id="account-email"
+          autoComplete="username"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -68,11 +106,13 @@ export function SignInForm({
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-medium text-zinc-700">
+        <label htmlFor="account-password" className="mb-1 block text-xs font-medium text-zinc-700">
           Kata Sandi
         </label>
         <input
           type="password"
+          id="account-password"
+          autoComplete="current-password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -82,17 +122,21 @@ export function SignInForm({
       </div>
       <button
         type="submit"
-        disabled={submitting}
+        disabled={submitting !== null}
         className="w-full rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-50"
       >
-        {submitting ? "Memproses..." : "Masuk ke Tampiloka"}
+        {submitting === "email" ? "Memproses..." : "Masuk ke Tampiloka"}
       </button>
-      <a
-        href={`${identityBaseUrl}/api/auth/sign-in/social?provider=google&callbackURL=${encodeURIComponent(destination)}`}
-        className="flex w-full items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
-      >
-        Lanjutkan dengan Google
-      </a>
+      {googleEnabled && (
+        <button
+          type="button"
+          disabled={submitting !== null}
+          onClick={() => void signIn("google")}
+          className="flex w-full items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50 disabled:opacity-50"
+        >
+          {submitting === "google" ? "Membuka Google..." : "Lanjutkan dengan Google"}
+        </button>
+      )}
     </form>
   );
 }

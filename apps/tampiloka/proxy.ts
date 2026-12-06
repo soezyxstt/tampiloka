@@ -12,6 +12,10 @@ function isLocalizedPublicPath(pathname: string, locale: string): boolean {
 }
 
 export default async function proxy(request: NextRequest) {
+  if (/^\/auth\/sign-in\/?$/.test(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
   const publicForm = /^\/f\/([^/]+)\/?$/.exec(request.nextUrl.pathname);
   if (publicForm && ["GET", "HEAD"].includes(request.method)) {
     const { getPublicForm, FormError } = await import("@/lib/forms/service");

@@ -23,6 +23,15 @@ export default defineConfig({
       IMAGES: bindings.images(),
       VINEXT_KV_CACHE: bindings.kv({ id: "66e67dc6192d4d3b981918982c884912" }),
       HOSTING_PLATFORM: bindings.text("cloudflare"),
+      GOOGLE_SIGN_IN_ENABLED: bindings.text(
+        process.env.GOOGLE_SIGN_IN_ENABLED === "true" ? "true" : "false",
+      ),
+      ...(process.env.IDENTITY_ORIGIN && process.env.PORTAL_ORIGIN
+        ? {
+            IDENTITY_ORIGIN: bindings.text(process.env.IDENTITY_ORIGIN),
+            PORTAL_ORIGIN: bindings.text(process.env.PORTAL_ORIGIN),
+          }
+        : {}),
       ADMIN_EMAIL_ALLOWLIST: bindings.secret(),
       BETTER_AUTH_SECRET: bindings.secret(),
       BETTER_AUTH_URL: bindings.secret(),
