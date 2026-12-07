@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "site.tampiloka.app",
+      "sha256_cert_fingerprints": [
+        "18:34:27:6A:D3:AE:E1:C2:1B:4F:67:4E:A2:84:72:0F:1E:FC:04:84:55:61:B3:9D:D2:E1:66:0F:42:86:21:3C"
+      ]
+    }
+  }
+]
