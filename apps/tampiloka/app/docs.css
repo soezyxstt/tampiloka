@@ -33,7 +33,7 @@
   --docs-code-border: #253c2e;
   --docs-radius: 12px;
   --docs-radius-lg: 18px;
-  --docs-sticky-top: 0px;
+  --docs-sticky-top: 5rem;
   --docs-font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --docs-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --docs-font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -154,9 +154,9 @@
   box-sizing: border-box;
   position: sticky;
   top: var(--docs-sticky-top);
-  height: 100vh;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: calc(100vh - var(--docs-sticky-top));
+  height: calc(100dvh - var(--docs-sticky-top));
+  max-height: calc(100dvh - var(--docs-sticky-top));
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -185,8 +185,8 @@
   box-sizing: border-box;
   position: sticky;
   top: var(--docs-sticky-top);
-  max-height: 100vh;
-  max-height: 100dvh;
+  max-height: calc(100vh - var(--docs-sticky-top));
+  max-height: calc(100dvh - var(--docs-sticky-top));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1.5rem 0 2.5rem 1.5rem;
@@ -489,7 +489,7 @@
 }
 
 .docs-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--docs-sticky-top) + 1.5rem);
   padding-top: 2.25rem;
   margin-top: 2.25rem;
   border-top: 1px solid var(--docs-border);
@@ -1161,6 +1161,12 @@ a.docs-card:hover {
   .docs-adjacent__link--next {
     text-align: left;
     justify-items: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .docs {
+    --docs-sticky-top: 4.5rem;
   }
 }
 

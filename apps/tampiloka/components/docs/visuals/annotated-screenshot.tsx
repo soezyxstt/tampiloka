@@ -474,10 +474,10 @@ export function AnnotatedScreenshot({
               >
                 {isFocus ? (
                   <rect
-                    x={a.box.x - 0.9}
-                    y={a.box.y - 0.9}
-                    width={a.box.w + 1.8}
-                    height={a.box.h + 1.8}
+                    x={Math.max(0.5, a.box.x - 0.9)}
+                    y={Math.max(0.5, a.box.y - 0.9)}
+                    width={Math.min(99.5 - Math.max(0.5, a.box.x - 0.9), a.box.w + 1.8)}
+                    height={Math.min(99.5 - Math.max(0.5, a.box.y - 0.9), a.box.h + 1.8)}
                     rx={1.6}
                     fill="none"
                     stroke={tone.stroke}

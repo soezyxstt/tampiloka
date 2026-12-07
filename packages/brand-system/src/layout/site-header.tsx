@@ -41,6 +41,8 @@ export interface SiteHeaderProps {
   mobileTitle?: string;
   className?: string;
   transparentOnTop?: boolean;
+  /** Hide the sticky header on downward scroll when true. Defaults to true. */
+  hideOnScroll?: boolean;
   /** Optional app-specific internal link renderer, for example a localized router. */
   renderInternalLink?: (props: {
     href: string;
@@ -72,6 +74,7 @@ export function SiteHeader({
   mobileTitle = "Navigasi",
   className = "",
   transparentOnTop = false,
+  hideOnScroll = true,
   renderInternalLink,
   localization,
   navigationLabel = "Navigasi utama",
@@ -117,6 +120,8 @@ export function SiteHeader({
   const scrollDistance = useRef(0);
 
   useEffect(() => {
+    if (!transparentOnTop && !hideOnScroll) return;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     lastY.current = window.scrollY;
     scrollDirection.current = 0;
@@ -140,7 +145,7 @@ export function SiteHeader({
         setIsScrolled(currentY > 20);
       }
 
-      if (reducedMotion.matches) {
+      if (!hideOnScroll || reducedMotion.matches) {
         setHiddenFor(null);
         resetScrollIntent();
         return;
@@ -176,7 +181,7 @@ export function SiteHeader({
       window.removeEventListener("scroll", onScroll);
       reducedMotion.removeEventListener("change", onMotionPreferenceChange);
     };
-  }, [pathname, transparentOnTop]);
+  }, [hideOnScroll, pathname, transparentOnTop]);
 
   const homeHref = logo.href ?? "/";
   const logoContent = transparentOnTop && darkLogo ? (
@@ -207,7 +212,7 @@ export function SiteHeader({
   return (
     <header
       className={headerClassNames}
-      data-hidden={hiddenFor === pathname && !sheetOpen && !openMenu ? "true" : undefined}
+      data-hidden={hideOnScroll && hiddenFor === pathname && !sheetOpen && !openMenu ? "true" : undefined}
       data-scrolled={transparentOnTop ? (isScrolled ? "true" : "false") : undefined}
     >
       {renderLink({ href: homeHref, ariaLabel: `${logo.alt}, ${homeLabel}`, className: "header-brand", children: logoContent })}

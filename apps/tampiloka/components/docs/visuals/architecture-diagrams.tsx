@@ -26,7 +26,7 @@ export function SystemArchitecture({ locale }: { locale: DocsLocale }) {
   return (
     <div>
       <SvgDiagram
-        viewBox="0 0 960 480"
+        viewBox="0 0 1000 500"
         label={t(
           "Diagram arsitektur Tampiloka: pelanggan memindai QR ke client landing, terhubung lewat CafeBackend privat ke Turso dan R2 per outlet, dilayani Portal universal dan Identity.",
           "Tampiloka architecture diagram: customers scan a QR to the client landing page, connected via private CafeBackend to per-outlet Turso and R2, served by the universal Portal and Identity.",
@@ -34,75 +34,76 @@ export function SystemArchitecture({ locale }: { locale: DocsLocale }) {
       >
         <MarkerDefs idPrefix="arch" />
         {/* Zones */}
-        <rect x={10} y={10} width={940} height={246} rx={18} fill="#f0fdf4" stroke="#bbf7d0" strokeWidth={1.6} />
-        <rect x={10} y={268} width={940} height={198} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.6} />
-        <SvgLabel x={30} y={34} text={t("JALUR PELANGGAN & DATA OUTLET", "CUSTOMER PATH & OUTLET DATA")} size={11} weight={800} anchor="start" fill="#15803d" letterSpacing={1.4} />
-        <SvgLabel x={30} y={292} text={t("PORTAL UNIVERSAL & IDENTITY BERSAMA", "UNIVERSAL PORTAL & SHARED IDENTITY")} size={11} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.4} />
+        <rect x={16} y={16} width={968} height={250} rx={18} fill="#f0fdf4" stroke="#bbf7d0" strokeWidth={1.6} />
+        <rect x={16} y={280} width={968} height={204} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.6} />
+        <SvgLabel x={36} y={40} text={t("JALUR PELANGGAN & DATA OUTLET", "CUSTOMER PATH & OUTLET DATA")} size={11} weight={800} anchor="start" fill="#15803d" letterSpacing={1.4} />
+        <SvgLabel x={36} y={304} text={t("PORTAL UNIVERSAL & IDENTITY BERSAMA", "UNIVERSAL PORTAL & SHARED IDENTITY")} size={11} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.4} />
 
         {/* Customer path */}
         <SvgNode
-          x={24} y={58} w={176} h={92}
+          x={32} y={64} w={164} h={92}
           title={t("Pelanggan", "Customer")}
           lines={[t("Pindai QR di meja", "Scans the table QR"), t("tanpa aplikasi", "no app needed")]}
           fill="#ffffff" stroke="#22c55e" titleSize={16}
         />
         <SvgNode
-          x={252} y={58} w={244} h={92}
+          x={244} y={64} w={236} h={92}
           title={t("Client Landing", "Client Landing")}
           lines={[clientDomain, t("Katalog & menu outlet ini", "This outlet's catalog & menu")]}
           fill="#ffffff" stroke="#3b82f6" titleSize={15} lineSize={11} monoLines
         />
         <SvgNode
-          x={548} y={58} w={196} h={92}
+          x={526} y={64} w={194} h={92}
           title="CafeBackend"
           lines={[t("Private Service Binding", "Private Service Binding"), t("bukan layanan publik", "not a public service")]}
           fill="#fffbeb" stroke="#f59e0b" titleSize={16} dashed
         />
 
         {/* Per-outlet data cell */}
-        <rect x={764} y={46} width={176} height={184} rx={14} fill="#ffffff" fillOpacity={0.65} stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="6 5" />
+        <rect x={784} y={50} width={184} height={190} rx={14} fill="#ffffff" fillOpacity={0.65} stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="6 5" />
         <SvgNode
-          x={776} y={60} w={152} h={62}
+          x={798} y={64} w={156} h={62}
           title="Turso DB" lines={[t("per outlet", "per outlet")]}
           fill="#f0fdf4" stroke="#22c55e" titleSize={15} lineSize={11}
         />
         <SvgNode
-          x={776} y={136} w={152} h={62}
+          x={798} y={142} w={156} h={62}
           title="Private R2" lines={[t("foto per outlet", "per-outlet photos")]}
           fill="#f0fdf4" stroke="#22c55e" titleSize={15} lineSize={11}
         />
-        <SvgLabel x={852} y={222} text={t("1 sel data / outlet", "1 data cell / outlet")} size={11} weight={700} fill="#15803d" />
+        <SvgLabel x={876} y={228} text={t("1 sel data / outlet", "1 data cell / outlet")} size={11} weight={700} fill="#15803d" />
 
         {/* Arrows: customer path */}
-        <SvgArrow idPrefix="arch" d="M 200 104 L 244 104" color="green" />
-        <SvgLabel x={222} y={94} text="QR" size={11} weight={800} fill="#15803d" mono />
-        <SvgArrow idPrefix="arch" d="M 496 104 L 540 104" color="blue" />
-        <SvgArrow idPrefix="arch" d="M 744 82 Q 762 66 772 86" color="slate" />
-        <SvgArrow idPrefix="arch" d="M 744 128 Q 762 148 772 164" color="slate" />
-        <SvgLabel x={740} y={64} text={t("data", "data")} size={10} weight={700} anchor="end" fill="#475569" />
+        <SvgArrow idPrefix="arch" d="M 196 110 L 238 110" color="green" />
+        <SvgLabel x={217} y={98} text="QR" size={11} weight={800} fill="#15803d" mono />
+        <SvgArrow idPrefix="arch" d="M 480 110 L 520 110" color="blue" />
+        <SvgArrow idPrefix="arch" d="M 720 95 L 792 95" color="slate" />
+        <SvgArrow idPrefix="arch" d="M 720 132 Q 752 132 760 154 Q 768 173 792 173" color="slate" />
+        <SvgLabel x={754} y={84} text={t("data", "data")} size={10.5} weight={700} anchor="middle" fill="#475569" />
 
         {/* Universal portal + identity */}
         <SvgNode
-          x={130} y={318} w={360} h={108}
+          x={136} y={332} w={356} h={108}
           title={t("Universal Portal", "Universal Portal")}
           lines={["app.tampiloka.site", t("Android APK · Windows Tauri", "Android APK · Windows Tauri")]}
           fill="#ffffff" stroke="#3b82f6" titleSize={17} lineSize={12} monoLines
         />
         <SvgNode
-          x={580} y={318} w={300} h={108}
+          x={600} y={332} w={304} h={108}
           title="Identity"
           lines={["auth.tampiloka.site", t("PKCE · sesi staf", "PKCE · staff sessions")]}
           fill="#ffffff" stroke="#22c55e" titleSize={17} lineSize={12} monoLines
         />
-        <SvgArrow idPrefix="arch" d="M 490 352 L 572 352" color="green" />
-        <SvgLabel x={531} y={344} text="PKCE" size={11} weight={800} mono fill="#15803d" />
-        <SvgArrow idPrefix="arch" d="M 572 392 L 498 392" color="blue" />
-        <SvgLabel x={531} y={408} text={t("sesi", "session")} size={11} weight={700} fill="#2563eb" />
-        {/* Portal → CafeBackend (up the left, then along the bottom of the binding) */}
-        <SvgArrow idPrefix="arch" d="M 260 318 L 260 164 Q 260 150 276 150 L 540 150" color="blue" />
-        <SvgLabel x={272} y={248} text={t("API per outlet", "Per-outlet API")} size={11} weight={700} fill="#2563eb" anchor="start" />
-        <SvgArrow idPrefix="arch" d="M 760 318 L 760 91 L 772 91" color="green" opacity={0.75} />
-        <SvgLabel x={752} y={238} text={t("provisioning", "provisioning")} size={10} weight={700} fill="#15803d" anchor="end" />
+        <SvgArrow idPrefix="arch" d="M 492 366 L 592 366" color="green" />
+        <SvgLabel x={542} y={356} text="PKCE" size={11} weight={800} mono fill="#15803d" />
+        <SvgArrow idPrefix="arch" d="M 592 406 L 500 406" color="blue" />
+        <SvgLabel x={542} y={424} text={t("sesi", "session")} size={11} weight={700} fill="#2563eb" />
+        {/* Portal -> CafeBackend (up from Portal, clear of zone title, then horizontally into CafeBackend) */}
+        <SvgArrow idPrefix="arch" d="M 372 332 L 372 202 Q 372 192 382 192 L 613 192 Q 623 192 623 182 L 623 160" color="blue" />
+        <SvgLabel x={384} y={252} text={t("API per outlet", "Per-outlet API")} size={11} weight={700} fill="#2563eb" anchor="start" />
+        {/* Identity -> Per-outlet data cell (straight up along right side, zero crossings) */}
+        <SvgArrow idPrefix="arch" d="M 876 332 L 876 246" color="green" opacity={0.85} />
+        <SvgLabel x={864} y={306} text={t("provisioning", "provisioning")} size={10.5} weight={700} fill="#15803d" anchor="end" />
       </SvgDiagram>
       <div className="mt-3 flex flex-wrap gap-1.5">
         <LegendChip swatch="#bfdbfe" label={t("Publik (browser pelanggan)", "Public (customer browser)")} />
@@ -144,10 +145,10 @@ export function MultiTenantIsolation({ locale }: { locale: DocsLocale }) {
         ].map((cell, i) => (
           <g key={cell.name}>
             <rect x={424} y={cell.y} width={268} height={156} rx={16} fill={i === 0 ? "#f0fdf4" : "#ffffff"} stroke="#22c55e" strokeWidth={1.8} />
-            <SvgLabel x={444} y={cell.y + 28} text={cell.name} size={14} weight={800} anchor="start" fill="#15803d" />
-            <SvgNode x={444} y={cell.y + 42} w={228} h={44} title={cell.db} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
-            <SvgNode x={444} y={cell.y + 94} w={228} h={44} title={cell.r2} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
-            <SvgLabel x={558} y={cell.y + 150} text={cell.note} size={10.5} weight={600} fill="#475569" />
+            <SvgLabel x={444} y={cell.y + 26} text={cell.name} size={14} weight={800} anchor="start" fill="#15803d" />
+            <SvgNode x={444} y={cell.y + 38} w={228} h={42} title={cell.db} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
+            <SvgNode x={444} y={cell.y + 88} w={228} h={42} title={cell.r2} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
+            <SvgLabel x={558} y={cell.y + 147} text={cell.note} size={10.5} weight={600} fill="#475569" />
           </g>
         ))}
 
@@ -340,11 +341,11 @@ export function MediaUploadFlow({ locale }: { locale: DocsLocale }) {
   ] as const;
   const stepWidth = 168;
   const gap = 24;
-  const startX = 12;
+  const startX = 16;
   return (
     <div className="space-y-4">
       <SvgDiagram
-        viewBox="0 0 960 330"
+        viewBox="0 0 968 308"
         label={t(
           "Alur unggah foto produk: berkas divalidasi, diunggah lewat POST /api/v1/media dengan RBAC, disimpan di R2 privat per outlet, lalu ditampilkan lewat signed URL di menu pelanggan.",
           "Product photo upload flow: the file is validated, uploaded via POST /api/v1/media with RBAC, stored in per-outlet private R2, then rendered through a signed URL on the customer menu.",
@@ -357,7 +358,7 @@ export function MediaUploadFlow({ locale }: { locale: DocsLocale }) {
           return (
             <g key={step.title}>
               <SvgNode
-                x={x} y={56} w={stepWidth} h={118}
+                x={x} y={62} w={stepWidth} h={118}
                 title={step.title}
                 lines={[...step.lines]}
                 fill={step.fill} stroke={step.stroke}
@@ -366,24 +367,24 @@ export function MediaUploadFlow({ locale }: { locale: DocsLocale }) {
                 monoTitle={Boolean(monoTitle)}
                 monoLines={"monoLines" in step && Boolean(step.monoLines)}
               />
-              <circle cx={x + stepWidth / 2} cy={56} r={15} fill={step.stroke} stroke="#ffffff" strokeWidth={3} />
-              <text x={x + stepWidth / 2} y={61} textAnchor="middle" fill="#ffffff" fontSize={14} fontWeight={800}>
+              <circle cx={x + stepWidth / 2} cy={62} r={15} fill={step.stroke} stroke="#ffffff" strokeWidth={3} />
+              <text x={x + stepWidth / 2} y={67} textAnchor="middle" fill="#ffffff" fontSize={14} fontWeight={800}>
                 {step.n}
               </text>
               {i < steps.length - 1 ? (
-                <SvgArrow idPrefix="media" d={`M ${x + stepWidth + 3} 115 L ${x + stepWidth + gap - 3} 115`} color="green" width={2.6} />
+                <SvgArrow idPrefix="media" d={`M ${x + stepWidth + 3} 121 L ${x + stepWidth + gap - 3} 121`} color="green" width={2.6} />
               ) : null}
             </g>
           );
         })}
-        <rect x={130} y={216} width={700} height={64} rx={12} fill="#0f172a" />
-        <text x={480} y={242} textAnchor="middle" fill="#ffffff" fontSize={13.5} fontWeight={700}>
+        <rect x={134} y={220} width={700} height={64} rx={12} fill="#0f172a" />
+        <text x={484} y={246} textAnchor="middle" fill="#ffffff" fontSize={13.5} fontWeight={700}>
           {t("Validasi dulu di server: format, ukuran ≤ 5 MB, dan peran pengunggah.", "Server validates first: format, size ≤ 5 MB, and the uploader's role.")}
         </text>
-        <text x={480} y={264} textAnchor="middle" fill="#94a3b8" fontSize={12} fontWeight={600}>
+        <text x={484} y={268} textAnchor="middle" fill="#94a3b8" fontSize={12} fontWeight={600}>
           {t("URL foto memakai tanda tangan acak; tanpa tanda tangan, gambar tidak terbuka.", "Photo URLs require a signed token; without it, the image won't load.")}
         </text>
-        <SvgLabel x={480} y={36} text={t("DARI KAMERA KE MENU PELANGGAN", "FROM CAMERA TO CUSTOMER MENU")} size={11} weight={800} fill="#15803d" letterSpacing={1.4} />
+        <SvgLabel x={484} y={26} text={t("DARI KAMERA KE MENU PELANGGAN", "FROM CAMERA TO CUSTOMER MENU")} size={11} weight={800} fill="#15803d" letterSpacing={1.4} />
       </SvgDiagram>
 
       <div>

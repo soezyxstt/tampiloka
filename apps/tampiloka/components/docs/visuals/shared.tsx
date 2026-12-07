@@ -250,32 +250,28 @@ export function SvgBadge({
 }
 
 /**
- * Responsive wrapper for pure-SVG diagrams: horizontal scroll on narrow
- * viewports (with a readable minimum width) instead of illegible shrinking.
+ * Responsive wrapper for pure-SVG diagrams: scales fluidly to the full
+ * container width without hardcoded pixel widths or clipping.
  */
 export function SvgDiagram({
   viewBox,
   label,
-  minWidth = 560,
   children,
 }: {
   viewBox: string;
   label: string;
-  minWidth?: number;
   children: ReactNode;
 }) {
   return (
-    <div className="overflow-x-auto">
-      <svg
-        role="img"
-        aria-label={label}
-        viewBox={viewBox}
-        preserveAspectRatio="xMidYMid meet"
-        style={{ width: "100%", height: "auto", minWidth }}
-      >
-        {children}
-      </svg>
-    </div>
+    <svg
+      role="img"
+      aria-label={label}
+      viewBox={viewBox}
+      preserveAspectRatio="xMidYMid meet"
+      className="block h-auto w-full"
+    >
+      {children}
+    </svg>
   );
 }
 

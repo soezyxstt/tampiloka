@@ -120,22 +120,21 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
   return (
     <div className="space-y-3">
       <SvgDiagram
-        viewBox="0 0 960 430"
+        viewBox="0 0 960 446"
         label={t(
           "Diagram status pesanan: REQUESTED ke HELD_FOR_PAYMENT khusus PREPAY, lalu QUEUED, PREPARING, READY, hingga DELIVERED atau PICKED_UP; CANCELLED bercabang dari QUEUED dan PREPARING.",
           "Order status diagram: REQUESTED to HELD_FOR_PAYMENT for PREPAY only, then QUEUED, PREPARING, READY, to DELIVERED or PICKED_UP; CANCELLED branches from QUEUED and PREPARING.",
         )}
-        minWidth={680}
       >
         <MarkerDefs idPrefix="sm" />
         {states.map((s, i) => {
-          const x = 12 + i * 156;
+          const x = 20 + i * 156;
           const w = 140;
           const isDone = s.code === "DONE";
           return (
             <g key={s.code}>
               <SvgNode
-                x={x} y={44} w={w} h={98}
+                x={x} y={60} w={w} h={98}
                 title={isDone ? t("Selesai", "Done") : s.code}
                 lines={isDone ? ["DELIVERED", "PICKED_UP"] : [s.label]}
                 fill={s.fill} stroke={s.stroke}
@@ -145,14 +144,14 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
                 monoLines={isDone}
               />
               {/* Portal button pill */}
-              <rect x={x + 8} y={156} width={w - 16} height={30} rx={15} fill={isDone ? "#15803d" : "#0f172a"} />
-              <text x={x + w / 2} y={175} textAnchor="middle" fill="#ffffff" fontSize={11} fontWeight={700}>
+              <rect x={x} y={172} width={w} height={30} rx={15} fill={isDone ? "#15803d" : "#0f172a"} />
+              <text x={x + w / 2} y={191} textAnchor="middle" fill="#ffffff" fontSize={10.5} fontWeight={700}>
                 {s.button}
               </text>
               {i < states.length - 1 ? (
                 <>
-                  <SvgArrow idPrefix="sm" d={`M ${x + w + 2} 93 L ${x + w + 14} 93`} color="green" width={2.6} />
-                  <SvgArrow idPrefix="sm" d={`M ${x + w + 2} 171 L ${x + w + 14} 171`} color="slate" width={1.8} />
+                  <SvgArrow idPrefix="sm" d={`M ${x + w + 2} 109 L ${x + w + 14} 109`} color="green" width={2.6} />
+                  <SvgArrow idPrefix="sm" d={`M ${x + w + 2} 187 L ${x + w + 14} 187`} color="slate" width={1.8} />
                 </>
               ) : null}
             </g>
@@ -160,23 +159,23 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
         })}
 
         {/* PAY_LATER bypass arc REQUESTED -> QUEUED */}
-        <SvgArrow idPrefix="sm" d="M 82 44 Q 82 16 150 16 L 326 16 Q 394 18 394 40" color="blue" dashed width={2} />
-        <SvgLabel x={238} y={11} text={t("PAY_LATER: langsung QUEUED", "PAY_LATER: straight to QUEUED")} size={11.5} weight={700} mono fill="#2563eb" />
+        <SvgArrow idPrefix="sm" d="M 90 60 Q 90 32 158 32 L 334 32 Q 402 34 402 56" color="blue" dashed width={2} />
+        <SvgLabel x={246} y={24} text={t("PAY_LATER: langsung QUEUED", "PAY_LATER: straight to QUEUED")} size={11.5} weight={700} mono fill="#2563eb" />
 
         {/* Cancelled branch */}
-        <SvgArrow idPrefix="sm" d="M 394 186 Q 394 248 424 262" color="red" dashed width={2.2} />
-        <SvgArrow idPrefix="sm" d="M 550 186 Q 550 248 536 262" color="red" dashed width={2.2} />
+        <SvgArrow idPrefix="sm" d="M 402 202 Q 402 264 432 278" color="red" dashed width={2.2} />
+        <SvgArrow idPrefix="sm" d="M 558 202 Q 558 264 544 278" color="red" dashed width={2.2} />
         <SvgNode
-          x={370} y={266} w={220} h={76}
+          x={370} y={282} w={220} h={76}
           title="CANCELLED"
           lines={[t("Batalkan item", "Cancel item"), "owner · admin · manager"]}
           fill="#fef2f2" stroke="#ef4444" titleSize={15} lineSize={11} monoTitle dashed
         />
-        <SvgLabel x={362} y={238} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
-        <SvgLabel x={598} y={238} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
+        <SvgLabel x={370} y={254} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
+        <SvgLabel x={604} y={254} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
 
-        <rect x={60} y={372} width={840} height={40} rx={10} fill="#f8fafc" stroke="#e2e8f0" strokeWidth={1.5} />
-        <text x={480} y={397} textAnchor="middle" fill="#334155" fontSize={12.5} fontWeight={600}>
+        <rect x={60} y={388} width={840} height={40} rx={10} fill="#f8fafc" stroke="#e2e8f0" strokeWidth={1.5} />
+        <text x={480} y={413} textAnchor="middle" fill="#334155" fontSize={12.5} fontWeight={600}>
           {t(
             "Setiap perpindahan status memakai tombol di Portal, tanpa perubahan otomatis.",
             "Each status change uses its Portal button; statuses never change automatically.",
@@ -504,7 +503,7 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[680px] border-collapse text-left">
+        <table className="w-full min-w-[580px] border-collapse text-left">
           <caption className="sr-only">
             {t("Matriks peran dan perintah Tampiloka", "Tampiloka role and command matrix")}
           </caption>

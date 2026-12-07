@@ -112,29 +112,28 @@ export function OnboardingPipeline({ locale }: { locale: DocsLocale }) {
 
   return (
     <SvgDiagram
-      viewBox="0 0 960 372"
+      viewBox="0 0 960 386"
       label={t(
         "Pipeline onboarding klien tujuh tahap dari dry-run hingga verifikasi deployment, dengan gerbang keamanan di setiap langkah.",
         "The seven-stage client onboarding pipeline from dry-run to deployment verification, with safety gates at every step.",
       )}
-      minWidth={720}
     >
       <MarkerDefs idPrefix="onb" />
-      {row1.map((stage, i) => renderNode(stage, 16 + i * 236, 24, i + 1))}
+      {row1.map((stage, i) => renderNode(stage, 22 + i * 236, 30, i + 1))}
       {/* Deeper stage notes under row 1 are omitted: chevrons carry the order */}
-      <SvgLabel x={480} y={170} text={t("setiap gerbang harus lulus sebelum lanjut", "every gate must pass before moving on")} size={11.5} weight={700} fill="#64748b" />
-      {row2.map((stage, i) => renderNode(stage, 16 + (3 - i) * 236, 196, stage.n))}
-      {/* Row 1 arrows L→R */}
+      <SvgLabel x={480} y={178} text={t("setiap gerbang harus lulus sebelum lanjut", "every gate must pass before moving on")} size={11.5} weight={700} fill="#64748b" />
+      {row2.map((stage, i) => renderNode(stage, 22 + (3 - i) * 236, 204, stage.n))}
+      {/* Row 1 arrows L->R */}
       {[0, 1, 2].map((i) => (
-        <SvgArrow key={`r1-${i}`} idPrefix="onb" d={`M ${228 + i * 236} 76 L ${246 + i * 236} 76`} color="green" width={2.6} />
+        <SvgArrow key={`r1-${i}`} idPrefix="onb" d={`M ${234 + i * 236} 82 L ${252 + i * 236} 82`} color="green" width={2.6} />
       ))}
       {/* Down the right side */}
-      <SvgArrow idPrefix="onb" d="M 828 160 L 828 188" color="green" width={2.6} />
-      {/* Row 2 arrows R→L */}
+      <SvgArrow idPrefix="onb" d="M 834 166 L 834 196" color="green" width={2.6} />
+      {/* Row 2 arrows R->L */}
       {[0, 1, 2].map((i) => (
-        <SvgArrow key={`r2-${i}`} idPrefix="onb" d={`M ${722 - i * 236} 248 L ${704 - i * 236} 248`} color="green" width={2.6} />
+        <SvgArrow key={`r2-${i}`} idPrefix="onb" d={`M ${728 - i * 236} 256 L ${710 - i * 236} 256`} color="green" width={2.6} />
       ))}
-      <SvgLabel x={480} y={360} text={t("Urutan baca: kiri → kanan, lalu kanan → kiri. Tanpa lulus doctor/preflight, deploy produksi tidak jalan.", "Read order: left → right, then right → left. Without passing doctor/preflight, production deploy never runs.")} size={11.5} weight={600} fill="#475569" />
+      <SvgLabel x={480} y={368} text={t("Urutan baca: kiri → kanan, lalu kanan → kiri. Tanpa lulus doctor/preflight, deploy produksi tidak jalan.", "Read order: left → right, then right → left. Without passing doctor/preflight, production deploy never runs.")} size={11.5} weight={600} fill="#475569" />
     </SvgDiagram>
   );
 }
@@ -168,12 +167,11 @@ export function InfisicalFolderMap({ locale }: { locale: DocsLocale }) {
   return (
     <div>
       <SvgDiagram
-        viewBox="0 0 960 472"
+        viewBox="0 0 960 478"
         label={t(
           "Peta folder Infisical Tampiloka yang disinkronkan script sync-prod-to-github.mjs ke tiga repo GitHub, dengan kunci operator-only yang tidak pernah ikut tersinkron.",
           "Map of Infisical Tampiloka folders synced by sync-prod-to-github.mjs to three GitHub repos, with operator-only keys that never sync.",
         )}
-        minWidth={680}
       >
         <MarkerDefs idPrefix="inf" />
         <SvgLabel x={24} y={30} text="INFISICAL · Tampiloka" size={12} weight={800} anchor="start" fill="#15803d" letterSpacing={1} />
@@ -205,7 +203,7 @@ export function InfisicalFolderMap({ locale }: { locale: DocsLocale }) {
           lines={["github.mjs", t("fan-out per folder", "fan-out per folder")]}
           fill="#eff6ff" stroke="#3b82f6" titleSize={14} lineSize={11.5} monoTitle monoLines
         />
-        <SvgArrow idPrefix="inf" d="M 468 226 L 500 226" color="blue" width={2.4} />
+        <SvgArrow idPrefix="inf" d="M 476 226 L 500 226" color="blue" width={2.4} />
 
         {/* Repos */}
         {repos.map((repo, i) => {
@@ -220,7 +218,7 @@ export function InfisicalFolderMap({ locale }: { locale: DocsLocale }) {
         <SvgLabel x={852} y={62} text={t("GitHub Actions secrets", "GitHub Actions secrets")} size={11.5} weight={800} fill="#1d4ed8" />
 
         {/* Operator-only lock callout (below the tree; never part of the sync fan-out) */}
-        <rect x={24} y={406} width={700} height={54} rx={14} fill="#fef2f2" stroke="#ef4444" strokeWidth={1.8} />
+        <rect x={24} y={406} width={916} height={54} rx={14} fill="#fef2f2" stroke="#ef4444" strokeWidth={1.8} />
         <rect x={40} y={415} width={36} height={36} rx={10} fill="#dc2626" />
         <DrawnLock x={48} y={423} />
         <text x={92} y={430} fill="#991b1b" fontSize={13} fontWeight={800}>
@@ -253,12 +251,11 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
   ];
   return (
     <SvgDiagram
-      viewBox="0 0 960 378"
+      viewBox="0 0 960 390"
       label={t(
         "Perintah provision:admin memberi empat kemampuan Identity Admin API (directory, staff, entitlements, dan feedback), terpisah dari allowlist CMS.",
         "The provision:admin command grants four Identity Admin API capabilities (directory, staff, entitlements, and feedback), separate from the CMS allowlist.",
       )}
-      minWidth={680}
     >
       <MarkerDefs idPrefix="adm" />
       {/* Command */}
@@ -274,12 +271,12 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
 
       {/* Capability arrows + boxes */}
       {caps.map((cap, i) => {
-        const y = 30 + i * 74;
+        const y = 40 + i * 70;
         return (
           <g key={cap.name}>
-            <SvgArrow idPrefix="adm" d={`M 276 184 Q 356 184 396 ${y + 30}`} color="green" width={2.4} />
-            <SvgNode x={402} y={y} w={252} h={60} title={cap.name} lines={[cap.desc]} fill="#f0fdf4" stroke="#22c55e" titleSize={16} lineSize={11.5} monoTitle />
-            <SvgBadge cx={402} cy={y + 30} n={i + 1} fill="#15803d" />
+            <SvgArrow idPrefix="adm" d={`M 276 184 Q 356 184 396 ${y + 29}`} color="green" width={2.4} />
+            <SvgNode x={402} y={y} w={252} h={58} title={cap.name} lines={[cap.desc]} fill="#f0fdf4" stroke="#22c55e" titleSize={16} lineSize={11.5} monoTitle />
+            <SvgBadge cx={402} cy={y + 29} n={i + 1} fill="#15803d" />
           </g>
         );
       })}
@@ -294,7 +291,7 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
       <SvgLabel x={816} y={218} text={t("dua daftar, dua tujuan", "two lists, two purposes")} size={11} weight={800} fill="#991b1b" />
       <path d="M 662 150 L 690 178 M 690 150 L 662 178" stroke="#dc2626" strokeWidth={4} strokeLinecap="round" />
       <SvgLabel x={676} y={200} text={t("terpisah", "separate")} size={10.5} weight={800} fill="#b91c1c" />
-      <SvgArrow idPrefix="adm" d="M 654 282 Q 760 282 816 250" color="slate" dashed width={1.6} opacity={0.7} />
+      <SvgArrow idPrefix="adm" d="M 654 279 Q 760 279 816 248" color="slate" dashed width={1.6} opacity={0.7} />
 
       <rect x={24} y={326} width={912} height={44} rx={12} fill="#0f172a" />
       <text x={480} y={353} textAnchor="middle" fill="#ffffff" fontSize={13} fontWeight={700}>
@@ -335,12 +332,11 @@ export function IncidentDecisionTree({ locale }: { locale: DocsLocale }) {
   ];
   return (
     <SvgDiagram
-      viewBox="0 0 960 520"
+      viewBox="0 0 960 528"
       label={t(
         "Pohon keputusan insiden: empat probe berurutan dari Identity hingga deployment, lalu pemulihan Turso PITR ke generasi DB baru dan rollback bila perlu.",
         "Incident decision tree: four sequential probes from Identity to deployment, then Turso PITR recovery to a new DB generation and rollback if needed.",
       )}
-      minWidth={680}
     >
       <MarkerDefs idPrefix="inc" />
       {probes.map((probe, i) => {
@@ -348,40 +344,40 @@ export function IncidentDecisionTree({ locale }: { locale: DocsLocale }) {
         return (
           <g key={probe.url}>
             <SvgNode
-              x={300} y={y} w={320} h={68}
+              x={180} y={y} w={336} h={68}
               title={probe.title}
               lines={[probe.url]}
               fill="#ffffff" stroke="#3b82f6"
               titleSize={15} lineSize={11.5} monoLines
             />
-            <SvgBadge cx={300} cy={y + 34} n={i + 1} fill="#2563eb" />
+            <SvgBadge cx={180} cy={y + 34} n={i + 1} fill="#2563eb" />
             {/* OK down arrow */}
             {i < probes.length - 1 ? (
               <>
-                <SvgArrow idPrefix="inc" d={`M 460 ${y + 68} L 460 ${y + 88}`} color="green" width={2.6} />
-                <SvgLabel x={474} y={y + 83} text="OK" size={11} weight={800} mono anchor="start" fill="#15803d" />
+                <SvgArrow idPrefix="inc" d={`M 348 ${y + 68} L 348 ${y + 88}`} color="green" width={2.6} />
+                <SvgLabel x={362} y={y + 83} text="OK" size={11} weight={800} mono anchor="start" fill="#15803d" />
               </>
             ) : (
-              <SvgArrow idPrefix="inc" d={`M 460 ${y + 68} L 460 ${y + 90}`} color="green" width={2.6} />
+              <SvgArrow idPrefix="inc" d={`M 348 ${y + 68} L 348 ${y + 90}`} color="green" width={2.6} />
             )}
             {/* Fail branch */}
-            <SvgArrow idPrefix="inc" d={`M 620 ${y + 34} L 686 ${y + 34}`} color="red" width={2.2} />
-            <rect x={692} y={y + 8} width={248} height={52} rx={10} fill="#fef2f2" stroke="#fecaca" strokeWidth={1.4} />
-            <SvgLabel x={706} y={y + 30} text={probe.fail.split("→")[0]?.trim() + " →"} size={11} weight={800} anchor="start" fill="#b91c1c" />
-            <SvgLabel x={706} y={y + 48} text={probe.fail.split("→")[1]?.trim().slice(0, 34) ?? ""} size={10.5} weight={600} anchor="start" fill="#7f1d1d" />
-            <SvgLabel x={664} y={y + 24} text={t("gagal", "fail")} size={10} weight={800} fill="#b91c1c" />
+            <SvgArrow idPrefix="inc" d={`M 516 ${y + 34} L 584 ${y + 34}`} color="red" width={2.2} />
+            <rect x={590} y={y + 8} width={346} height={52} rx={10} fill="#fef2f2" stroke="#fecaca" strokeWidth={1.4} />
+            <SvgLabel x={604} y={y + 30} text={probe.fail.split("→")[0]?.trim() + " →"} size={11} weight={800} anchor="start" fill="#b91c1c" />
+            <SvgLabel x={604} y={y + 48} text={probe.fail.split("→")[1]?.trim() ?? ""} size={10.5} weight={600} anchor="start" fill="#7f1d1d" />
+            <SvgLabel x={550} y={y + 24} text={t("gagal", "fail")} size={10} weight={800} fill="#b91c1c" />
           </g>
         );
       })}
 
       {/* Recovery lane */}
-      <rect x={24} y={404} width={912} height={100} rx={16} fill="#fffbeb" stroke="#f59e0b" strokeWidth={1.8} />
+      <rect x={24} y={404} width={912} height={108} rx={16} fill="#fffbeb" stroke="#f59e0b" strokeWidth={1.8} />
       <SvgLabel x={44} y={428} text={t("JALUR PEMULIHAN (HANYA BILA PROBE GAGAL)", "RECOVERY LANE (ONLY WHEN A PROBE FAILS)")} size={11.5} weight={800} anchor="start" fill="#92400e" letterSpacing={1} />
-      <SvgNode x={44} y={442} w={258} h={48} title="Turso PITR" lines={[t("pulihkan ke titik aman", "restore to a safe point")]} fill="#ffffff" stroke="#f59e0b" titleSize={14} lineSize={10.5} />
-      <SvgArrow idPrefix="inc" d="M 302 466 L 332 466" color="amber" width={2.4} />
-      <SvgNode x={338} y={442} w={258} h={48} title="--turso-generation" lines={[t("DB generasi baru", "new DB generation")]} fill="#ffffff" stroke="#f59e0b" titleSize={13} lineSize={10.5} monoTitle />
-      <SvgArrow idPrefix="inc" d="M 596 466 L 626 466" color="amber" width={2.4} />
-      <SvgNode x={632} y={442} w={284} h={48} title="tampiloka rollback" lines={[t("lalu ulangi probe 1 sampai 4", "then re-run probes 1 to 4")]} fill="#ffffff" stroke="#ef4444" titleSize={13.5} lineSize={10.5} monoTitle />
+      <SvgNode x={44} y={440} w={258} h={56} title="Turso PITR" lines={[t("pulihkan ke titik aman", "restore to a safe point")]} fill="#ffffff" stroke="#f59e0b" titleSize={14} lineSize={10.5} />
+      <SvgArrow idPrefix="inc" d="M 302 468 L 332 468" color="amber" width={2.4} />
+      <SvgNode x={338} y={440} w={258} h={56} title="--turso-generation" lines={[t("DB generasi baru", "new DB generation")]} fill="#ffffff" stroke="#f59e0b" titleSize={13} lineSize={10.5} monoTitle />
+      <SvgArrow idPrefix="inc" d="M 596 468 L 626 468" color="amber" width={2.4} />
+      <SvgNode x={632} y={440} w={284} h={56} title="tampiloka rollback" lines={[t("lalu ulangi probe 1 sampai 4", "then re-run probes 1 to 4")]} fill="#ffffff" stroke="#ef4444" titleSize={13.5} lineSize={10.5} monoTitle />
     </SvgDiagram>
   );
 }
