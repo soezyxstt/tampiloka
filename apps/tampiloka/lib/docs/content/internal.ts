@@ -1,13 +1,20 @@
 import type { DocsLocale, DocsPageContent } from "../types";
+import { cliReferencePage } from "./internal-cli";
+import { developerSetupPage } from "./internal-developer-setup";
+import {
+  managementOperationsPage,
+  staffCmsAdminPage,
+} from "./internal-staff-management";
 
 /**
- * Internal track content (8 pages, admin-gated): `id` canonical, `en` mirror.
+ * Internal track content (11 pages, admin-gated): `id` canonical, `en` mirror.
  *
  * SECURITY: key NAMES only (e.g. `CLOUDFLARE_API_TOKEN`), never values.
  * Placeholders only: `<client-slug>`, `<outlet-slug>`, `<verified-email>`.
  */
 export const INTERNAL_PAGES: Record<DocsLocale, Record<string, DocsPageContent>> = {
   id: {
+    "developer-setup": developerSetupPage.id,
     "architecture-and-domains": {
       slug: "architecture-and-domains",
       track: "internal",
@@ -293,163 +300,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
         },
       ],
     },
-    "cli-reference": {
-      slug: "cli-reference",
-      track: "internal",
-      locale: "id",
-      title: "Referensi CLI `tampiloka`",
-      summary:
-        "Sintaks, flag, contoh aman, dan larangan perintah CLI tampiloka.",
-      readingTimeMinutes: 8,
-      lastUpdated: "2026-12-07",
-      leadVisual: "system-architecture",
-      sections: [
-        {
-          id: "daftar-perintah",
-          heading: "Daftar Perintah",
-          blocks: [
-            {
-              type: "visual",
-              visualId: "system-architecture",
-              title: "Posisi CLI dalam sistem",
-              caption:
-                "CLI tampiloka adalah satu-satunya jalur deploy operator ke Cafe Workers, Turso, dan konfigurasi outlet.",
-            },
-            {
-              type: "paragraph",
-              text: "CLI tampiloka (soezyxstt/tampiloka-templates) adalah jalur resmi operator untuk membuat, memvalidasi, men-deploy, mengadopsi pemulihan Turso, dan rollback proyek Cafe. Semua perintah produksi bersifat fail-closed dan berhenti tanpa konfirmasi eksplisit.",
-            },
-            {
-              type: "table",
-              caption: "Perintah CLI tampiloka",
-              headers: ["Perintah", "Fungsi", "Kapan dipakai"],
-              rows: [
-                ["tampiloka list", "Daftar proyek/preset yang dikenal CLI", "Inventaris awal"],
-                ["tampiloka presets", "Tampilkan preset yang tersedia", "Memilih preset (mis. menu-order-cashier)"],
-                ["tampiloka create", "Buat proyek baru secara umum", "Proyek non-Cafe"],
-                ["tampiloka new-cafe", "Generate proyek Cafe klien dari preset", "Onboarding klien (langkah 3)"],
-                ["tampiloka doctor", "Diagnosis konfigurasi & lingkungan lokal", "Gate sebelum deploy"],
-                ["tampiloka deploy", "Deploy ke staging/produksi", "Rilis & upgrade outlet"],
-                ["tampiloka adopt-turso", "Adopsi database Turso hasil restore (PITR)", "Setelah pemulihan backup"],
-                ["tampiloka rollback", "Kembalikan ke versi worker sebelumnya", "Insiden pasca-deploy"],
-              ],
-            },
-            {
-              type: "code",
-              label: "Inventaris & diagnosis",
-              language: "bash",
-              code: `tampiloka list
-tampiloka presets
-tampiloka doctor`,
-            },
-          ],
-        },
-        {
-          id: "flag-kritis",
-          heading: "Flag Kritis & Perilaku Fail-Closed",
-          blocks: [
-            {
-              type: "table",
-              caption: "Flag kritis CLI tampiloka",
-              headers: ["Flag", "Makna", "Catatan keamanan"],
-              rows: [
-                ["--env staging | production", "Target lingkungan deploy", "Staging tidak pernah memakai flag produksi"],
-                ["--confirm-production", "Konfirmasi wajib untuk produksi", "Fail-closed; wajib bahkan untuk --dry-run"],
-                ["--dry-run", "Simulasi tanpa perubahan", "Selalu mulai dari sini di produksi"],
-                ["--preflight", "Pemeriksaan kesiapan deploy", "Gate sebelum eksekusi produksi"],
-                ["--cafe-runtime workers", "Runtime Cafe berbasis Workers", "Produksi Cafe memakai workers"],
-                ["--provision-turso", "Buat/konfirmasi DB Turso outlet", "Hanya saat provisioning awal"],
-                ["--turso-generation <outlet>:<gen>", "Pin generasi DB Turso outlet", "Untuk PITR & upgrade terkontrol"],
-                ["--reuse-cafe-worker-version", "Pakai ulang versi worker yang ada", "Upgrade kode tanpa ganti runtime"],
-                ["--native-pos", "Aktifkan permukaan POS native", "Sesuai checklist rilis outlet"],
-                ["--landing-only", "Deploy hanya landing publik", "Tanpa menyentuh runtime POS"],
-                ["--cafe-runtime-revision", "Pin revisi runtime Cafe tertentu", "Rollback & reproduksi build"],
-              ],
-            },
-            {
-              type: "callout",
-              tone: "security",
-              title: "--confirm-production wajib, termasuk untuk dry-run",
-              body: "Di lingkungan production, CLI menolak berjalan tanpa --confirm-production, termasuk untuk --dry-run dan --preflight. Perilaku fail-closed ini memastikan operator menyatakan target produksi secara eksplisit pada setiap pemanggilan, bukan mengandalkan flag dari sesi sebelumnya.",
-            },
-            {
-              type: "callout",
-              tone: "tip",
-              title: "Urutan deploy produksi yang wajib diikuti",
-              body: "Selalu jalankan doctor -> dry-run -> preflight -> deploy. Jangan langsung menjalankan deploy di produksi, dan jangan mengulang perintah produksi dengan flag berbeda sebelum membaca output dry-run.",
-            },
-          ],
-        },
-        {
-          id: "contoh-operasional",
-          heading: "Contoh Operasional yang Dapat Disalin",
-          blocks: [
-            {
-              type: "code",
-              label: "Fresh deploy (outlet baru)",
-              language: "bash",
-              code: `tampiloka doctor
-tampiloka deploy --env production --confirm-production --dry-run
-tampiloka deploy --env production --confirm-production --preflight
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --provision-turso --native-pos`,
-              caption: "Fresh deploy membuat worker + DB Turso outlet. Selalu dahului dengan dry-run dan preflight.",
-            },
-            {
-              type: "code",
-              label: "Upgrade kode saja (generasi DB sama)",
-              language: "bash",
-              code: `tampiloka deploy --env production --confirm-production --dry-run --reuse-cafe-worker-version
-tampiloka deploy --env production --confirm-production --preflight --reuse-cafe-worker-version
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --reuse-cafe-worker-version`,
-              caption: "Upgrade kode-only tidak mengganti generasi DB. Data outlet tetap pada generasi yang sama.",
-            },
-            {
-              type: "code",
-              label: "Rollback",
-              language: "bash",
-              code: `tampiloka rollback --env production --confirm-production --client <slug> --outlet <outlet-slug>
-# Verifikasi setelah rollback:
-curl -s https://<slug>.clients.tampiloka.site/health
-curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment`,
-              caption: "Rollback mengembalikan worker ke versi sebelumnya. Verifikasi /health segera setelahnya.",
-            },
-            {
-              type: "code",
-              label: "Adopsi Turso PITR",
-              language: "bash",
-              code: `# Setelah restore backup ke database generasi BARU:
-tampiloka adopt-turso --env production --confirm-production --turso-generation <outlet-slug>:<gen-baru>
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --turso-generation <outlet-slug>:<gen-baru> --native-pos`,
-              caption: "PITR selalu mendarat di generasi DB baru, lalu diadopsi dan di-deploy. Jangan adopsi ke generasi lama.",
-            },
-            {
-              type: "steps",
-              title: "Checklist sebelum menekan deploy produksi",
-              steps: [
-                {
-                  title: "Doctor bersih",
-                  description: "tampiloka doctor tanpa error.",
-                },
-                {
-                  title: "Dry-run dibaca",
-                  description:
-                    "--dry-run dengan --confirm-production sudah dijalankan dan outputnya diperiksa satu per satu.",
-                },
-                {
-                  title: "Preflight lolos",
-                  description: "--preflight tanpa temuan pemblokir.",
-                },
-                {
-                  title: "Target benar",
-                  description:
-                    "Domain <slug>.clients.tampiloka.site, bukan staging, bukan demo cafe.tampiloka.site.",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
+    "cli-reference": cliReferencePage.id,
     "infisical-github-sync": {
       slug: "infisical-github-sync",
       track: "internal",
@@ -1192,8 +1043,11 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         },
       ],
     },
+    "staff-cms-admin": staffCmsAdminPage.id,
+    "management-operations": managementOperationsPage.id,
   },
   en: {
+    "developer-setup": developerSetupPage.en,
     "architecture-and-domains": {
       slug: "architecture-and-domains",
       track: "internal",
@@ -1479,163 +1333,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
         },
       ],
     },
-    "cli-reference": {
-      slug: "cli-reference",
-      track: "internal",
-      locale: "en",
-      title: "`tampiloka` CLI Reference",
-      summary:
-        "Syntax, flags, safe examples, and guardrails for the tampiloka CLI.",
-      readingTimeMinutes: 8,
-      lastUpdated: "2026-12-07",
-      leadVisual: "system-architecture",
-      sections: [
-        {
-          id: "daftar-perintah",
-          heading: "Command List",
-          blocks: [
-            {
-              type: "visual",
-              visualId: "system-architecture",
-              title: "CLI's place in the system",
-              caption:
-                "The tampiloka CLI is the only operator path to Cafe Workers, Turso, and outlet configuration.",
-            },
-            {
-              type: "paragraph",
-              text: "The tampiloka CLI (soezyxstt/tampiloka-templates) is the official operator path to create, validate, deploy, adopt Turso recoveries, and roll back Cafe projects. Every production command is fail-closed and stops without explicit confirmation.",
-            },
-            {
-              type: "table",
-              caption: "tampiloka CLI commands",
-              headers: ["Command", "Purpose", "When to use"],
-              rows: [
-                ["tampiloka list", "List projects/presets known to the CLI", "Initial inventory"],
-                ["tampiloka presets", "Show available presets", "Choosing a preset (e.g. menu-order-cashier)"],
-                ["tampiloka create", "Create a general new project", "Non-Cafe projects"],
-                ["tampiloka new-cafe", "Generate a client Cafe project from a preset", "Client onboarding (step 3)"],
-                ["tampiloka doctor", "Diagnose configuration & local environment", "Gate before deploy"],
-                ["tampiloka deploy", "Deploy to staging/production", "Outlet releases & upgrades"],
-                ["tampiloka adopt-turso", "Adopt a restored Turso database (PITR)", "After backup recovery"],
-                ["tampiloka rollback", "Return to the previous worker version", "Post-deploy incidents"],
-              ],
-            },
-            {
-              type: "code",
-              label: "Inventory & diagnosis",
-              language: "bash",
-              code: `tampiloka list
-tampiloka presets
-tampiloka doctor`,
-            },
-          ],
-        },
-        {
-          id: "flag-kritis",
-          heading: "Critical Flags & Fail-Closed Behavior",
-          blocks: [
-            {
-              type: "table",
-              caption: "Critical tampiloka CLI flags",
-              headers: ["Flag", "Meaning", "Security note"],
-              rows: [
-                ["--env staging | production", "Deploy target environment", "Staging never uses production flags"],
-                ["--confirm-production", "Mandatory confirmation for production", "Fail-closed; required even for --dry-run"],
-                ["--dry-run", "Simulation with no changes", "Always start here in production"],
-                ["--preflight", "Deploy readiness checks", "Gate before production execution"],
-                ["--cafe-runtime workers", "Workers-based Cafe runtime", "Cafe production uses workers"],
-                ["--provision-turso", "Create/confirm the outlet Turso DB", "Initial provisioning only"],
-                ["--turso-generation <outlet>:<gen>", "Pin the outlet Turso DB generation", "For PITR & controlled upgrades"],
-                ["--reuse-cafe-worker-version", "Reuse the existing worker version", "Code upgrade without runtime change"],
-                ["--native-pos", "Enable the native POS surface", "Per outlet release checklist"],
-                ["--landing-only", "Deploy only the public landing", "Without touching the POS runtime"],
-                ["--cafe-runtime-revision", "Pin a specific Cafe runtime revision", "Rollback & build reproduction"],
-              ],
-            },
-            {
-              type: "callout",
-              tone: "security",
-              title: "--confirm-production is required, even for dry runs",
-              body: "In production, the CLI refuses to run without --confirm-production, including for --dry-run and --preflight. That fail-closed gate forces operators to declare the production target explicitly on every invocation instead of relying on a flag from an earlier session.",
-            },
-            {
-              type: "callout",
-              tone: "tip",
-              title: "Required production deploy sequence",
-              body: "Always follow doctor -> dry-run -> preflight -> deploy. Never jump straight to deploy in production, and don't re-run a production command with different flags without reading the dry-run output first.",
-            },
-          ],
-        },
-        {
-          id: "contoh-operasional",
-          heading: "Copyable Operational Examples",
-          blocks: [
-            {
-              type: "code",
-              label: "Fresh deploy (new outlet)",
-              language: "bash",
-              code: `tampiloka doctor
-tampiloka deploy --env production --confirm-production --dry-run
-tampiloka deploy --env production --confirm-production --preflight
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --provision-turso --native-pos`,
-              caption: "A fresh deploy creates the worker + outlet Turso DB. Always precede it with dry-run and preflight.",
-            },
-            {
-              type: "code",
-              label: "Code-only upgrade (same DB generation)",
-              language: "bash",
-              code: `tampiloka deploy --env production --confirm-production --dry-run --reuse-cafe-worker-version
-tampiloka deploy --env production --confirm-production --preflight --reuse-cafe-worker-version
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --reuse-cafe-worker-version`,
-              caption: "A code-only upgrade doesn't change the DB generation. Outlet data stays on the same generation.",
-            },
-            {
-              type: "code",
-              label: "Rollback",
-              language: "bash",
-              code: `tampiloka rollback --env production --confirm-production --client <slug> --outlet <outlet-slug>
-# Verify after rollback:
-curl -s https://<slug>.clients.tampiloka.site/health
-curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment`,
-              caption: "Rollback returns the worker to its previous version. Verify /health immediately after.",
-            },
-            {
-              type: "code",
-              label: "Turso PITR adoption",
-              language: "bash",
-              code: `# After restoring a backup into a NEW database generation:
-tampiloka adopt-turso --env production --confirm-production --turso-generation <outlet-slug>:<new-gen>
-tampiloka deploy --env production --confirm-production --cafe-runtime workers --turso-generation <outlet-slug>:<new-gen> --native-pos`,
-              caption: "PITR always lands on a new DB generation, then is adopted and deployed. Never adopt into the old generation.",
-            },
-            {
-              type: "steps",
-              title: "Checklist before pressing production deploy",
-              steps: [
-                {
-                  title: "Doctor is clean",
-                  description: "tampiloka doctor with no errors.",
-                },
-                {
-                  title: "Dry run has been read",
-                  description:
-                    "--dry-run with --confirm-production has run and its output reviewed line by line.",
-                },
-                {
-                  title: "Preflight passes",
-                  description: "--preflight with no blocking findings.",
-                },
-                {
-                  title: "Target is correct",
-                  description:
-                    "Domain is <slug>.clients.tampiloka.site, not staging and not the cafe.tampiloka.site demo.",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
+    "cli-reference": cliReferencePage.en,
     "infisical-github-sync": {
       slug: "infisical-github-sync",
       track: "internal",
@@ -2378,5 +2076,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         },
       ],
     },
+    "staff-cms-admin": staffCmsAdminPage.en,
+    "management-operations": managementOperationsPage.en,
   },
 };
