@@ -25,11 +25,11 @@ export type {
 /**
  * Documentation manifest: the single source of truth for tracks and pages.
  *
- * Exactly 4 tracks and 23 pages:
+ * Exactly 4 tracks and 26 pages:
  * - `getting-started`  (public, 3 pages, audience `all`)
  * - `owner-manager`    (public, 5 pages, audience `owner-manager`)
  * - `cashier-kitchen`  (public, 7 pages, audience `cashier-kitchen`)
- * - `internal`         (internal, 8 pages, audience `internal`)
+ * - `internal`         (internal, 11 pages, audience `internal`)
  *
  * Every `href` is `/docs/${track}/${slug}` (internal: `/docs/internal/${slug}`).
  * Content authors: keep this order. The sidebar, prev/next navigation, and
@@ -121,8 +121,8 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
       en: "Internal",
     },
     description: {
-      id: "Arsitektur, onboarding klien, CLI, secret, rilis native, dan runbook insiden.",
-      en: "Architecture, client onboarding, CLI, secrets, native releases, and incident runbooks.",
+      id: "Setup developer, arsitektur, onboarding klien, CLI, secret, rilis native, admin CMS, dan tata kelola operasional.",
+      en: "Developer setup, architecture, client onboarding, CLI, secrets, native releases, CMS admin, and operational governance.",
     },
   },
 ];
@@ -524,6 +524,52 @@ export const DOCS_PAGES: DocsPageMeta[] = [
   // -- Track: internal (isInternal: true) --
   {
     track: "internal",
+    slug: "developer-setup",
+    href: "/docs/internal/developer-setup",
+    isInternal: true,
+    audience: "internal",
+    badges: [
+      { label: { id: "Internal", en: "Internal" }, variant: "internal" },
+      { label: { id: "Keamanan", en: "Security" }, variant: "security" },
+    ],
+    title: {
+      id: "Setup Lokal, Katalog Repo & Template Developer",
+      en: "Local Setup, Repository & Developer Template Catalog",
+    },
+    shortTitle: {
+      id: "Setup Developer",
+      en: "Developer Setup",
+    },
+    summary: {
+      id: "Prasyarat mesin developer, peta lima repo inti dan template, katalog nama env Infisical, checklist secret manual, alur PR, dan publikasi demo publik.",
+      en: "Developer machine prerequisites, the five core repos and template map, the Infisical envvar name catalog, the manual secrets checklist, the PR workflow, and public demo publishing.",
+    },
+    keywords: {
+      id: [
+        "setup lokal",
+        "developer setup",
+        "pnpm",
+        "infisical",
+        "katalog repo",
+        "template",
+        "env variable",
+        "demo publik",
+      ],
+      en: [
+        "local setup",
+        "developer setup",
+        "pnpm",
+        "infisical",
+        "repo catalog",
+        "templates",
+        "environment variables",
+        "public demo",
+      ],
+    },
+    readingTimeMinutes: 15,
+  },
+  {
+    track: "internal",
     slug: "architecture-and-domains",
     href: "/docs/internal/architecture-and-domains",
     isInternal: true,
@@ -588,14 +634,14 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "`tampiloka` CLI",
     },
     summary: {
-      id: "Sintaks, flag, contoh aman, dan larangan perintah CLI tampiloka.",
-      en: "Syntax, flags, safe examples, and forbidden commands for the tampiloka CLI.",
+      id: "Autentikasi CLI, pola infisical run multi-path, tabel flag lengkap per perintah, contoh operasional, serta pemulihan lease/lock Turso dan retry idempoten.",
+      en: "CLI authentication, multi-path infisical run patterns, full per-command flag tables, operational examples, and Turso lease/lock recovery with idempotent retries.",
     },
     keywords: {
-      id: ["cli", "tampiloka cli", "perintah", "operator"],
-      en: ["cli", "tampiloka cli", "commands", "operator"],
+      id: ["cli", "tampiloka cli", "perintah", "operator", "infisical", "turso lease"],
+      en: ["cli", "tampiloka cli", "commands", "operator", "infisical", "turso lease"],
     },
-    readingTimeMinutes: 8,
+    readingTimeMinutes: 14,
   },
   {
     track: "internal",
@@ -705,6 +751,75 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: ["runbook", "operations", "turso backup", "incidents"],
     },
     readingTimeMinutes: 12,
+  },
+  {
+    track: "internal",
+    slug: "staff-cms-admin",
+    href: "/docs/internal/staff-cms-admin",
+    isInternal: true,
+    audience: "internal",
+    badges: [{ label: { id: "Internal", en: "Internal" }, variant: "internal" }],
+    title: {
+      id: "Panduan Admin Situs `tampiloka.site`: CMS, Form Builder, SEO & Harga",
+      en: "Site Admin Guide for `tampiloka.site`: CMS, Form Builder, SEO & Pricing",
+    },
+    shortTitle: {
+      id: "Admin Situs & CMS",
+      en: "Site Admin & CMS",
+    },
+    summary: {
+      id: "Akses /admin lewat Identity tunggal, kelola konten & portofolio, Form Builder, SEO, dan SOP pembaruan harga untuk staff non-developer.",
+      en: "Access /admin through single Identity, manage content & portfolio, Form Builder, SEO, and the pricing update SOP for non-developer staff.",
+    },
+    keywords: {
+      id: ["admin situs", "cms", "form builder", "seo", "harga", "staff"],
+      en: ["site admin", "cms", "form builder", "seo", "pricing", "staff"],
+    },
+    readingTimeMinutes: 12,
+  },
+  {
+    track: "internal",
+    slug: "management-operations",
+    href: "/docs/internal/management-operations",
+    isInternal: true,
+    audience: "internal",
+    badges: [
+      { label: { id: "Internal", en: "Internal" }, variant: "internal" },
+      { label: { id: "Keamanan", en: "Security" }, variant: "security" },
+    ],
+    title: {
+      id: "Tata Kelola Manajemen, Approval Go-Live, Biaya, Support SLA & Akses Staf",
+      en: "Management Governance, Go-Live Approval, Costs, Support SLA & Staff Access",
+    },
+    shortTitle: {
+      id: "Tata Kelola & Operasional",
+      en: "Governance & Operations",
+    },
+    summary: {
+      id: "Inventaris vendor, ambang upgrade Cloudflare Workers, sign-off go-live klien, SLA support, dan SOP Joiner/Mover/Leaver keamanan akun.",
+      en: "Vendor inventory, Cloudflare Workers upgrade thresholds, client go-live sign-off, support SLA, and the Joiner/Mover/Leaver account-access SOP.",
+    },
+    keywords: {
+      id: [
+        "tata kelola",
+        "go-live",
+        "approval",
+        "sla",
+        "biaya",
+        "akses staf",
+        "joiner mover leaver",
+      ],
+      en: [
+        "governance",
+        "go-live",
+        "approval",
+        "sla",
+        "costs",
+        "staff access",
+        "joiner mover leaver",
+      ],
+    },
+    readingTimeMinutes: 13,
   },
   {
     track: "internal",
