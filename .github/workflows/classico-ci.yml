@@ -33,9 +33,7 @@ jobs:
           cache: npm
           cache-dependency-path: demos/classico-coffee/package-lock.json
       - run: npm ci
-      - name: Run the Classico Oxlint pilot
-        continue-on-error: true
-        run: npm run lint:oxlint
-      - run: npm run lint
+      - name: Lint (oxlint)
+        run: npm run lint
       - run: npm run typecheck
       - run: npm run build

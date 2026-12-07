@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Types and production build
+    name: Types, lint and production build
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -48,8 +48,14 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm --filter @temura/web lint
       # Prisma generation produces the local client; it does not access or mutate a database.
       - name: Generate route types and typecheck
         run: pnpm --filter @temura/web typecheck
