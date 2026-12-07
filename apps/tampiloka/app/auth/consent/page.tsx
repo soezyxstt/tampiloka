@@ -39,7 +39,9 @@ export default async function ConsentPage({
         .flatMap((scope) => scope.split(/\s+/).filter(Boolean)),
     ),
   ];
-  const isValid = Boolean(signedQuery.get("sig") && clientId && oauthQuery);
+  const isValid = Boolean(
+    signedQuery.get("sig") && clientId && oauthQuery && redirectUri && state,
+  );
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">

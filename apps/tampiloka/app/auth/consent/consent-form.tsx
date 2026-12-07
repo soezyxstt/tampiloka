@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getConsentResult } from "./consent-validation";
 
 interface ConsentFormProps {
   identityBaseUrl: string;
@@ -9,38 +10,6 @@ interface ConsentFormProps {
   redirectUri: string;
   state: string;
   scopes: string[];
-}
-
-/**
- * Mirrors `getAuthorizationResult` in `../sign-in/oauth-continuation` (and
- * the continuation check in tampiloka-identity's interactive-auth): only a
- * destination that carries a `code`/`error`, echoes the request `state`,
- * and points back at the registered `redirect_uri` may be followed.
- */
-function getConsentResult(
-  rawUrl: string,
-  redirectUri: string,
-  state: string,
-): string | null {
-  let url: URL;
-  let expected: URL;
-  try {
-    url = new URL(rawUrl);
-    expected = new URL(redirectUri);
-  } catch {
-    return null;
-  }
-  if (url.hash || url.username || url.password) return null;
-  if (!url.searchParams.get("code") && !url.searchParams.get("error")) {
-    return null;
-  }
-  if (url.searchParams.get("state") !== (state || null)) return null;
-
-  const destination = new URL(url);
-  destination.search = "";
-  expected.search = "";
-  expected.hash = "";
-  return destination.href === expected.href ? url.href : null;
 }
 
 export function ConsentForm({
@@ -91,9 +60,10 @@ export function ConsentForm({
         (value): value is string => typeof value === "string" && Boolean(value),
       );
       if (!rawDestination) throw new Error("Missing consent continuation");
-      const destination = redirectUri
-        ? getConsentResult(rawDestination, redirectUri, state)
-        : rawDestination;
+      // Fail closed: always validate against the registered redirect_uri
+      // and state from the signed request. Never follow the raw
+      // destination when redirectUri/state are empty or validation fails.
+      const destination = getConsentResult(rawDestination, redirectUri, state);
       if (!destination) throw new Error("Invalid consent continuation");
       window.location.replace(destination);
     } catch {

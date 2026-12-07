@@ -20,8 +20,9 @@
 
 export const WEB_OAUTH_CLIENT_ID = "tampiloka-web";
 export const WEB_CLIENT_ID = WEB_OAUTH_CLIENT_ID;
-export const WEB_OAUTH_SCOPES =
-  "openid profile email offline_access tampiloka:workspaces";
+// No `offline_access`: the refresh token returned by the token endpoint is
+// deliberately not stored, so requesting it would be misleading.
+export const WEB_OAUTH_SCOPES = "openid profile email tampiloka:workspaces";
 export const WEB_OAUTH_SCOPE_LIST = WEB_OAUTH_SCOPES.split(" ") as string[];
 
 export const DEFAULT_IDENTITY_ORIGIN = "https://auth.tampiloka.site";
@@ -242,15 +243,42 @@ export function getTokenUrl(identityOrigin?: string): string {
   return `${originFrom(identityOrigin) ?? getIdentityOrigin()}/api/auth/oauth2/token`;
 }
 
-export function isSecureRequest(request: Request | URL | string): boolean {
+/**
+ * Whether cookies for this deployment must be `Secure`/`__Host-`.
+ * Derived from the *public* site origin (`getSiteOrigin`), not from the
+ * raw request URL: behind a reverse proxy the incoming request may look
+ * like plain HTTP while the public origin is HTTPS (and vice versa, a
+ * spoofed request URL must not downgrade cookie security).
+ */
+export function isSecureSiteOrigin(
+  request?: Request | URL | string | null,
+  env: EnvLike = process.env,
+): boolean {
+  return getSiteOrigin(request ?? null, env).startsWith("https://");
+}
+
+/** @deprecated Prefer `isSecureSiteOrigin` (public origin, not request URL). */
+export function isSecureRequest(
+  request: Request | URL | string,
+  env: EnvLike = process.env,
+): boolean {
+  return isSecureSiteOrigin(request, env);
+}
+
+export function isLoopbackHostname(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase().replace(/^\[|\]$/g, "");
+  return (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host === "::1" ||
+    host.startsWith("127.")
+  );
+}
+
+function isLoopbackOrigin(origin: string): boolean {
   try {
-    const raw =
-      typeof request === "string"
-        ? request
-        : request instanceof URL
-          ? request.href
-          : request.url;
-    return new URL(raw).protocol === "https:";
+    const url = new URL(origin);
+    return url.protocol === "http:" && isLoopbackHostname(url.hostname);
   } catch {
     return false;
   }
@@ -260,9 +288,12 @@ export function isSecureRequest(request: Request | URL | string): boolean {
 /* HMAC-SHA256 signed payloads (fail-closed without a secret)          */
 /* ------------------------------------------------------------------ */
 
+export const MIN_BETTER_AUTH_SECRET_LENGTH = 32;
+
 function resolveSecret(explicit?: string | null): string | null {
   const secret = explicit ?? process.env.BETTER_AUTH_SECRET;
-  return secret && secret.trim().length > 0 ? secret : null;
+  // Align with `getAuthEnv` in `lib/auth/index`: fail closed below 32 chars.
+  return secret && secret.length >= MIN_BETTER_AUTH_SECRET_LENGTH ? secret : null;
 }
 
 async function hmacKey(secret: string, usages: KeyUsage[]): Promise<CryptoKey> {
@@ -281,6 +312,12 @@ function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
 }
+
+/** Constant-time string equality (for OAuth `state` comparison). */
+export function timingSafeStringEqual(a: string, b: string): boolean {
+  return timingSafeEqual(encoder.encode(a), encoder.encode(b));
+}
+export const constantTimeStringEqual = timingSafeStringEqual;
 
 /**
  * Sign a JSON payload as `<base64url(payload)>.<base64url(hmac)>`.
@@ -469,7 +506,7 @@ export function createAdminSessionPayload(
 ): AdminSessionPayload {
   return {
     userId: input.userId,
-    email: input.email,
+    email: input.email.trim().toLowerCase(),
     name: input.name,
     capabilities: [...input.capabilities],
     exp: Math.floor(nowMs / 1000) + ADMIN_SESSION_MAX_AGE_SECONDS,
@@ -534,7 +571,8 @@ export async function verifyAdminSessionCookie(
     !isNonEmptyString(parsed.email) ||
     !isNonEmptyString(parsed.name) ||
     !Array.isArray(parsed.capabilities) ||
-    !parsed.capabilities.every((c) => typeof c === "string") ||
+    parsed.capabilities.length === 0 ||
+    !parsed.capabilities.every((c) => typeof c === "string" && c.trim().length > 0) ||
     typeof parsed.exp !== "number"
   ) {
     return null;
@@ -542,32 +580,97 @@ export async function verifyAdminSessionCookie(
   return parsed;
 }
 
+export interface ReadSignedCookieOptions {
+  /** Explicit security override; otherwise derived from the public origin. */
+  secure?: boolean;
+  /** Explicit public origin; otherwise `getSiteOrigin(requestLike, env)`. */
+  siteOrigin?: string;
+  /** Request/URL used to derive the public origin (ignored for Headers). */
+  request?: Request | URL | string | null;
+  env?: EnvLike;
+}
+
+/**
+ * Cookie names that may be accepted when reading a signed cookie.
+ * On an HTTPS public origin (`secure === true`) only the `__Host-` name is
+ * accepted — a plain cookie can be planted by a subdomain and must never
+ * be trusted there. Plain names are accepted only on an HTTP loopback
+ * (local dev) origin.
+ */
+export function getReadableCookieNames(
+  input: Headers | Request | string | null | undefined,
+  hostName: string,
+  plainName: string,
+  options?: ReadSignedCookieOptions,
+): string[] {
+  const deriveOrigin = (): string => {
+    if (options?.siteOrigin) {
+      const explicit = originFrom(options.siteOrigin);
+      if (explicit) return explicit;
+    }
+    const requestLike =
+      options?.request ??
+      (input instanceof Request || input instanceof URL ? input : null);
+    return getSiteOrigin(requestLike, options?.env);
+  };
+
+  if (typeof options?.secure === "boolean") {
+    if (options.secure) return [hostName];
+    const hasExplicitOriginSource =
+      Boolean(options?.siteOrigin) ||
+      Boolean(options?.request) ||
+      Boolean(options?.env) ||
+      input instanceof Request ||
+      input instanceof URL;
+    if (!hasExplicitOriginSource) return [hostName, plainName];
+    const origin = deriveOrigin();
+    return isLoopbackOrigin(origin) ? [hostName, plainName] : [hostName];
+  }
+
+  const origin = deriveOrigin();
+  if (origin.startsWith("https://")) return [hostName];
+  return isLoopbackOrigin(origin) ? [hostName, plainName] : [hostName];
+}
+
 /** Read + verify the transient OAuth state cookie from a request/headers. */
 export async function readOAuthStateFromHeaders(
   input: Headers | Request | string | null | undefined,
   secret?: string | null,
   nowMs: number = Date.now(),
+  options?: ReadSignedCookieOptions,
 ): Promise<OAuthStatePayload | null> {
-  const value = getCookieValue(input, [
-    OAUTH_STATE_COOKIE_HOST_NAME,
-    OAUTH_STATE_COOKIE_NAME,
-  ]);
+  const value = getCookieValue(
+    input,
+    getReadableCookieNames(
+      input,
+      OAUTH_STATE_COOKIE_HOST_NAME,
+      OAUTH_STATE_COOKIE_NAME,
+      options,
+    ),
+  );
   return verifyOAuthStateCookie(value, secret, nowMs);
 }
 
 /**
  * Read + verify the admin session cookie from a request/headers.
  * In-memory HMAC verification only — no database, no network.
+ * Enforces `__Host-` on HTTPS public origins (see `getReadableCookieNames`).
  */
 export async function readAdminSessionFromHeaders(
   input: Headers | Request | string | null | undefined,
   secret?: string | null,
   nowMs: number = Date.now(),
+  options?: ReadSignedCookieOptions,
 ): Promise<AdminSessionPayload | null> {
-  const value = getCookieValue(input, [
-    ADMIN_SESSION_COOKIE_HOST_NAME,
-    ADMIN_SESSION_COOKIE_NAME,
-  ]);
+  const value = getCookieValue(
+    input,
+    getReadableCookieNames(
+      input,
+      ADMIN_SESSION_COOKIE_HOST_NAME,
+      ADMIN_SESSION_COOKIE_NAME,
+      options,
+    ),
+  );
   return verifyAdminSessionCookie(value, secret, nowMs);
 }
 export const readAdminSessionPayload = readAdminSessionFromHeaders;

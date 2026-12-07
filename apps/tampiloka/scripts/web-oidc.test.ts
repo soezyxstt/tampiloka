@@ -10,7 +10,10 @@ import {
   createPkcePair,
   deriveCodeChallenge,
   getRedirectUri,
+  readAdminSessionFromHeaders,
+  readOAuthStateFromHeaders,
   sanitizeNextPath,
+  timingSafeStringEqual,
   serializeAdminSessionCookie,
   serializeOAuthStateCookie,
   signSignedPayload,
@@ -112,8 +115,31 @@ test("HMAC sign/verify round-trips and rejects tampered, expired, wrong-secret a
   assert.equal(await verifySignedPayload("not-a-cookie", SECRET, now), null);
   assert.equal(await verifySignedPayload(null, SECRET, now), null);
   assert.equal(await verifySignedPayload("", SECRET, now), null);
-  // Wrong secret.
+  // Wrong secret (at least 32 chars, so length alone is not the cause).
+  assert.equal(
+    await verifySignedPayload(signed, "another-secret-at-least-32-characters", now),
+    null,
+  );
   assert.equal(await verifySignedPayload(signed, "another-secret", now), null);
+  // Secrets shorter than 32 characters fail closed for sign and verify.
+  assert.equal(await verifySignedPayload(signed, "short-secret", now), null);
+  assert.equal(
+    await verifySignedPayload(signed, "0123456789abcdef0123456789abcde", now),
+    null,
+  );
+  await assert.rejects(
+    signSignedPayload(payload, "short-secret"),
+    /BETTER_AUTH_SECRET is not configured/,
+  );
+  // Exactly 32 characters is accepted.
+  const exactly32 = "0123456789abcdef0123456789abcdef";
+  const signed32 = await signSignedPayload(payload, exactly32);
+  assert.deepEqual(await verifySignedPayload(signed32, exactly32, now), payload);
+  // Constant-time string comparison helper.
+  assert.equal(timingSafeStringEqual("state-123", "state-123"), true);
+  assert.equal(timingSafeStringEqual("state-123", "state-124"), false);
+  assert.equal(timingSafeStringEqual("state-123", "state-12"), false);
+  assert.equal(timingSafeStringEqual("", ""), true);
   // Expired (verified after exp).
   assert.equal(
     await verifySignedPayload(signed, SECRET, now + 301_000),
@@ -191,7 +217,11 @@ test("authorize URL and redirect URI follow the Central Identity contract", () =
   assert.equal(url.searchParams.get("code_challenge_method"), "S256");
   assert.equal(
     url.searchParams.get("scope"),
-    "openid profile email offline_access tampiloka:workspaces",
+    "openid profile email tampiloka:workspaces",
+  );
+  assert.ok(
+    !(url.searchParams.get("scope") ?? "").split(" ").includes("offline_access"),
+    "offline_access must not be requested (refresh token is not stored)",
   );
   assert.equal(url.searchParams.get("state"), "state-1");
 
@@ -227,6 +257,8 @@ test("getAdminSession verifies the signed cookie in memory — no DB, no Better 
   await withEnv(
     {
       BETTER_AUTH_SECRET: SECRET,
+      // HTTPS public origin: only `__Host-` cookies may be accepted.
+      NEXT_PUBLIC_SITE_URL: "https://tampiloka.site",
       CMS_DATABASE_URL: "postgres://invalid:invalid@127.0.0.1:1/nonexistent",
       BETTER_AUTH_URL: undefined,
       GOOGLE_CLIENT_ID: undefined,
@@ -247,9 +279,15 @@ test("getAdminSession verifies the signed cookie in memory — no DB, no Better 
         await getAdminSession(new Headers({ cookie: secureCookie })),
         expected,
       );
-      assert.deepEqual(
+      // Plain (non-`__Host-`) cookie is rejected on an HTTPS public origin,
+      // even though its HMAC signature is otherwise valid.
+      assert.equal(
         await getAdminSession(new Headers({ cookie: plainCookie })),
-        expected,
+        null,
+      );
+      await assert.rejects(
+        requireAdmin(new Headers({ cookie: plainCookie })),
+        /UNAUTHORIZED/,
       );
       assert.deepEqual(
         await requireAdmin(new Headers({ cookie: secureCookie })),
@@ -521,4 +559,250 @@ test("web-auth routes: start → callback (PKCE exchange + operator check) → l
       }
     },
   );
+});
+
+test("plain cookies are only accepted on HTTP loopback dev origins, never on HTTPS", async () => {
+  const sessionPayload = createAdminSessionPayload(
+    {
+      userId: "cms-user-42",
+      email: "operator@example.com",
+      name: "Web Operator",
+      capabilities: ["forms"],
+    },
+    Date.now(),
+  );
+  const secureSessionPair = cookiePair(
+    await serializeAdminSessionCookie(sessionPayload, { secure: true, secret: SECRET }),
+  );
+  const plainSessionPair = cookiePair(
+    await serializeAdminSessionCookie(sessionPayload, { secure: false, secret: SECRET }),
+  );
+  const stateBody = {
+    state: "state-1",
+    verifier: "verifier-1",
+    next: "/admin",
+    exp: Math.floor(Date.now() / 1000) + 300,
+  };
+  const secureStatePair = cookiePair(
+    await serializeOAuthStateCookie(stateBody, { secure: true, secret: SECRET }),
+  );
+  const plainStatePair = cookiePair(
+    await serializeOAuthStateCookie(stateBody, { secure: false, secret: SECRET }),
+  );
+
+  // HTTPS public origin (via env): `__Host-` only, for both cookies.
+  await withEnv(
+    { BETTER_AUTH_SECRET: SECRET, NEXT_PUBLIC_SITE_URL: "https://tampiloka.site" },
+    async () => {
+      assert.equal(await getAdminSession(new Headers({ cookie: plainSessionPair })), null);
+      assert.ok(await getAdminSession(new Headers({ cookie: secureSessionPair })));
+      assert.equal(
+        await readAdminSessionFromHeaders(
+          new Request("https://tampiloka.site/admin", {
+            headers: { cookie: plainSessionPair },
+          }),
+        ),
+        null,
+      );
+      assert.ok(
+        await readAdminSessionFromHeaders(
+          new Request("https://tampiloka.site/admin", {
+            headers: { cookie: secureSessionPair },
+          }),
+        ),
+      );
+      assert.equal(
+        await readOAuthStateFromHeaders(new Headers({ cookie: plainStatePair })),
+        null,
+      );
+      assert.ok(
+        await readOAuthStateFromHeaders(new Headers({ cookie: secureStatePair })),
+      );
+    },
+  );
+
+  // HTTP loopback dev origin: plain cookies accepted again.
+  await withEnv(
+    { BETTER_AUTH_SECRET: SECRET, NEXT_PUBLIC_SITE_URL: "http://localhost:3000" },
+    async () => {
+      assert.ok(await getAdminSession(new Headers({ cookie: plainSessionPair })));
+      assert.ok(
+        await readAdminSessionFromHeaders(
+          new Request("http://localhost:3000/admin", {
+            headers: { cookie: plainSessionPair },
+          }),
+        ),
+      );
+    },
+  );
+
+  // No configured public origin: policy follows the request origin.
+  await withEnv(
+    {
+      BETTER_AUTH_SECRET: SECRET,
+      NEXT_PUBLIC_SITE_URL: undefined,
+      BETTER_AUTH_URL: undefined,
+    },
+    async () => {
+      assert.equal(
+        await readAdminSessionFromHeaders(
+          new Request("https://tampiloka.site/admin", {
+            headers: { cookie: plainSessionPair },
+          }),
+        ),
+        null,
+      );
+      assert.ok(
+        await readAdminSessionFromHeaders(
+          new Request("http://127.0.0.1:3000/admin", {
+            headers: { cookie: plainSessionPair },
+          }),
+        ),
+      );
+      // Plain HTTP on a non-loopback host is not a dev origin: fail closed.
+      assert.equal(
+        await readAdminSessionFromHeaders(
+          new Request("http://example.com/admin", {
+            headers: { cookie: plainSessionPair },
+          }),
+        ),
+        null,
+      );
+    },
+  );
+});
+
+async function runCallbackWithOperator(
+  meBody: unknown,
+  env: Record<string, string | undefined>,
+): Promise<Response> {
+  let callbackResponse: Response | undefined;
+  await withEnv(env, async () => {
+    const startResponse = await webAuthStart(
+      new Request("https://tampiloka.site/api/web-auth/start?next=/admin"),
+    );
+    const stateSetCookie = setCookies(startResponse).find((c) =>
+      c.startsWith(`${OAUTH_STATE_COOKIE_HOST_NAME}=`),
+    );
+    assert.ok(stateSetCookie, "expected __Host- state cookie from start");
+    const stateCookiePair = cookiePair(stateSetCookie);
+    const statePayload = decodeSignedBody(
+      stateCookiePair.slice(stateCookiePair.indexOf("=") + 1),
+    );
+    const state = String(statePayload.state);
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: unknown) => {
+      const url = String(input);
+      if (url.endsWith("/api/auth/oauth2/token")) {
+        return Response.json({ access_token: "access-token-1" });
+      }
+      if (url.endsWith("/v1/admin/me")) {
+        return Response.json(meBody);
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    }) as typeof fetch;
+    try {
+      callbackResponse = await webAuthCallback(
+        new Request(
+          `https://tampiloka.site/api/web-auth/callback?code=code-123&state=${encodeURIComponent(state)}`,
+          { headers: { cookie: stateCookiePair } },
+        ),
+      );
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+  assert.ok(callbackResponse);
+  return callbackResponse;
+}
+
+function mintedSessionPayload(response: Response): Record<string, unknown> | null {
+  const sessionCookie = setCookies(response).find(
+    (c) =>
+      c.startsWith(`${ADMIN_SESSION_COOKIE_HOST_NAME}=`) &&
+      c.includes("Max-Age=28800"),
+  );
+  if (!sessionCookie) return null;
+  const pair = cookiePair(sessionCookie);
+  return decodeSignedBody(pair.slice(pair.indexOf("=") + 1));
+}
+
+test("callback rejects unverified / capability-less operators and normalizes email", async () => {
+  const baseEnv = {
+    BETTER_AUTH_SECRET: SECRET,
+    NEXT_PUBLIC_SITE_URL: undefined,
+    BETTER_AUTH_URL: undefined,
+    IDENTITY_ORIGIN: undefined,
+    NEXT_PUBLIC_IDENTITY_URL: undefined,
+    CMS_DATABASE_URL: undefined,
+  };
+  const operator = (overrides: Record<string, unknown> = {}) => ({
+    user: {
+      id: "identity-user-1",
+      email: "operator@example.com",
+      name: "Web Operator",
+      emailVerified: true,
+      ...(overrides.user as Record<string, unknown> | undefined),
+    },
+    capabilities: ["forms"],
+    ...Object.fromEntries(
+      Object.entries(overrides).filter(([key]) => key !== "user"),
+    ),
+  });
+
+  // emailVerified must be exactly `true`.
+  for (const meBody of [
+    operator({ user: { emailVerified: false } }),
+    operator({ user: { emailVerified: undefined } }),
+    operator({ user: { emailVerified: "true" } }),
+  ]) {
+    const response = await runCallbackWithOperator(meBody, baseEnv);
+    assert.equal(
+      response.headers.get("location"),
+      "https://tampiloka.site/admin/login?error=auth_failed",
+    );
+    assert.equal(mintedSessionPayload(response), null);
+  }
+
+  // capabilities must be a non-empty array of non-empty strings.
+  for (const meBody of [
+    operator({ capabilities: [] }),
+    operator({ capabilities: [""] }),
+    operator({ capabilities: ["   "] }),
+    operator({ capabilities: "forms" }),
+    operator({ capabilities: undefined }),
+  ]) {
+    const response = await runCallbackWithOperator(meBody, baseEnv);
+    assert.equal(
+      response.headers.get("location"),
+      "https://tampiloka.site/admin/login?error=auth_failed",
+    );
+    assert.equal(mintedSessionPayload(response), null);
+  }
+
+  // Valid operator with messy-cased email: stored/cookied email is normalized.
+  const okResponse = await runCallbackWithOperator(
+    operator({ user: { email: "  Operator@Example.COM " } }),
+    baseEnv,
+  );
+  assert.equal(okResponse.headers.get("location"), "https://tampiloka.site/admin");
+  const payload = mintedSessionPayload(okResponse);
+  assert.ok(payload);
+  assert.equal(payload.userId, "identity-user-1");
+  assert.equal(payload.email, "operator@example.com");
+  assert.deepEqual(payload.capabilities, ["forms"]);
+
+  // With CMS_DATABASE_URL configured, a shadow user that cannot be ensured
+  // (here: DB unreachable) must fail closed — no session may be minted for
+  // the bare identity id.
+  const dbFailedResponse = await runCallbackWithOperator(operator(), {
+    ...baseEnv,
+    CMS_DATABASE_URL: "postgres://invalid:invalid@127.0.0.1:1/nonexistent",
+  });
+  assert.equal(
+    dbFailedResponse.headers.get("location"),
+    "https://tampiloka.site/admin/login?error=auth_failed",
+  );
+  assert.equal(mintedSessionPayload(dbFailedResponse), null);
 });

@@ -4,7 +4,7 @@ import {
   createPkcePair,
   getRedirectUri,
   getSiteOrigin,
-  isSecureRequest,
+  isSecureSiteOrigin,
   randomBase64Url,
   sanitizeNextPath,
   serializeOAuthStateCookie,
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     const pkce = await createPkcePair();
     const cookie = await serializeOAuthStateCookie(
       createOAuthStatePayload({ state, verifier: pkce.verifier, next }),
-      { secure: isSecureRequest(request) },
+      { secure: isSecureSiteOrigin(request) },
     );
     const authorizeUrl = buildAuthorizeUrl({
       redirectUri: getRedirectUri(request),

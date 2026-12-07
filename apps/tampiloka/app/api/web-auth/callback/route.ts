@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { user } from "@/lib/db/schema";
 import {
@@ -9,10 +9,11 @@ import {
   getRedirectUri,
   getSiteOrigin,
   getTokenUrl,
-  isSecureRequest,
+  isSecureSiteOrigin,
   readOAuthStateFromHeaders,
   sanitizeNextPath,
   serializeAdminSessionCookie,
+  timingSafeStringEqual,
 } from "@/lib/auth/web-oidc";
 
 type Operator = {
@@ -43,73 +44,85 @@ function redirectResponse(
   return response;
 }
 
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
 /**
  * Shadow-user FK safety. CMS `forms.owner_id` (and `assets.owner_id`) are
  * foreign keys to `user.id`, and `lib/forms` scopes every query by
  * `session.user.id`. Operators authenticated at Central Identity may
  * therefore need a local `user` row before they can own forms.
  *
- * Resolution order (graceful — any failure falls back to the identity id):
- * 1. An existing CMS user with the same email keeps its id, so forms that
- *    user already owns stay visible after the move to Central Identity.
- * 2. Otherwise insert a shadow row keyed by the identity user id.
+ * Resolution order:
+ * 1. An existing CMS user with the same (normalized) email keeps its id,
+ *    so forms that user already owns stay visible after the move to
+ *    Central Identity. Lookup is case-insensitive (`lower(email)`).
+ * 2. Otherwise insert a shadow row keyed by the identity user id, storing
+ *    the normalized email.
  * 3. Races (`onConflictDoNothing`) re-resolve by email, then by id.
  *
- * When `CMS_DATABASE_URL` is not configured (dev / docs-only mode) this is
- * a no-op and the identity id is used directly.
+ * Fail-closed when `CMS_DATABASE_URL` is configured: if no local `user`
+ * row can be confirmed (unresolvable conflict or any DB error) this
+ * throws, and the caller redirects to `auth_failed` — it must never mint
+ * a session carrying `operator.id` without a local row, which would
+ * break the `forms.owner_id`/`assets.owner_id` foreign keys. The
+ * identity-id fallback is retained ONLY when `CMS_DATABASE_URL` is not
+ * set at all (dev / docs-only mode).
  */
 async function resolveEffectiveUserId(operator: Operator): Promise<string> {
   if (!process.env.CMS_DATABASE_URL) return operator.id;
-  try {
-    const db = getDb();
-    const [byEmail] = await db
-      .select({ id: user.id })
-      .from(user)
-      .where(eq(user.email, operator.email))
-      .limit(1);
-    if (byEmail) {
-      try {
-        await db
-          .update(user)
-          .set({
-            name: operator.name,
-            emailVerified: true,
-            updatedAt: new Date(),
-          })
-          .where(eq(user.id, byEmail.id));
-      } catch {
-        // Keep the existing id regardless; a stale display name must not
-        // block sign-in.
-      }
-      return byEmail.id;
+
+  const email = normalizeEmail(operator.email);
+  const db = getDb();
+
+  const [byEmail] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(sql`lower(${user.email}) = ${email}`)
+    .limit(1);
+  if (byEmail) {
+    try {
+      await db
+        .update(user)
+        .set({
+          name: operator.name,
+          emailVerified: true,
+          updatedAt: new Date(),
+        })
+        .where(eq(user.id, byEmail.id));
+    } catch {
+      // The row itself is confirmed above, so a stale display name must
+      // not block sign-in; only failure to *find/ensure* a row is fatal.
     }
-
-    await db
-      .insert(user)
-      .values({
-        id: operator.id,
-        name: operator.name,
-        email: operator.email,
-        emailVerified: true,
-      })
-      .onConflictDoNothing();
-
-    const [byEmailAfterInsert] = await db
-      .select({ id: user.id })
-      .from(user)
-      .where(eq(user.email, operator.email))
-      .limit(1);
-    if (byEmailAfterInsert) return byEmailAfterInsert.id;
-
-    const [byId] = await db
-      .select({ id: user.id })
-      .from(user)
-      .where(eq(user.id, operator.id))
-      .limit(1);
-    return byId?.id ?? operator.id;
-  } catch {
-    return operator.id;
+    return byEmail.id;
   }
+
+  await db
+    .insert(user)
+    .values({
+      id: operator.id,
+      name: operator.name,
+      email,
+      emailVerified: true,
+    })
+    .onConflictDoNothing();
+
+  const [byEmailAfterInsert] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(sql`lower(${user.email}) = ${email}`)
+    .limit(1);
+  if (byEmailAfterInsert) return byEmailAfterInsert.id;
+
+  const [byId] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.id, operator.id))
+    .limit(1);
+  if (byId) return byId.id;
+
+  throw new Error("Failed to ensure local shadow user");
 }
 
 function parseOperator(body: unknown): Operator | null {
@@ -124,17 +137,23 @@ function parseOperator(body: unknown): Operator | null {
     typeof identityUser.id !== "string" ||
     !identityUser.id ||
     typeof identityUser.email !== "string" ||
-    !identityUser.email ||
+    !identityUser.email.trim() ||
     typeof identityUser.name !== "string" ||
     !identityUser.name ||
+    // Verified operators only: reject `false`, missing, or non-boolean.
+    identityUser.emailVerified !== true ||
     !Array.isArray(candidate.capabilities) ||
-    !candidate.capabilities.every((c) => typeof c === "string")
+    candidate.capabilities.length === 0 ||
+    !candidate.capabilities.every(
+      (c) => typeof c === "string" && c.trim().length > 0,
+    )
   ) {
     return null;
   }
   return {
     id: identityUser.id,
-    email: identityUser.email,
+    // Normalized before any user lookup, shadow insert, or session cookie.
+    email: normalizeEmail(identityUser.email),
     name: identityUser.name,
     capabilities: [...candidate.capabilities],
   };
@@ -154,8 +173,10 @@ export async function GET(request: Request) {
     const state = requestUrl.searchParams.get("state");
     if (!code || !state) return authFailed();
 
-    const statePayload = await readOAuthStateFromHeaders(request.headers);
-    if (!statePayload || statePayload.state !== state) return authFailed();
+    const statePayload = await readOAuthStateFromHeaders(request);
+    if (!statePayload || !timingSafeStringEqual(statePayload.state, state)) {
+      return authFailed();
+    }
     const next = sanitizeNextPath(statePayload.next);
 
     const identityOrigin = getIdentityOrigin();
@@ -197,15 +218,25 @@ export async function GET(request: Request) {
     );
     if (!operator) return authFailed();
 
-    const effectiveUserId = await resolveEffectiveUserId(operator);
+    // Fail closed when a DB is configured but no local user row can be
+    // confirmed (resolveEffectiveUserId throws) — never mint a session
+    // for `operator.id` without a `user` row in that case.
+    let effectiveUserId: string;
+    try {
+      effectiveUserId = await resolveEffectiveUserId(operator);
+    } catch {
+      return authFailed();
+    }
+    if (!effectiveUserId) return authFailed();
+
     const sessionCookie = await serializeAdminSessionCookie(
       createAdminSessionPayload({
         userId: effectiveUserId,
-        email: operator.email,
+        email: normalizeEmail(operator.email),
         name: operator.name,
         capabilities: operator.capabilities,
       }),
-      { secure: isSecureRequest(request) },
+      { secure: isSecureSiteOrigin(request) },
     );
     return redirectResponse(request, next, { sessionCookie });
   } catch {
