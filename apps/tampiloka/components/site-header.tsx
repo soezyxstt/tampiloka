@@ -17,6 +17,7 @@ export function SiteHeader() {
     { label: copy.nav.templates, href: "/templates" },
     { label: copy.nav.services, href: "/layanan", children: fieldLinks(locale), overviewLabel: locale === "en" ? "All services" : "Semua layanan", disclosureLabel: locale === "en" ? "Open service categories" : "Buka pilihan layanan" },
     { label: copy.nav.pricing, href: "/paket" },
+    { label: copy.nav.docs, href: "/docs" },
     { label: copy.nav.about, href: "/tentang" },
   ] as const;
 
