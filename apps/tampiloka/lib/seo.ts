@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, localePath, type Locale } from "@/i18n/routing";
 import { CONTACT, SOCIAL_PROFILES } from "@/lib/contact-links";
+import { getPublicPages } from "@/lib/docs/manifest";
 
 export { CONTACT, SOCIAL_PROFILES } from "@/lib/contact-links";
 
@@ -77,6 +78,7 @@ export const PUBLIC_PAGE_PATHS = [
   "/contact",
   "/privacy",
   "/terms",
+  "/docs",
 ] as const;
 
 export type PublicPagePath = (typeof PUBLIC_PAGE_PATHS)[number];
@@ -138,6 +140,11 @@ export const PUBLIC_PAGES: Record<PublicPagePath, PageSitemapDetails> = {
     priority: 0.5,
     changeFrequency: "yearly",
     updatedAt: "2026-12-06",
+  },
+  "/docs": {
+    priority: 0.85,
+    changeFrequency: "monthly",
+    updatedAt: "2026-12-07",
   },
 };
 
@@ -412,5 +419,100 @@ export function serviceSchema({
     provider: { "@id": ORGANIZATION_ID },
     areaServed: { "@type": "Country", name: "Indonesia" },
     inLanguage: localeLanguage(locale),
+  };
+}
+
+/* ── Documentation portal (public pages only) ─────────────────────────────
+ * Individual docs pages are dynamic (`/docs/[track]/[slug]`), so they live
+ * outside `PUBLIC_PAGE_PATHS` (which only carries the `/docs` landing).
+ * Internal pages (`/docs/internal/*`) must NEVER appear here: the manifest
+ * filter in `getPublicPages()` / `publicDocsSitemapEntries()` is the guard.
+ */
+
+/** Absolute, locale-aware URL for a canonical docs href such as `/docs/getting-started/product-overview`. */
+export function localizedDocsUrl(locale: Locale, href: string): string {
+  const match = href.match(/^([^?#]*)([?#].*)?$/);
+  const pathname = match?.[1] || "/docs";
+  const suffix = match?.[2] || "";
+  // `localePath` falls back to the raw pathname for unregistered dynamic
+  // docs paths and only adds the `/en` prefix — exactly what /docs needs.
+  return absoluteSiteUrl(`${localePath(locale, pathname)}${suffix}`);
+}
+
+export interface DocsSitemapEntry {
+  /** Canonical (unprefixed) docs href, e.g. `/docs/cashier-kitchen/open-shift-cashier`. */
+  path: string;
+  priority: number;
+  changeFrequency: "monthly" | "yearly";
+  updatedAt: string;
+}
+
+/**
+ * Sitemap entries for every individual *public* docs page.
+ * Internal pages are excluded by `getPublicPages()` (`!isInternal`).
+ * The `/docs` landing itself is covered by `PUBLIC_PAGE_PATHS`.
+ */
+export function publicDocsSitemapEntries(): DocsSitemapEntry[] {
+  return getPublicPages()
+    .filter((page) => !page.href.includes("/docs/internal"))
+    .map((page) => ({
+      path: page.href,
+      priority: page.track === "getting-started" ? 0.8 : 0.7,
+      changeFrequency: "monthly" as const,
+      // Match the `/docs` landing entry in `PUBLIC_PAGES` above.
+      updatedAt: "2026-12-07",
+    }));
+}
+
+export function createDocsPageMetadata({
+  href,
+  locale = defaultLocale,
+  title,
+  description,
+}: {
+  /** Canonical unprefixed href, e.g. `/docs/owner-manager/team-roles`. */
+  href: string;
+  locale?: Locale;
+  title: string;
+  description: string;
+}): Metadata {
+  const canonicalUrl = localizedDocsUrl(locale, href);
+  const socialTitle = `${title} | ${SITE_NAME}`;
+  return {
+    title: { absolute: socialTitle },
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        id: localizedDocsUrl("id", href),
+        en: localizedDocsUrl("en", href),
+        "x-default": localizedDocsUrl(defaultLocale, href),
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: localeOpenGraph(locale),
+      siteName: SITE_NAME,
+      title: socialTitle,
+      description,
+      url: canonicalUrl,
+      images: [
+        {
+          url: DEFAULT_SOCIAL_IMAGE_URL,
+          alt: DEFAULT_SOCIAL_IMAGE.alt,
+          width: DEFAULT_SOCIAL_IMAGE.width,
+          height: DEFAULT_SOCIAL_IMAGE.height,
+          type: DEFAULT_SOCIAL_IMAGE.type,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: SOCIAL_HANDLE,
+      creator: SOCIAL_HANDLE,
+      title: socialTitle,
+      description,
+      images: [DEFAULT_SOCIAL_IMAGE_URL],
+    },
   };
 }

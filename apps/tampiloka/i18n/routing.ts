@@ -15,6 +15,12 @@ export const pathnames = {
   "/contact": { id: "/contact", en: "/contact" },
   "/privacy": { id: "/privacy", en: "/privacy" },
   "/terms": { id: "/terms", en: "/terms" },
+  // Only the static landing is registered: registering the dynamic docs
+  // patterns here would widen `InternalPathname` with `[track]`/`[slug]`
+  // patterns that require `params`, breaking `toLocalizedHref()` callers
+  // (header/footer/language switcher). Dynamic docs links are built with
+  // the manual `localizeDocsHref()` helper in the docs shell instead.
+  "/docs": "/docs",
 } as const;
 export type InternalPathname = keyof typeof pathnames;
 

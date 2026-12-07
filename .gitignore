@@ -30,6 +30,7 @@ artifacts/*
 
 # Cloudflare generated build output
 .cloudflare
+.vinext
 .open-next
 .wrangler
 .dev.vars*
