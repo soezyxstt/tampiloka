@@ -9,6 +9,8 @@ interface DocsUiCopy {
   searchEmpty: string;
   searchNavigateHint: string;
   onThisPage: string;
+  backToAllGuides: string;
+  internalOverview: string;
   internalTab: string;
   internalLockedTitle: string;
   internalLockedBody: string;
@@ -39,6 +41,8 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     searchEmpty: "Tidak ada hasil.",
     searchNavigateHint: "↑↓ pindah · Enter buka · Esc tutup",
     onThisPage: "Di halaman ini",
+    backToAllGuides: "Kembali ke semua panduan",
+    internalOverview: "Ringkasan",
     internalTab: "Internal",
     internalLockedTitle: "Dokumentasi internal",
     internalLockedBody: "Khusus akun tim internal Tampiloka.",
@@ -67,6 +71,8 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     searchEmpty: "No results found.",
     searchNavigateHint: "↑↓ move · Enter open · Esc close",
     onThisPage: "On this page",
+    backToAllGuides: "Back to all guides",
+    internalOverview: "Overview",
     internalTab: "Internal",
     internalLockedTitle: "Internal docs",
     internalLockedBody: "Restricted to the Tampiloka team.",

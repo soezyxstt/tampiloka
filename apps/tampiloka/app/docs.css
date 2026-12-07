@@ -1,5 +1,5 @@
 /*
- * Tampiloka documentation portal — native editorial stylesheet.
+ * Tampiloka documentation portal - native editorial stylesheet.
  *
  * Import after globals.css (brand-system tokens): `@import "./docs.css";`
  * in the docs layout/route group. Everything is scoped under `.docs` (plus
