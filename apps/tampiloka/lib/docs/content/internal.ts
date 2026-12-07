@@ -14,7 +14,7 @@ export const INTERNAL_PAGES: Record<DocsLocale, Record<string, DocsPageContent>>
       locale: "id",
       title: "Arsitektur Internal & Peta Domain",
       summary:
-        "Peta domain internal tim Tampiloka: batas modul, kepemilikan repo, dan isolasi tenant pada tingkat data.",
+        "Lima repo inti, batas modul, domain staging/produksi, dan isolasi tenant.",
       readingTimeMinutes: 10,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -25,7 +25,7 @@ export const INTERNAL_PAGES: Record<DocsLocale, Record<string, DocsPageContent>>
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka dioperasikan dari lima repo inti. Setiap repo memegang satu tanggung jawab domain, satu permukaan publik, dan satu batas data. Operator tidak mencampur deploy antar-repo: perubahan identitas hanya lewat tampiloka-core, perubahan portal hanya lewat tampiloka-app, dan perubahan katalog publik hanya lewat tampiloka.",
+              text: "Tampiloka dioperasikan dari lima repo inti dengan tanggung jawab domain, permukaan publik, dan batas data terpisah. Perubahan identitas hanya lewat tampiloka-core, portal lewat tampiloka-app, dan katalog publik lewat tampiloka.",
             },
             {
               type: "visual",
@@ -85,7 +85,7 @@ export const INTERNAL_PAGES: Record<DocsLocale, Record<string, DocsPageContent>>
           blocks: [
             {
               type: "paragraph",
-              text: "Staging dan produksi dipisahkan pada level domain, worker, database Turso, bucket R2, dan folder Infisical. Tidak ada sumber daya staging yang boleh menunjuk ke produksi, dan sebaliknya. Nama resource selalu diawali tl-stg- untuk staging dan tl-prd- untuk produksi agar kesalahan target terlihat sebelum deploy berjalan.",
+              text: "Staging dan produksi terpisah pada level domain, worker, database Turso, bucket R2, dan folder Infisical. Resource staging selalu diawali tl-stg- dan produksi tl-prd- agar kesalahan target terlihat sebelum deploy.",
             },
             {
               type: "table",
@@ -175,7 +175,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
       locale: "id",
       title: "Onboarding Klien Baru",
       summary:
-        "Pipeline onboarding klien baru dari hari pertama: pembuatan tenant, akun owner, outlet perdana, hingga serah terima akses.",
+        "SOP tujuh langkah membuat tenant, R2, DB Turso, dan deploy klien baru.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "onboarding-pipeline",
@@ -193,51 +193,51 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
             },
             {
               type: "paragraph",
-              text: "Onboarding klien baru selalu dimulai dari dry-run. Langkah provisioning membuat folder Infisical /clients/<slug>/<outlet>/{vars,secrets} dan bucket R2 privat secara idempoten (missing-only), sehingga eksekusi ulang tidak pernah menimpa nilai yang sudah ada. Deploy produksi hanya boleh berjalan setelah tampiloka doctor lolos dan preflight bersih.",
+              text: "Onboarding klien baru selalu dimulai dari dry-run. Provisioning membuat folder Infisical /clients/<slug>/<outlet>/{vars,secrets} dan bucket R2 privat secara idempoten (missing-only) tanpa menimpa nilai yang ada. Deploy produksi hanya berjalan setelah tampiloka doctor dan preflight lolos.",
             },
             {
               type: "steps",
               title: "SOP onboarding end-to-end (7 langkah)",
               steps: [
                 {
-                  title: "1. Dry-run provisioning",
+                  title: "Dry-run provisioning",
                   description:
                     "Jalankan skrip onboarding tanpa --apply. Periksa JSON rencananya: slug, outlet, domain, folder Infisical, dan bucket R2 yang akan dibuat.",
                   code: `node scripts/onboard-cafe-client.mjs --env prod --client <slug> --outlet <outlet> --name "<Name>" --org "<Org>" --domain <slug>.clients.tampiloka.site`,
                 },
                 {
-                  title: "2. Terapkan provisioning",
+                  title: "Terapkan provisioning",
                   description:
                     "Ulangi perintah yang sama dengan --apply --confirm-prod. Skrip hanya membuat resource yang belum ada (missing-only) pada Infisical /clients/<slug>/<outlet>/{vars,secrets} dan bucket R2 privat tampiloka-prd-cafe-<slug>-<outlet>.",
                   code: `node scripts/onboard-cafe-client.mjs --env prod --client <slug> --outlet <outlet> --name "<Name>" --org "<Org>" --domain <slug>.clients.tampiloka.site --apply --confirm-prod`,
                 },
                 {
-                  title: "3. Generate proyek",
+                  title: "Generate proyek",
                   description:
                     "Buat proyek klien dengan preset menu-order-cashier melalui CLI tampiloka.",
                   code: `tampiloka new-cafe --client <slug> --outlet <outlet> --preset menu-order-cashier`,
                 },
                 {
-                  title: "4. Validasi doctor",
+                  title: "Validasi doctor",
                   description:
                     "Jalankan tampiloka doctor dan selesaikan semua error sebelum menyentuh produksi.",
                   code: `tampiloka doctor`,
                 },
                 {
-                  title: "5. Dry-run dan preflight deploy",
+                  title: "Dry-run dan preflight deploy",
                   description:
                     "Flag --confirm-production wajib disertakan bahkan untuk dry-run (fail-closed). Periksa output dry-run, lalu jalankan preflight.",
                   code: `tampiloka deploy --env production --confirm-production --dry-run
 tampiloka deploy --env production --confirm-production --preflight`,
                 },
                 {
-                  title: "6. Deploy produksi",
+                  title: "Deploy produksi",
                   description:
                     "Jalankan deploy dengan runtime workers, provisioning Turso, dan POS native sesuai checklist.",
                   code: `tampiloka deploy --env production --confirm-production --cafe-runtime workers --provision-turso --native-pos`,
                 },
                 {
-                  title: "7. Verifikasi dan serah terima",
+                  title: "Verifikasi dan serah terima",
                   description:
                     "Periksa /health, pastikan /api/v1/deployment mengembalikan verified: true, dan uji akses workspace di Portal dengan akun owner klien sebelum serah terima.",
                   code: `curl -s https://<slug>.clients.tampiloka.site/health
@@ -299,7 +299,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
       locale: "id",
       title: "Referensi CLI `tampiloka`",
       summary:
-        "Referensi perintah CLI tampiloka untuk operator internal: sintaks, flag, contoh aman, dan perintah yang dilarang.",
+        "Sintaks, flag, contoh aman, dan larangan perintah CLI tampiloka.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -317,7 +317,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
             },
             {
               type: "paragraph",
-              text: "CLI tampiloka (dari soezyxstt/tampiloka-templates) adalah jalur resmi operator untuk membuat, memvalidasi, men-deploy, mengadopsi pemulihan Turso, dan melakukan rollback proyek Cafe. Semua perintah produksi bersifat fail-closed: tanpa konfirmasi eksplisit, CLI berhenti sebelum menyentuh apa pun.",
+              text: "CLI tampiloka (soezyxstt/tampiloka-templates) adalah jalur resmi operator untuk membuat, memvalidasi, men-deploy, mengadopsi pemulihan Turso, dan rollback proyek Cafe. Semua perintah produksi bersifat fail-closed dan berhenti tanpa konfirmasi eksplisit.",
             },
             {
               type: "table",
@@ -456,7 +456,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
       locale: "id",
       title: "Manajemen Secret Infisical & GitHub Sync",
       summary:
-        "Struktur folder Infisical, rotasi secret, dan sinkronisasi ke GitHub Actions tanpa menyimpan nilai secret di repo.",
+        "Struktur folder Infisical, rotasi secret, dan sinkronisasi GitHub Actions.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "infisical-folder-map",
@@ -596,7 +596,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
       locale: "id",
       title: "Provisioning Operator (`provision:admin`)",
       summary:
-        "Prosedur provision:admin untuk membuat akun operator internal dengan aman, termasuk verifikasi dan audit trail.",
+        "Membuat, memverifikasi, dan mencabut akses operator via provision:admin.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "admin-capabilities",
@@ -614,7 +614,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
             },
             {
               type: "paragraph",
-              text: "Tampiloka memiliki dua sistem admin internal yang terpisah dan tidak saling menggantikan. Sistem pertama adalah Identity Internal Admin pada auth.tampiloka.site (/v1/admin/*) yang berbasis database. Sistem kedua adalah Web CMS & Internal Docs Admin pada tampiloka.site/admin dan /docs/internal yang memakai Better Auth dengan login Google dan allowlist Cloudflare. Memberi akses pada salah satu sistem tidak membuka akses pada sistem lainnya.",
+              text: "Tampiloka memiliki dua sistem admin internal yang terpisah: Identity Internal Admin di auth.tampiloka.site (/v1/admin/*) yang berbasis database, dan Web CMS & Internal Docs Admin di tampiloka.site/admin serta /docs/internal yang memakai Better Auth login Google + allowlist Cloudflare. Akses pada satu sistem tidak membuka sistem lainnya.",
             },
             {
               type: "comparison",
@@ -683,22 +683,22 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
               title: "Urutan provisioning operator",
               steps: [
                 {
-                  title: "1. Pengguna mendaftar dan verifikasi email",
+                  title: "Pengguna mendaftar dan verifikasi email",
                   description:
                     "Calon operator mendaftar di app.tampiloka.site dan memverifikasi email secara mandiri.",
                 },
                 {
-                  title: "2. Pemberian grant lewat provision:admin",
+                  title: "Pemberian grant lewat provision:admin",
                   description:
                     "Operator berwenang menjalankan provision:admin dengan <verified-email> dan capability yang dibutuhkan saja sesuai prinsip least-privilege.",
                 },
                 {
-                  title: "3. Uji akses /v1/admin/*",
+                  title: "Uji akses /v1/admin/*",
                   description:
                     "Masuk kembali dan pastikan hanya capability yang diberikan yang aktif.",
                 },
                 {
-                  title: "4. Cabut akses saat peran berakhir",
+                  title: "Cabut akses saat peran berakhir",
                   description:
                     "Jalankan --revoke ketika peran berakhir atau terjadi rotasi staf agar tidak ada grant yang tersisa.",
                 },
@@ -747,7 +747,7 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
       locale: "id",
       title: "Rilis Aplikasi Native Direct-Distribution",
       summary:
-        "Alur rilis aplikasi native direct-distribution: build, penandatanganan, distribusi langsung, dan verifikasi update.",
+        "Build, signing, distribusi langsung APK & desktop, serta cek pembaruan.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "install-channels",
@@ -765,7 +765,7 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
             },
             {
               type: "paragraph",
-              text: "Untuk v1, aplikasi native didistribusikan secara langsung (direct distribution) tanpa biaya Play Store / App Store. Workflow release-direct-apps.yml di soezyxstt/tampiloka-app dijalankan manual (workflow_dispatch) dari branch main. Tidak ada rilis native yang boleh berasal dari branch lain atau dari mesin lokal operator.",
+              text: "Untuk v1, aplikasi native didistribusikan langsung (direct distribution) tanpa Play Store / App Store. Workflow release-direct-apps.yml di soezyxstt/tampiloka-app hanya dijalankan manual (workflow_dispatch) dari branch main, bukan dari branch lain atau mesin lokal.",
             },
             {
               type: "table",
@@ -879,7 +879,7 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
       locale: "id",
       title: "Runbook Operasional, Backup Turso & Insiden",
       summary:
-        "Runbook operasional tim: pemeriksaan harian, backup Turso, dan pohon keputusan saat insiden terjadi.",
+        "Pemeriksaan harian, backup Turso, dan alur penanganan insiden.",
       readingTimeMinutes: 12,
       lastUpdated: "2026-12-07",
       leadVisual: "incident-decision-tree",
@@ -904,26 +904,26 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
               title: "Probe berurutan",
               steps: [
                 {
-                  title: "1. Kesiapan identitas",
+                  title: "Kesiapan identitas",
                   description: "Pastikan GET https://auth.tampiloka.site/ready sehat sebelum menyelidiki outlet.",
                   code: `curl -s https://auth.tampiloka.site/ready`,
                 },
                 {
-                  title: "2. Portal",
+                  title: "Portal",
                   description: "Buka https://app.tampiloka.site dan masuk dengan akun uji.",
                 },
                 {
-                  title: "3. Kesehatan outlet",
+                  title: "Kesehatan outlet",
                   description: "Jalankan GET /health pada domain outlet yang terdampak.",
                   code: `curl -s https://<client-slug>.clients.tampiloka.site/health`,
                 },
                 {
-                  title: "4. Bukti deployment",
+                  title: "Bukti deployment",
                   description: "Pastikan GET /api/v1/deployment mengembalikan verified: true untuk outlet tersebut.",
                   code: `curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
                 },
                 {
-                  title: "5. Database Turso",
+                  title: "Database Turso",
                   description: "Jalankan SELECT 1 pada DB Turso outlet (tl-pos-prd-<client>-<outlet>) lewat konsol operator.",
                 },
               ],
@@ -972,25 +972,25 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
               title: "Prosedur PITR (restore -> adopsi -> redeploy -> verifikasi)",
               steps: [
                 {
-                  title: "1. Restore ke generasi baru",
+                  title: "Restore ke generasi baru",
                   description:
                     "Pulihkan backup Turso outlet ke database generasi baru, misalnya generasi <new-gen>. Generasi lama tetap utuh selama proses verifikasi.",
                 },
                 {
-                  title: "2. Adopsi generasi baru",
+                  title: "Adopsi generasi baru",
                   description:
                     "Adopsi DB hasil restore melalui CLI dengan penanda generasi outlet:<new-gen>.",
                   code: `tampiloka adopt-turso --env production --confirm-production --turso-generation <outlet-slug>:<new-gen>`,
                 },
                 {
-                  title: "3. Redeploy outlet",
+                  title: "Redeploy outlet",
                   description: "Deploy ulang worker outlet agar menunjuk ke generasi baru, lalu jalankan verifikasi.",
                   code: `tampiloka deploy --env production --confirm-production --cafe-runtime workers --turso-generation <outlet-slug>:<new-gen> --native-pos
 curl -s https://<client-slug>.clients.tampiloka.site/health
 curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
                 },
                 {
-                  title: "4. Verifikasi dan kunci generasi lama",
+                  title: "Verifikasi dan kunci generasi lama",
                   description:
                     "Pastikan verified: true dan data transaksi terakhir hadir. Setelah itu, kunci generasi lama sebagai cadangan.",
                 },
@@ -1017,23 +1017,23 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
               title: "Rotasi zero-downtime",
               steps: [
                 {
-                  title: "1. Terbitkan nilai baru di Infisical",
+                  title: "Terbitkan nilai baru di Infisical",
                   description:
                     "Buat nilai baru di folder Infisical yang sesuai (mis. BETTER_AUTH_SECRET di /identity/secrets). Jangan hapus nilai lama dulu bila dual-accept tersedia.",
                 },
                 {
-                  title: "2. Sinkronkan ke GitHub",
+                  title: "Sinkronkan ke GitHub",
                   description: "Jalankan checklist read-only, lalu jalankan apply terkonfirmasi.",
                   code: `node scripts/sync-prod-to-github.mjs
 node scripts/sync-prod-to-github.mjs --apply --confirm-prod`,
                 },
                 {
-                  title: "3. Redeploy Worker terpengaruh",
+                  title: "Redeploy Worker terpengaruh",
                   description:
                     "Deploy ulang hanya worker yang memakai secret tersebut dengan --confirm-production.",
                 },
                 {
-                  title: "4. Verifikasi dan cabut nilai lama",
+                  title: "Verifikasi dan cabut nilai lama",
                   description:
                     "Jalankan probe berurutan (readiness -> portal -> health outlet -> deployment). Setelah verified: true konsisten, cabut nilai lama di penyedia dan di Infisical.",
                 },
@@ -1058,7 +1058,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
       locale: "id",
       title: "Lampiran: Matriks Peran & Perintah",
       summary:
-        "Lampiran: matriks lengkap peran terhadap perintah dan kemampuan, sebagai referensi otorisasi internal.",
+        "Referensi lengkap pemetaan peran ke perintah dan kapabilitas.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "interactive-role-matrix",
@@ -1200,7 +1200,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
       locale: "en",
       title: "Internal Architecture & Domain Map",
       summary:
-        "The Tampiloka team's internal domain map: module boundaries, code ownership, and how tenants are isolated at the data layer.",
+        "Five core repos, module boundaries, staging/production domains, and tenant isolation.",
       readingTimeMinutes: 10,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -1211,7 +1211,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka is operated from five core repos. Each repo owns one clear domain responsibility, one public surface, and one data boundary. Operators never mix deploys across repos: identity changes only flow through tampiloka-core, portal changes only through tampiloka-app, and public-catalog changes only through tampiloka.",
+              text: "Tampiloka runs from five core repos with separate domain responsibilities, public surfaces, and data boundaries. Identity changes go through tampiloka-core, portal changes through tampiloka-app, and public catalog changes through tampiloka.",
             },
             {
               type: "visual",
@@ -1271,7 +1271,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
           blocks: [
             {
               type: "paragraph",
-              text: "Staging and production are separated at the domain, worker, Turso database, R2 bucket, and Infisical folder levels. No staging resource may point at production, or vice versa. Resource names always start with tl-stg- for staging and tl-prd- for production so a wrong target is visible before any deploy runs.",
+              text: "Staging and production are separated across domains, workers, Turso databases, R2 buckets, and Infisical folders. Resource names always start with tl-stg- for staging and tl-prd- for production so target mismatches show up before deploy.",
             },
             {
               type: "table",
@@ -1361,7 +1361,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
       locale: "en",
       title: "New Client Onboarding",
       summary:
-        "The new-client onboarding pipeline from day one: tenant creation, owner account, first outlet, and access handover.",
+        "Seven-step SOP to create a tenant, R2 bucket, Turso DB, and deploy a new client.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "onboarding-pipeline",
@@ -1379,51 +1379,51 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
             },
             {
               type: "paragraph",
-              text: "New-client onboarding always starts with a dry run. The provisioning step creates Infisical folders /clients/<slug>/<outlet>/{vars,secrets} and the private R2 bucket idempotently (missing-only), so re-running never overwrites existing values. Production deploys may run only after tampiloka doctor passes and preflight is clean.",
+              text: "New-client onboarding always starts with a dry run. Provisioning creates Infisical folders /clients/<slug>/<outlet>/{vars,secrets} and the private R2 bucket idempotently (missing-only) without overwriting existing values. Production deploy runs only after tampiloka doctor and preflight pass.",
             },
             {
               type: "steps",
               title: "End-to-end onboarding SOP (7 steps)",
               steps: [
                 {
-                  title: "1. Provisioning dry run",
+                  title: "Provisioning dry run",
                   description:
                     "Run the onboarding script without --apply. Review the JSON plan: slug, outlet, domain, Infisical folders, and the R2 bucket to be created.",
                   code: `node scripts/onboard-cafe-client.mjs --env prod --client <slug> --outlet <outlet> --name "<Name>" --org "<Org>" --domain <slug>.clients.tampiloka.site`,
                 },
                 {
-                  title: "2. Apply provisioning",
+                  title: "Apply provisioning",
                   description:
                     "Re-run the same command with --apply --confirm-prod. The script creates only missing resources (missing-only) in Infisical /clients/<slug>/<outlet>/{vars,secrets} and the private R2 bucket tampiloka-prd-cafe-<slug>-<outlet>.",
                   code: `node scripts/onboard-cafe-client.mjs --env prod --client <slug> --outlet <outlet> --name "<Name>" --org "<Org>" --domain <slug>.clients.tampiloka.site --apply --confirm-prod`,
                 },
                 {
-                  title: "3. Generate the project",
+                  title: "Generate the project",
                   description:
                     "Create the client project with the menu-order-cashier preset via the tampiloka CLI.",
                   code: `tampiloka new-cafe --client <slug> --outlet <outlet> --preset menu-order-cashier`,
                 },
                 {
-                  title: "4. Validate with doctor",
+                  title: "Validate with doctor",
                   description:
                     "Run tampiloka doctor and clear every error finding before touching production.",
                   code: `tampiloka doctor`,
                 },
                 {
-                  title: "5. Deploy dry run and preflight",
+                  title: "Deploy dry run and preflight",
                   description:
                     "The --confirm-production flag is required even for a dry run (fail-closed). Read the dry-run output, then run preflight.",
                   code: `tampiloka deploy --env production --confirm-production --dry-run
 tampiloka deploy --env production --confirm-production --preflight`,
                 },
                 {
-                  title: "6. Production deploy",
+                  title: "Production deploy",
                   description:
                     "Run the deploy with the workers runtime, Turso provisioning, and native POS per the checklist.",
                   code: `tampiloka deploy --env production --confirm-production --cafe-runtime workers --provision-turso --native-pos`,
                 },
                 {
-                  title: "7. Verify and hand over",
+                  title: "Verify and hand over",
                   description:
                     "Check /health, confirm /api/v1/deployment returns verified: true, and test Portal workspace access with the client owner account before handover.",
                   code: `curl -s https://<slug>.clients.tampiloka.site/health
@@ -1485,7 +1485,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
       locale: "en",
       title: "`tampiloka` CLI Reference",
       summary:
-        "Reference for the internal tampiloka CLI: syntax, flags, safe examples, and prohibited commands.",
+        "Syntax, flags, safe examples, and guardrails for the tampiloka CLI.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -1503,7 +1503,7 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
             },
             {
               type: "paragraph",
-              text: "The tampiloka CLI (from soezyxstt/tampiloka-templates) is the official operator path to create, validate, deploy, adopt Turso recoveries, and roll back Cafe projects. Every production command is fail-closed: without explicit confirmation the CLI stops before touching anything.",
+              text: "The tampiloka CLI (soezyxstt/tampiloka-templates) is the official operator path to create, validate, deploy, adopt Turso recoveries, and roll back Cafe projects. Every production command is fail-closed and stops without explicit confirmation.",
             },
             {
               type: "table",
@@ -1642,7 +1642,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
       locale: "en",
       title: "Infisical Secrets & GitHub Sync",
       summary:
-        "Infisical folder structure, secret rotation, and sync to GitHub Actions without storing secret values in the repo.",
+        "Infisical folder structure, secret rotation, and GitHub Actions sync.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "infisical-folder-map",
@@ -1782,7 +1782,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
       locale: "en",
       title: "Operator Provisioning (`provision:admin`)",
       summary:
-        "The provision:admin procedure for safely creating internal operator accounts, including verification and audit trail.",
+        "Create, verify, and revoke operator access via provision:admin.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "admin-capabilities",
@@ -1800,7 +1800,7 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
             },
             {
               type: "paragraph",
-              text: "Tampiloka has two separate internal admin systems that don't substitute for each other. The first is the Identity Internal Admin at auth.tampiloka.site (/v1/admin/*), which is database-backed. The second is the Web CMS & Internal Docs Admin at tampiloka.site/admin and /docs/internal, which uses Better Auth with Google sign-in and a Cloudflare allowlist. Access to one system never grants access to the other.",
+              text: "Tampiloka has two separate internal admin systems: the database-backed Identity Internal Admin at auth.tampiloka.site (/v1/admin/*), and the Web CMS & Internal Docs Admin at tampiloka.site/admin and /docs/internal using Better Auth Google sign-in + a Cloudflare allowlist. Access to one never grants access to the other.",
             },
             {
               type: "comparison",
@@ -1869,22 +1869,22 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
               title: "Operator provisioning order",
               steps: [
                 {
-                  title: "1. User registers and verifies email",
+                  title: "User registers and verifies email",
                   description:
                     "The prospective operator registers at app.tampiloka.site and verifies their own email.",
                 },
                 {
-                  title: "2. Grant access via provision:admin",
+                  title: "Grant access via provision:admin",
                   description:
                     "An authorized operator runs provision:admin with the <verified-email> and only the required capabilities (least-privilege).",
                 },
                 {
-                  title: "3. Test /v1/admin/* access",
+                  title: "Test /v1/admin/* access",
                   description:
                     "Sign back in and confirm only the granted capabilities work.",
                 },
                 {
-                  title: "4. Revoke access when the role ends",
+                  title: "Revoke access when the role ends",
                   description:
                     "Use --revoke when a role ends or staff rotate so no orphan grants remain.",
                 },
@@ -1933,7 +1933,7 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
       locale: "en",
       title: "Native Direct-Distribution Releases",
       summary:
-        "The native direct-distribution release flow: build, signing, direct distribution, and update verification.",
+        "Build, signing, direct APK & desktop distribution, and update verification.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "install-channels",
@@ -1951,7 +1951,7 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
             },
             {
               type: "paragraph",
-              text: "For v1, native apps are distributed directly (direct distribution) with no Play Store / App Store fees required. The release-direct-apps.yml workflow in soezyxstt/tampiloka-app runs manually (workflow_dispatch) from the main branch. No native release may come from another branch or from an operator's local machine.",
+              text: "For v1, native apps use direct distribution without Play Store or App Store. The release-direct-apps.yml workflow in soezyxstt/tampiloka-app runs manually (workflow_dispatch) from main only, never from other branches or local machines.",
             },
             {
               type: "table",
@@ -2065,7 +2065,7 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
       locale: "en",
       title: "Operations Runbook, Turso Backup & Incidents",
       summary:
-        "The team's operations runbook: daily checks, Turso backups, and the decision tree when an incident occurs.",
+        "Daily health checks, Turso backups, and incident response workflows.",
       readingTimeMinutes: 12,
       lastUpdated: "2026-12-07",
       leadVisual: "incident-decision-tree",
@@ -2090,26 +2090,26 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
               title: "Ordered probes",
               steps: [
                 {
-                  title: "1. Identity readiness",
+                  title: "Identity readiness",
                   description: "Confirm GET https://auth.tampiloka.site/ready is healthy before investigating an outlet.",
                   code: `curl -s https://auth.tampiloka.site/ready`,
                 },
                 {
-                  title: "2. Portal",
+                  title: "Portal",
                   description: "Open https://app.tampiloka.site and sign in with a test account.",
                 },
                 {
-                  title: "3. Outlet health",
+                  title: "Outlet health",
                   description: "Run GET /health on the affected outlet domain.",
                   code: `curl -s https://<client-slug>.clients.tampiloka.site/health`,
                 },
                 {
-                  title: "4. Deployment proof",
+                  title: "Deployment proof",
                   description: "Confirm GET /api/v1/deployment returns verified: true for that outlet.",
                   code: `curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
                 },
                 {
-                  title: "5. Turso database",
+                  title: "Turso database",
                   description: "Run SELECT 1 against the outlet Turso DB (tl-pos-prd-<client>-<outlet>) via the operator console.",
                 },
               ],
@@ -2158,25 +2158,25 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
               title: "PITR procedure (restore -> adopt -> redeploy -> verify)",
               steps: [
                 {
-                  title: "1. Restore into a new generation",
+                  title: "Restore into a new generation",
                   description:
                     "Restore the outlet Turso backup into a new database generation, such as <new-gen>. The old generation stays intact throughout verification.",
                 },
                 {
-                  title: "2. Adopt the new generation",
+                  title: "Adopt the new generation",
                   description:
                     "Adopt the restored DB through the CLI with the outlet:<new-gen> generation marker.",
                   code: `tampiloka adopt-turso --env production --confirm-production --turso-generation <outlet-slug>:<new-gen>`,
                 },
                 {
-                  title: "3. Redeploy the outlet",
+                  title: "Redeploy the outlet",
                   description: "Redeploy the outlet worker pointing at the new generation, then run verification.",
                   code: `tampiloka deploy --env production --confirm-production --cafe-runtime workers --turso-generation <outlet-slug>:<new-gen> --native-pos
 curl -s https://<client-slug>.clients.tampiloka.site/health
 curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
                 },
                 {
-                  title: "4. Verify and lock the old generation",
+                  title: "Verify and lock the old generation",
                   description:
                     "Confirm verified: true and check that recent transactions are present. Once verified, lock the old generation as a fallback.",
                 },
@@ -2203,23 +2203,23 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
               title: "Zero-downtime rotation",
               steps: [
                 {
-                  title: "1. Issue the new value in Infisical",
+                  title: "Issue the new value in Infisical",
                   description:
                     "Create the new value in the correct Infisical folder (e.g. BETTER_AUTH_SECRET in /identity/secrets). Don't delete the old value yet if dual-accept is available.",
                 },
                 {
-                  title: "2. Sync to GitHub",
+                  title: "Sync to GitHub",
                   description: "Run the read-only checklist, then run the confirmed apply.",
                   code: `node scripts/sync-prod-to-github.mjs
 node scripts/sync-prod-to-github.mjs --apply --confirm-prod`,
                 },
                 {
-                  title: "3. Redeploy the affected Worker",
+                  title: "Redeploy the affected Worker",
                   description:
                     "Redeploy only the workers that consume that secret, using --confirm-production.",
                 },
                 {
-                  title: "4. Verify and revoke the old value",
+                  title: "Verify and revoke the old value",
                   description:
                     "Run the ordered probes (readiness -> portal -> outlet health -> deployment). Once verified: true is consistent, revoke the old value at the provider and in Infisical.",
                 },
@@ -2244,7 +2244,7 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
       locale: "en",
       title: "Appendix: Role & Command Matrix",
       summary:
-        "Appendix: the complete matrix of roles against commands and capabilities, as an internal authorization reference.",
+        "Complete reference mapping roles to commands and capabilities.",
       readingTimeMinutes: 9,
       lastUpdated: "2026-12-07",
       leadVisual: "interactive-role-matrix",

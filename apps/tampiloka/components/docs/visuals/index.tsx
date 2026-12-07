@@ -129,15 +129,7 @@ export function DocsVisual({
         Lucide icon inside interactive visuals to full container width.
         Diagram SVGs size themselves (`SvgDiagram` / overlay styles).
       */}
-      <div
-        className="overflow-hidden rounded-2xl border border-[#e2e8f0] p-[clamp(1rem,3vw,1.75rem)]"
-        style={{
-          backgroundColor: "var(--docs-surface, #f8fafc)",
-          backgroundImage:
-            "radial-gradient(circle, #cbd5e1 1px, transparent 1px), linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px)",
-          backgroundSize: "20px 20px, 20px 20px, 20px 20px",
-        }}
-      >
+      <div className="overflow-hidden rounded-[14px] border border-[#dfe5df] bg-[#f0f5ed] p-[clamp(1rem,3vw,1.75rem)]">
         {visual}
       </div>
       {caption ? (

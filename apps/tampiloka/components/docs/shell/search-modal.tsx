@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Search, X } from "lucide-react";
-import type { DocsSearchEntry, DocsTrackId } from "@/lib/docs/registry";
+import type { DocsSearchEntry } from "@/lib/docs/registry";
 import type { DocsLocale } from "@/lib/docs/types";
 import { docsUiCopy } from "./ui-copy";
 
@@ -12,17 +12,25 @@ export interface DocsSearchModalProps {
   onClose: () => void;
   entries: DocsSearchEntry[];
   locale: DocsLocale;
-  /** Role filter from the utility bar; `"all"` searches every visible entry. */
-  activeTrack: DocsTrackId | "all";
 }
 
 function searchTerms(query: string): string[] {
   return query.toLowerCase().split(/\s+/).filter(Boolean);
 }
 
+function getTrackLabel(entry: DocsSearchEntry): string {
+  return (entry as { trackShortTitle?: string }).trackShortTitle ?? entry.trackTitle;
+}
+
 function entryMatches(entry: DocsSearchEntry, terms: string[]): boolean {
   if (!terms.length) return true;
-  const haystack = [entry.title, entry.summary, entry.trackTitle, ...entry.keywords]
+  const haystack = [
+    entry.title,
+    entry.summary,
+    entry.trackTitle,
+    getTrackLabel(entry),
+    ...entry.keywords,
+  ]
     .join(" ")
     .toLowerCase();
   return terms.every((term) => haystack.includes(term));
@@ -33,7 +41,6 @@ export function DocsSearchModal({
   onClose,
   entries,
   locale,
-  activeTrack,
 }: DocsSearchModalProps) {
   const copy = docsUiCopy(locale);
   const router = useRouter();
@@ -50,11 +57,8 @@ export function DocsSearchModal({
 
   const results = useMemo(() => {
     const terms = searchTerms(query);
-    return entries
-      .filter((entry) => activeTrack === "all" || entry.track === activeTrack)
-      .filter((entry) => entryMatches(entry, terms))
-      .slice(0, 12);
-  }, [entries, query, activeTrack]);
+    return entries.filter((entry) => entryMatches(entry, terms)).slice(0, 12);
+  }, [entries, query]);
 
   // The shell remounts this modal on every open (via `key`), so query and
   // highlight state start fresh without resetting state in an effect.
@@ -151,7 +155,7 @@ export function DocsSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-950/55 p-4 pt-[8vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-[#15241e]/35 p-3 pt-[6vh] backdrop-blur-[3px] sm:p-4 sm:pt-[8vh]"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -162,10 +166,10 @@ export function DocsSearchModal({
         role="dialog"
         aria-modal="true"
         aria-label={copy.searchTitle}
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-[18px] border border-[#d6e2d8] bg-[#fcfdfb] shadow-[0_20px_48px_rgba(21,36,30,0.14)]"
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4">
-          <Search size={18} className="flex-none text-slate-400" aria-hidden="true" />
+        <div className="docs-search-modal__header flex items-center gap-3 border-b border-[#dfe5df] bg-white px-4 transition-colors">
+          <Search size={18} className="flex-none text-[#64706a]" aria-hidden="true" />
           <input
             ref={inputRef}
             value={query}
@@ -177,20 +181,25 @@ export function DocsSearchModal({
             type="search"
             placeholder={copy.searchPlaceholder}
             aria-label={copy.searchTitle}
-            className="h-14 w-full bg-transparent text-[0.95rem] text-slate-900 outline-none placeholder:text-slate-400"
+            className="docs-search-modal__input h-14 w-full bg-transparent text-[0.95rem] text-[#15241e] outline-none placeholder:text-[#64706a]"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={locale === "id" ? "Tutup pencarian" : "Close search"}
-            className="flex-none rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+            className="flex-none rounded-lg p-1.5 text-[#59665e] transition hover:bg-[#edf6ee] hover:text-[#15241e]"
           >
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {results.length > 0 ? (
-          <ul ref={listRef} className="max-h-[55vh] overflow-y-auto p-2" role="listbox" aria-label={copy.searchTitle}>
+          <ul
+            ref={listRef}
+            className="max-h-[58vh] overflow-y-auto p-2"
+            role="listbox"
+            aria-label={copy.searchTitle}
+          >
             {results.map((entry, index) => {
               const active = index === clampedHighlighted;
               return (
@@ -202,26 +211,17 @@ export function DocsSearchModal({
                     aria-selected={active}
                     onMouseEnter={() => setHighlighted(index)}
                     onClick={() => goToEntry(entry)}
-                    className={`flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                      active ? "bg-emerald-50" : "bg-transparent"
+                    className={`flex w-full flex-col items-start gap-0.5 rounded-xl px-3.5 py-3 text-left transition ${
+                      active ? "bg-[#edf6ee]" : "bg-transparent"
                     }`}
                   >
-                    <span className="min-w-0">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900">{entry.title}</span>
-                        {entry.isInternal ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2 py-0.5 text-[0.65rem] font-semibold text-white">
-                            <Lock size={10} aria-hidden="true" />
-                            {copy.internalBadge}
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] leading-relaxed text-slate-500">
-                        {entry.summary}
-                      </span>
+                    <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-[#64706a]">
+                      {entry.isInternal ? <Lock size={11} aria-hidden="true" /> : null}
+                      <span>{getTrackLabel(entry)}</span>
                     </span>
-                    <span className="mt-0.5 flex-none text-[0.68rem] font-semibold tracking-wide text-slate-400 uppercase">
-                      {entry.trackTitle}
+                    <span className="text-sm font-semibold text-[#15241e]">{entry.title}</span>
+                    <span className="line-clamp-1 block w-full text-[0.8125rem] leading-relaxed text-[#59665e]">
+                      {entry.summary}
                     </span>
                   </button>
                 </li>
@@ -229,10 +229,10 @@ export function DocsSearchModal({
             })}
           </ul>
         ) : (
-          <p className="px-5 py-8 text-center text-sm text-slate-500">{copy.searchEmpty}</p>
+          <p className="px-5 py-8 text-center text-sm text-[#59665e]">{copy.searchEmpty}</p>
         )}
 
-        <p className="border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-[0.72rem] text-slate-400">
+        <p className="hidden border-t border-[#dfe5df] bg-[#f0f5ed]/60 px-4 py-2 text-xs text-[#64706a] sm:block">
           {copy.searchNavigateHint}
         </p>
       </div>

@@ -99,20 +99,29 @@ export function DocsToc({ locale }: { locale: DocsLocale }) {
 
   return (
     <nav aria-label={copy.onThisPage}>
-      <p className="docs-toc__title">{copy.onThisPage}</p>
-      <ul className="docs-toc">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              aria-current={item.id === activeId ? "true" : undefined}
-              className={`docs-toc__link${item.id === activeId ? " docs-toc__link--active" : ""}`}
-              onClick={() => setActiveId(item.id)}
-            >
-              {item.title}
-            </a>
-          </li>
-        ))}
+      <p className="docs-toc__title m-0 mb-3 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#64706a]">
+        {copy.onThisPage}
+      </p>
+      <ul className="docs-toc m-0 grid list-none gap-0.5 p-0">
+        {items.map((item) => {
+          const isActive = item.id === activeId;
+          return (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`docs-toc__link block border-l py-1.5 pl-3.5 text-[0.8125rem] leading-snug no-underline transition-colors ${
+                  isActive
+                    ? "docs-toc__link--active border-[#15803d] font-semibold text-[#15803d]"
+                    : "border-[#dfe5df] font-medium text-[#59665e] hover:text-[#36463d]"
+                }`}
+                onClick={() => setActiveId(item.id)}
+              >
+                {item.title}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

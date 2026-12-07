@@ -12,7 +12,6 @@ import {
 } from "@/lib/docs/manifest";
 import { getPublicDocsPage, isPublicDocsTrack } from "@/lib/docs/registry";
 import { createDocsPageMetadata } from "@/lib/seo";
-import { DocsVisual } from "@/components/docs/visuals";
 import { DocsAdjacentNav } from "@/components/docs/shell/adjacent-nav";
 import { DocsContentRenderer } from "@/components/docs/shell/content-renderer";
 import { DocsPageHeader } from "@/components/docs/shell/page-header";
@@ -66,12 +65,6 @@ export default async function PublicDocsPage({ params }: PublicDocsPageProps) {
   return (
     <div className="docs__content">
       <DocsPageHeader locale={locale} meta={meta} track={trackMeta} content={content} />
-
-      {content.leadVisual ? (
-        <div style={{ marginTop: "2rem" }}>
-          <DocsVisual visualId={content.leadVisual} locale={locale} />
-        </div>
-      ) : null}
 
       <DocsContentRenderer page={content} locale={locale} />
 
