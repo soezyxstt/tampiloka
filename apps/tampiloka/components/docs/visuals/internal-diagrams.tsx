@@ -224,7 +224,7 @@ export function InfisicalFolderMap({ locale }: { locale: DocsLocale }) {
         <rect x={40} y={415} width={36} height={36} rx={10} fill="#dc2626" />
         <DrawnLock x={48} y={423} />
         <text x={92} y={430} fill="#991b1b" fontSize={13} fontWeight={800}>
-          {t("Operator-only — tidak pernah sync ke GitHub", "Operator-only — never syncs to GitHub")}
+          {t("Operator-only: tidak pernah sync ke GitHub", "Operator-only: never syncs to GitHub")}
         </text>
         <text x={92} y={449} fill="#475569" fontSize={11} fontFamily="ui-monospace, Menlo, monospace" fontWeight={600}>
           {"TAMPILOKA_CAFE_PRODUCTION_DEPLOY_TOKEN · TAMPILOKA_TURSO_PLATFORM_TOKEN"}
@@ -233,8 +233,8 @@ export function InfisicalFolderMap({ locale }: { locale: DocsLocale }) {
       <p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
         <Lock aria-hidden="true" className="h-3.5 w-3.5 text-red-600" />
         {t(
-          "Hanya nama kunci yang terlihat di sini — nilai secret tidak pernah ditulis di dokumentasi atau repo.",
-          "Only key names appear here — secret values are never written in docs or repos.",
+          "Hanya nama kunci yang ditampilkan di sini; nilai secret tidak ditulis di dokumentasi atau repo.",
+          "Only key names are shown here; secret values aren't written in docs or repos.",
         )}
       </p>
     </div>
@@ -255,8 +255,8 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
     <SvgDiagram
       viewBox="0 0 960 378"
       label={t(
-        "Perintah provision:admin memberi empat kemampuan Identity Admin API: directory, staff, entitlements, dan feedback — terpisah dari allowlist CMS.",
-        "The provision:admin command grants four Identity Admin API capabilities: directory, staff, entitlements, and feedback — separate from the CMS allowlist.",
+        "Perintah provision:admin memberi empat kemampuan Identity Admin API (directory, staff, entitlements, dan feedback), terpisah dari allowlist CMS.",
+        "The provision:admin command grants four Identity Admin API capabilities (directory, staff, entitlements, and feedback), separate from the CMS allowlist.",
       )}
       minWidth={680}
     >
@@ -283,7 +283,7 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
           </g>
         );
       })}
-      <SvgLabel x={528} y={24} text={t("IDENTITY ADMIN API — 4 KEMAMPUAN", "IDENTITY ADMIN API — 4 CAPABILITIES")} size={11.5} weight={800} fill="#15803d" letterSpacing={1} />
+      <SvgLabel x={528} y={24} text={t("IDENTITY ADMIN API (4 KEMAMPUAN)", "IDENTITY ADMIN API (4 CAPABILITIES)")} size={11.5} weight={800} fill="#15803d" letterSpacing={1} />
 
       {/* Separate CMS allowlist */}
       <rect x={696} y={88} width={240} height={150} rx={16} fill="#f8fafc" stroke="#94a3b8" strokeWidth={1.8} strokeDasharray="7 5" />
@@ -299,8 +299,8 @@ export function AdminCapabilities({ locale }: { locale: DocsLocale }) {
       <rect x={24} y={326} width={912} height={44} rx={12} fill="#0f172a" />
       <text x={480} y={353} textAnchor="middle" fill="#ffffff" fontSize={13} fontWeight={700}>
         {t(
-          "Operator butuh kemampuan eksplisit per kapabilitas — tidak ada “admin untuk semua” secara diam-diam.",
-          "Operators get explicit per-capability grants — there is no silent “admin for everything”.",
+          "Operator diberi izin eksplisit per kapabilitas; tidak ada akses “admin untuk semua” secara otomatis.",
+          "Operators receive explicit per-capability grants; there's no automatic “admin for everything”.",
         )}
       </text>
     </SvgDiagram>
@@ -376,12 +376,12 @@ export function IncidentDecisionTree({ locale }: { locale: DocsLocale }) {
 
       {/* Recovery lane */}
       <rect x={24} y={404} width={912} height={100} rx={16} fill="#fffbeb" stroke="#f59e0b" strokeWidth={1.8} />
-      <SvgLabel x={44} y={428} text={t("JALUR PEMULIHAN — HANYA BILA PROBE GAGAL", "RECOVERY LANE — ONLY WHEN A PROBE FAILS")} size={11.5} weight={800} anchor="start" fill="#92400e" letterSpacing={1} />
+      <SvgLabel x={44} y={428} text={t("JALUR PEMULIHAN (HANYA BILA PROBE GAGAL)", "RECOVERY LANE (ONLY WHEN A PROBE FAILS)")} size={11.5} weight={800} anchor="start" fill="#92400e" letterSpacing={1} />
       <SvgNode x={44} y={442} w={258} h={48} title="Turso PITR" lines={[t("pulihkan ke titik aman", "restore to a safe point")]} fill="#ffffff" stroke="#f59e0b" titleSize={14} lineSize={10.5} />
       <SvgArrow idPrefix="inc" d="M 302 466 L 332 466" color="amber" width={2.4} />
       <SvgNode x={338} y={442} w={258} h={48} title="--turso-generation" lines={[t("DB generasi baru", "new DB generation")]} fill="#ffffff" stroke="#f59e0b" titleSize={13} lineSize={10.5} monoTitle />
       <SvgArrow idPrefix="inc" d="M 596 466 L 626 466" color="amber" width={2.4} />
-      <SvgNode x={632} y={442} w={284} h={48} title="tampiloka rollback" lines={[t("lalu ulangi probe 1–4", "then re-run probes 1–4")]} fill="#ffffff" stroke="#ef4444" titleSize={13.5} lineSize={10.5} monoTitle />
+      <SvgNode x={632} y={442} w={284} h={48} title="tampiloka rollback" lines={[t("lalu ulangi probe 1 sampai 4", "then re-run probes 1 to 4")]} fill="#ffffff" stroke="#ef4444" titleSize={13.5} lineSize={10.5} monoTitle />
     </SvgDiagram>
   );
 }

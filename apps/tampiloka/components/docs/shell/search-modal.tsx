@@ -74,7 +74,7 @@ export function DocsSearchModal({
     document.body.style.overflow = "hidden";
 
     // The dialog is `aria-modal="true"`, so Escape and Tab are handled at the
-    // window level for as long as it is open — not only while the input (or
+    // window level for as long as it is open, not only while the input (or
     // any other control inside the dialog) has focus.
     const trapKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

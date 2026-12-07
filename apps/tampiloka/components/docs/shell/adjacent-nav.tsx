@@ -16,7 +16,7 @@ export function DocsAdjacentNav({ locale, prev, next }: DocsAdjacentNavProps) {
   if (!prev && !next) return null;
 
   return (
-    <nav className="docs-adjacent" aria-label="Docs pagination">
+    <nav className="docs-adjacent" aria-label={locale === "id" ? "Navigasi antarhalaman dokumentasi" : "Docs pagination"}>
       {prev ? (
         <Link
           href={localizeDocsHref(prev.href, locale)}

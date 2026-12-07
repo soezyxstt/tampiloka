@@ -106,7 +106,7 @@ export function SystemArchitecture({ locale }: { locale: DocsLocale }) {
       </SvgDiagram>
       <div className="mt-3 flex flex-wrap gap-1.5">
         <LegendChip swatch="#bfdbfe" label={t("Publik (browser pelanggan)", "Public (customer browser)")} />
-        <LegendChip swatch="#f59e0b" dashed label={t("Privat — hanya lewat Binding", "Private — Binding only")} />
+        <LegendChip swatch="#f59e0b" dashed label={t("Privat (hanya lewat Binding)", "Private (Binding only)")} />
         <LegendChip swatch="#22c55e" label={t("Data terisolasi per outlet", "Per-outlet isolated data")} />
         <LegendChip swatch="#3b82f6" label={t("Dibagikan semua outlet", "Shared by every outlet")} />
       </div>
@@ -174,7 +174,7 @@ export function MultiTenantIsolation({ locale }: { locale: DocsLocale }) {
         {/* Bottom takeaway */}
         <rect x={16} y={400} width={928} height={48} rx={12} fill="#0f172a" />
         <text x={480} y={421} textAnchor="middle" fill="#ffffff" fontSize={14.5} fontWeight={700}>
-          {t("Satu outlet bermasalah tidak menyeret outlet lain — kredensialnya pun berbeda.", "One troubled outlet never drags the others down — its credentials differ too.")}
+          {t("Gangguan di satu outlet tidak memengaruhi outlet lain karena kredensialnya terpisah.", "An issue in one outlet won't affect others because each uses separate credentials.")}
         </text>
         <text x={480} y={440} textAnchor="middle" fill="#94a3b8" fontSize={11.5} fontWeight={600}>
           {t("Ganti kredensial satu sel tanpa menyentuh sel lain.", "Rotate one cell's credentials without touching the others.")}
@@ -192,8 +192,8 @@ const PORTAL_ANNOTATIONS: ScreenshotAnnotation[] = [
     tone: "emerald",
     title: { id: "Ruang kerja Tampiloka", en: "Tampiloka workspace" },
     body: {
-      id: "Pastikan judul ini muncul — artinya Anda di Portal yang benar, bukan halaman demo.",
-      en: "Make sure this heading appears — it means you are on the real Portal, not the demo page.",
+      id: "Judul ini menandakan Anda berada di Portal produksi, bukan halaman demo.",
+      en: "This heading confirms you're on the production Portal, not the demo page.",
     },
     box: { x: 29, y: 29, w: 31, h: 9 },
     pin: { x: 24, y: 25 },
@@ -203,8 +203,8 @@ const PORTAL_ANNOTATIONS: ScreenshotAnnotation[] = [
     tone: "blue",
     title: { id: "Kartu masuk", en: "Sign-in card" },
     body: {
-      id: "Satu kartu untuk semua outlet. Halaman ini tidak punya formulir email/kata sandi — masuk dilanjutkan lewat OAuth.",
-      en: "One card for every outlet. This page has no email/password form — sign-in continues via OAuth.",
+      id: "Satu kartu masuk untuk semua outlet, tanpa formulir email atau kata sandi. Proses masuk memakai OAuth.",
+      en: "One sign-in card for all outlets, with no email or password form. Sign-in uses OAuth.",
     },
     box: { x: 30, y: 46, w: 40, h: 26 },
     pin: { x: 75, y: 58 },
@@ -214,8 +214,8 @@ const PORTAL_ANNOTATIONS: ScreenshotAnnotation[] = [
     tone: "amber",
     title: { id: "Tombol Masuk", en: "Sign-in button" },
     body: {
-      id: "Ketuk Masuk. Jika email belum terdaftar, hubungi pemilik untuk undangan — jangan daftar mandiri.",
-      en: "Tap Sign in. If your email is not registered yet, ask the owner for an invite — do not self-register.",
+      id: "Ketuk Masuk. Jika email belum terdaftar, minta undangan ke pemilik dan jangan daftar mandiri.",
+      en: "Tap Sign in. If your email isn't registered yet, ask the owner for an invite instead of self-registering.",
     },
     box: { x: 30, y: 75, w: 40, h: 10 },
     pin: { x: 24, y: 80 },
@@ -229,7 +229,7 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
     {
       icon: Globe,
       accent: "bg-blue-100 text-blue-700",
-      title: t({ id: "Web — PKCE", en: "Web — PKCE" }),
+      title: t({ id: "Web (PKCE)", en: "Web (PKCE)" }),
       lines: [
         t({ id: "Buka app.tampiloka.site di browser kasir", en: "Open app.tampiloka.site in the cashier browser" }),
         t({ id: "Masuk dengan alur PKCE yang aman", en: "Sign in with the secure PKCE flow" }),
@@ -239,7 +239,7 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
     {
       icon: Smartphone,
       accent: "bg-emerald-100 text-emerald-700",
-      title: t({ id: "Android — Direct APK", en: "Android — Direct APK" }),
+      title: t({ id: "Android (Direct APK)", en: "Android (Direct APK)" }),
       lines: [
         t({ id: "APK langsung dari Tampiloka, verifikasi SHA256SUMS", en: "Direct APK from Tampiloka, verify SHA256SUMS" }),
         t({ id: "Notifikasi FCM untuk pesanan baru", en: "FCM notifications for new orders" }),
@@ -249,7 +249,7 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
     {
       icon: MonitorDown,
       accent: "bg-slate-200 text-slate-800",
-      title: t({ id: "Windows — Tauri NSIS", en: "Windows — Tauri NSIS" }),
+      title: t({ id: "Windows (Tauri NSIS)", en: "Windows (Tauri NSIS)" }),
       lines: [
         t({ id: "Installer NSIS untuk kasir desktop/depot", en: "NSIS installer for desktop cashier stations" }),
         t({ id: "Auto-updater bertanda tangan Ed25519", en: "Ed25519-signed auto-updater" }),
@@ -304,8 +304,8 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
       <p className="flex items-center justify-center gap-1.5 text-center text-[11px] font-semibold text-slate-500">
         <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-[#15803d]" />
         {t({
-          id: "Ketiga jalur masuk ke Portal yang sama — data outlet tidak berpindah antar aplikasi.",
-          en: "All three paths enter the same Portal — outlet data never moves between apps.",
+          id: "Ketiga jalur membuka Portal yang sama, jadi data outlet tetap terpusat di satu tempat.",
+          en: "All three options open the same Portal, so outlet data stays in one place.",
         })}
       </p>
     </div>
@@ -381,7 +381,7 @@ export function MediaUploadFlow({ locale }: { locale: DocsLocale }) {
           {t("Validasi dulu di server: format, ukuran ≤ 5 MB, dan peran pengunggah.", "Server validates first: format, size ≤ 5 MB, and the uploader's role.")}
         </text>
         <text x={480} y={264} textAnchor="middle" fill="#94a3b8" fontSize={12} fontWeight={600}>
-          {t("URL foto tidak bisa ditebak — tanpa tanda tangan, gambar tidak terbuka.", "Photo URLs cannot be guessed — without a signature, the image will not open.")}
+          {t("URL foto memakai tanda tangan acak; tanpa tanda tangan, gambar tidak terbuka.", "Photo URLs require a signed token; without it, the image won't load.")}
         </text>
         <SvgLabel x={480} y={36} text={t("DARI KAMERA KE MENU PELANGGAN", "FROM CAMERA TO CUSTOMER MENU")} size={11} weight={800} fill="#15803d" letterSpacing={1.4} />
       </SvgDiagram>

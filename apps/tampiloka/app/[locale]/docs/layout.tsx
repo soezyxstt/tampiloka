@@ -17,7 +17,7 @@ interface DocsLayoutProps {
 }
 
 /**
- * Docs portal shell. A session check decides — server-side only — whether
+ * Docs portal shell. A session check decides (server-side only) whether
  * the client shell may receive internal navigation/search entries.
  * Unauthenticated visitors strictly receive public entries; a failed auth
  * lookup fails closed to public-only (never to internal).

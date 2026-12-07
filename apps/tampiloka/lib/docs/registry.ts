@@ -1,5 +1,5 @@
 /**
- * Server-side docs registry — the strict public/internal boundary.
+ * Server-side docs registry: the strict public/internal boundary.
  *
  * SECURITY CONTRACT
  * - `getPublicDocsPage()` only ever reads the three public content modules
@@ -10,7 +10,7 @@
  * - `getVisibleDocsNavigation()` / `getDocsSearchIndex()` are the only
  *   navigation/search projections passed to client components. When
  *   `isInternalAuthorized === false` they contain NO internal page titles,
- *   summaries, keywords, or slugs — the internal track collapses to a
+ *   summaries, keywords, or slugs. The internal track collapses to a
  *   single locked entry.
  *
  * This module imports every content module, so it must only be imported
@@ -50,8 +50,8 @@ export const PUBLIC_DOCS_TRACK_IDS: DocsTrackId[] = [
  * description (or any internal titles/summaries) on public surfaces.
  */
 export const LOCKED_INTERNAL_TRACK_DESCRIPTION: Record<DocsLocale, string> = {
-  id: "Akses terbatas untuk tim internal Tampiloka. Masuk dengan akun admin untuk membuka panduan internal.",
-  en: "Restricted to the Tampiloka internal team. Sign in with an allowlisted admin account to view internal guides.",
+  id: "Panduan ini hanya untuk tim internal Tampiloka. Masuk dengan akun admin yang terdaftar untuk membukanya.",
+  en: "Internal guides are only for the Tampiloka team. Sign in with a registered admin account to open them.",
 };
 
 type LocalePageMap = Record<DocsLocale, Record<string, DocsPageContent>>;
@@ -93,7 +93,7 @@ export function getPublicDocsPage(
 /**
  * Internal page content by slug + locale.
  * ONLY call from `app/[locale]/docs/internal/` after verifying
- * `await getAdminSession()` — never from public routes.
+ * `await getAdminSession()`. Never call it from public routes.
  */
 export function getInternalDocsPage(
   slug: string,
@@ -105,7 +105,7 @@ export function getInternalDocsPage(
   return pages[locale]?.[slug] ?? null;
 }
 
-/* ── Serializable projections for client components ────────────────────── */
+/* -- Serializable projections for client components -- */
 
 export interface DocsNavPage {
   slug: string;
@@ -158,7 +158,7 @@ function toNavPage(meta: DocsPageMeta, locale: DocsLocale): DocsNavPage {
 
 /**
  * Sidebar navigation for `locale`. Unauthenticated visitors get the
- * internal track as a locked group with an empty `pages` array — no
+ * internal track as a locked group with an empty `pages` array. No
  * internal slugs, titles, or summaries leave the server.
  */
 export function getVisibleDocsNavigation(

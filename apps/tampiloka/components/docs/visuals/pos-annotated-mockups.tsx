@@ -3,7 +3,7 @@
 /**
  * High-fidelity annotated POS mockups. Each visual renders a realistic
  * Tampiloka Portal POS screen (browser chrome included) and overlays
- * curved-arrow callouts 1–4 via `<AnnotatedScreenshot />`. Where a live
+ * curved-arrow callouts 1 to 4 via `<AnnotatedScreenshot />`. Where a live
  * demo capture exists it is used instead and badged as Demo / Starter.
  */
 
@@ -178,8 +178,8 @@ function OwnerMock({ locale }: { locale: DocsLocale }) {
             </span>
             <span className="block text-[8px] leading-snug text-slate-500 sm:text-[9px]">
               {t(
-                "Jam buka: teks tampilan saja — pesanan diatur tombol di atas.",
-                "Open hours: display text only — the buttons above control ordering.",
+                "Jam buka hanya teks tampilan; tombol di atas yang mengatur pesanan.",
+                "Open hours are display text only; the buttons above control ordering.",
               )}
             </span>
           </span>
@@ -187,7 +187,7 @@ function OwnerMock({ locale }: { locale: DocsLocale }) {
         <div className="flex flex-col gap-2">
           <div className="rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3">
             <span className="block text-[9px] font-bold tracking-wide text-slate-500 uppercase">
-              {t("Peranmu", "Your role")}
+              {t("Peran Anda", "Your role")}
             </span>
             <span className="mt-0.5 block text-[11px] font-extrabold text-[#0f172a] sm:text-sm">
               {t("Pemilik", "Owner")}{" "}
@@ -239,14 +239,14 @@ export function PosAnatomyOwner({ locale }: { locale: DocsLocale }) {
     {
       n: 3, tone: "amber",
       title: { id: "Catatan kebijakan", en: "Policy note" },
-      body: { id: "PREPAY menahan pesanan sampai dibayar; PAY_LATER langsung antre. Teks jam buka hanya tampilan — yang mengatur adalah tombol Buka/Tutup.", en: "PREPAY holds orders until paid; PAY_LATER queues them immediately. Open-hours text is display-only — the Open/Close buttons decide." },
+      body: { id: "PREPAY menahan pesanan sampai dibayar; PAY_LATER langsung masuk antrean. Teks jam buka hanya tampilan, sedangkan tombol Buka/Tutup yang mengatur pesanan.", en: "PREPAY holds orders until paid; PAY_LATER queues them right away. Open-hours text is display-only; the Open/Close buttons control ordering." },
       box: { x: 4, y: 79, w: 43, h: 15 }, pin: { x: 50.5, y: 86 },
       detail: "PREPAY vs PAY_LATER",
     },
     {
       n: 4, tone: "slate",
       title: { id: "Peran & Muat Ulang", en: "Role & Reload" },
-      body: { id: "Label peranmu (owner) menentukan tombol mana yang muncul. Muat Ulang menyegarkan status tanpa keluar halaman.", en: "Your role label (owner) decides which buttons appear. Reload refreshes status without leaving the page." },
+      body: { id: "Label peran Anda (owner) menentukan tombol yang tampil. Muat Ulang menyegarkan status tanpa keluar halaman.", en: "Your role label (owner) decides which buttons appear. Reload refreshes status without leaving the page." },
       box: { x: 51, y: 25, w: 46, h: 21 }, pin: { x: 94, y: 22 },
     },
   ];
@@ -296,7 +296,7 @@ function CashierMock({ locale }: { locale: DocsLocale }) {
           <span className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[9px] font-extrabold text-emerald-800 sm:text-[11px]">
             <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
-              {t("Shift Kasir — Shift Terbuka", "Cashier Shift — Shift Open")}
+              {t("Shift Kasir: Shift Terbuka", "Cashier Shift: Shift Open")}
             </span>
             <span className="ml-auto font-mono text-[8px] font-semibold text-emerald-600">
               Rp500rb
@@ -335,7 +335,7 @@ function CashierMock({ locale }: { locale: DocsLocale }) {
             <span className="flex justify-between"><span className="truncate">Roti Bakar ×1</span><span>Rp15rb</span></span>
           </span>
           <span className="mt-2 block">
-            <Field label={t("Nama pelanggan (opsional)", "Customer name (optional)")} value="—" />
+            <Field label={t("Nama pelanggan (opsional)", "Customer name (optional)")} value="-" />
           </span>
           <span className="mt-2 flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white py-1.5 text-[9px] font-bold text-slate-700 sm:text-[10px]">
             <QrCode aria-hidden="true" className="h-3.5 w-3.5" />
@@ -428,7 +428,7 @@ function OrdersMock({ locale }: { locale: DocsLocale }) {
             </span>
           </span>
           <span className="mt-0.5 block truncate text-[9px] text-slate-500 sm:text-[10px]">
-            1× Es Kopi Susu · 1× Roti Bakar — Rp33.000
+            1× Es Kopi Susu · 1× Roti Bakar · Rp33.000
           </span>
           <span className="mt-2 flex flex-wrap items-start gap-1.5">
             <FakeButton className="bg-[#22c55e] text-[#052e16]">
@@ -450,7 +450,7 @@ function OrdersMock({ locale }: { locale: DocsLocale }) {
           <Banknote aria-hidden="true" className="h-4 w-4 shrink-0 text-[#15803d]" />
           <span className="min-w-0">
             <span className="block truncate text-[10px] font-extrabold text-[#0f172a] sm:text-xs">
-              {t("Tagihan #B1 — belum dibayar", "Bill #B1 — unpaid")}
+              {t("Tagihan #B1 (belum dibayar)", "Bill #B1 (unpaid)")}
             </span>
             <span className="block truncate text-[9px] text-slate-500 sm:text-[10px]">Rp33.000</span>
           </span>
@@ -484,7 +484,7 @@ export function PosAnatomyOrders({ locale }: { locale: DocsLocale }) {
     {
       n: 2, tone: "emerald",
       title: { id: "Terima pesanan", en: "Accept order" },
-      body: { id: "Menerima memindahkan pesanan ke antrean dapur (atau menahannya bila PREPAY belum dibayar).", en: "Accepting moves the order into the kitchen queue (or holds it when PREPAY is unpaid)." },
+      body: { id: "Menerima pesanan memindahkannya ke antrean dapur (atau menahannya bila PREPAY belum dibayar).", en: "Accepting moves the order to the kitchen queue (or holds it while PREPAY is unpaid)." },
       box: { x: 3.5, y: 35, w: 20, h: 8.5 }, pin: { x: 6, y: 48 },
       target: { x: 12, y: 43.5 },
     },
@@ -594,8 +594,8 @@ function MenuMock({ locale }: { locale: DocsLocale }) {
             {t("Banding Starter Catalog:", "vs Starter Catalog:")}
           </span>{" "}
           {t(
-            "demo hanya menampilkan katalog — tambah item, impor CSV, dan foto produk ada di Portal penuh.",
-            "the demo only displays the catalog — adding items, CSV import, and product photos live in the full Portal.",
+            "demo hanya menampilkan katalog. Tambah item, impor CSV, dan foto produk ada di Portal penuh.",
+            "the demo only shows the catalog. Adding items, CSV import, and product photos are in the full Portal.",
           )}
         </span>
       </div>
@@ -615,7 +615,7 @@ export function PosAnatomyMenu({ locale }: { locale: DocsLocale }) {
     {
       n: 2, tone: "amber",
       title: { id: "Tandai habis / Buka penjualan", en: "Mark sold out / Resume sales" },
-      body: { id: "Tombol operasional untuk owner/admin/manager saja. Kasir melihat status, tidak bisa mengubahnya dari layar ini.", en: "An operational button for owner/admin/manager only. Cashiers see the status but cannot change it here." },
+      body: { id: "Tombol operasional khusus owner, admin, dan manager. Kasir hanya melihat status dan tidak dapat mengubahnya di sini.", en: "Operational button for owner, admin, and manager only. Cashiers can view the status but can't change it here." },
       box: { x: 3, y: 46.5, w: 94, h: 9.5 }, pin: { x: 93, y: 36 },
       target: { x: 88, y: 47.5 },
       detail: "owner · admin · manager",
@@ -623,7 +623,7 @@ export function PosAnatomyMenu({ locale }: { locale: DocsLocale }) {
     {
       n: 3, tone: "blue",
       title: { id: "Nama · harga · status", en: "Name · price · status" },
-      body: { id: "Setiap kartu menampilkan persis yang dilihat pelanggan di katalog: nama, harga, dan ketersediaan — selalu sinkron.", en: "Each card shows exactly what customers see in the catalog: name, price, and availability — always in sync." },
+      body: { id: "Setiap kartu menampilkan data yang sama dengan katalog pelanggan: nama, harga, dan ketersediaan yang selalu sinkron.", en: "Each card matches what customers see in the catalog: name, price, and availability stay in sync." },
       box: { x: 3, y: 30.5, w: 94, h: 17 }, pin: { x: 48, y: 26 },
     },
     {
@@ -683,8 +683,8 @@ function ShiftCloseMock({ locale }: { locale: DocsLocale }) {
           </span>
           <span className="block rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[9px] leading-snug text-slate-500 sm:text-[10px]">
             {t(
-              "Kurang Rp2.000 — sudah dicek ulang, mungkin kembalian",
-              "Short Rp2,000 — double-checked, possible change error",
+              "Kurang Rp2.000, sudah dicek ulang (kemungkinan kembalian)",
+              "Short Rp2,000, double-checked (possible change error)",
             )}
           </span>
           <span className="mt-auto block rounded-lg bg-[#22c55e] py-2 text-center text-[10px] font-extrabold text-[#052e16] sm:text-[11px]">
@@ -730,7 +730,7 @@ export function PosAnatomyShiftClose({ locale }: { locale: DocsLocale }) {
     {
       n: 4, tone: "red",
       title: { id: "Alasan selisih wajib bila ≠ 0", en: "Variance reason required if ≠ 0" },
-      body: { id: "Selisih sekecil apa pun menuntut catatan tutup shift — inilah yang dibaca pemilik di rekap. Tanpa catatan, shift tidak bisa ditutup.", en: "Any variance demands a close-shift note — this is what the owner reads in the summary. Without it, the shift cannot close." },
+      body: { id: "Selisih berapa pun wajib disertai catatan tutup shift untuk dibaca pemilik di rekap. Tanpa catatan, shift tidak bisa ditutup.", en: "Any variance requires a close-shift note for the owner's summary. Without a note, the shift can't close." },
       box: { x: 1.8, y: 87, w: 96.5, h: 12 }, pin: { x: 50, y: 84 },
       target: { x: 50, y: 87.5 },
     },
@@ -839,7 +839,7 @@ export function PosAnatomyRekap({ locale }: { locale: DocsLocale }) {
     {
       n: 1, tone: "emerald",
       title: { id: "Tagihan lunas", en: "Paid bills" },
-      body: { id: "Jumlah tagihan yang sudah dilunasi pada periode ini — indikator volume transaksi selesai.", en: "How many bills were settled in this period — a measure of completed transaction volume." },
+      body: { id: "Jumlah tagihan yang sudah lunas pada periode ini sebagai ukuran volume transaksi selesai.", en: "Number of bills settled in this period, showing completed transaction volume." },
       box: { x: 2.5, y: 14.5, w: 31, h: 17.5 }, pin: { x: 2, y: 15 },
     },
     {
@@ -858,7 +858,7 @@ export function PosAnatomyRekap({ locale }: { locale: DocsLocale }) {
     {
       n: 4, tone: "red",
       title: { id: "Tagihan terbuka", en: "Open bills" },
-      body: { id: "Tagihan yang belum dibayar — kejar sebelum pelanggan pulang; angka besar menandakan antrean pembayaran menumpuk.", en: "Bills not yet paid — chase them before customers leave; a high number means payments are piling up." },
+      body: { id: "Tagihan yang belum dibayar. Selesaikan sebelum pelanggan pulang; angka besar menandakan antrean pembayaran menumpuk.", en: "Unpaid bills to settle before customers leave. A high count means unpaid bills are piling up." },
       box: { x: 67.5, y: 14.5, w: 29.5, h: 17.5 }, pin: { x: 66.5, y: 14.5 },
     },
     {

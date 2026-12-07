@@ -83,7 +83,7 @@ export function DocsSidebar({
                     <Lock size={16} />
                   </span>
                   <span className="docs-card__title" style={{ fontSize: "0.9rem" }}>
-                    {copy.internalLockedTitle} 🔒 — {copy.internalLockedCta}
+                    {copy.internalLockedTitle} 🔒 · {copy.internalLockedCta}
                   </span>
                   <span className="docs-card__description" style={{ fontSize: "0.8125rem" }}>
                     {copy.internalLockedBody}

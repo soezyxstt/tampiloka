@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ShieldLock } from "lucide-react";
+import { ShieldLock } from "lucide-react";
 import type { DocsLocale } from "@/lib/docs/types";
 import { localizeDocsHref } from "./localize";
 import { docsUiCopy } from "./ui-copy";
 
 /**
  * Branded gate shown instead of internal docs content for visitors without
- * a verified, allowlisted admin session. Rendered by the internal layout —
- * `{children}` is never rendered in this state.
+ * a verified, allowlisted admin session. The internal layout renders this
+ * gate, and `{children}` is never rendered in this state.
  */
 export function DocsInternalGate({ locale }: { locale: DocsLocale }) {
   const copy = docsUiCopy(locale);
@@ -41,7 +41,6 @@ export function DocsInternalGate({ locale }: { locale: DocsLocale }) {
           >
             <ShieldLock size={16} aria-hidden="true" />
             {copy.gateCta}
-            <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link
             href={localizeDocsHref("/docs", locale)}

@@ -49,21 +49,21 @@ const tOf =
 const KITCHEN_ANNOTATIONS: ScreenshotAnnotation[] = [
   {
     n: 1, tone: "amber",
-    title: { id: "Kolom baru — REQUESTED", en: "New column — REQUESTED" },
+    title: { id: "Kolom baru (REQUESTED)", en: "New column (REQUESTED)" },
     body: { id: "Pesanan masuk muncul di sini. Kasir/dapur menekan Terima pesanan untuk memasukkannya ke antrean kerja.", en: "Incoming orders land here. Cashier/kitchen taps Accept order to move them into the work queue." },
     box: { x: 3, y: 20, w: 30, h: 62 }, pin: { x: 7, y: 14 },
     detail: "Terima pesanan",
   },
   {
     n: 2, tone: "blue",
-    title: { id: "Kolom disiapkan — PREPARING", en: "Preparing column — PREPARING" },
-    body: { id: "Tombol Siapkan memulai pengerjaan. Item bergerak hanya lewat tombol ini — tidak ada lompat status diam-diam.", en: "Prepare starts the work. Items move only via this button — no silent status jumps." },
+    title: { id: "Kolom disiapkan (PREPARING)", en: "Preparing column (PREPARING)" },
+    body: { id: "Tombol Siapkan memulai pengerjaan. Status item berubah lewat tombol ini dan tidak berpindah otomatis.", en: "Prepare starts the work. Items change status only through this button and never skip ahead." },
     box: { x: 35, y: 20, w: 30, h: 62 }, pin: { x: 50, y: 13 },
     detail: "Siapkan → Siap Saji",
   },
   {
     n: 3, tone: "emerald",
-    title: { id: "Kolom siap — READY", en: "Ready column — READY" },
+    title: { id: "Kolom siap (READY)", en: "Ready column (READY)" },
     body: { id: "Siap Saji menandai makanan jadi. Tombol Diambil/Diantar menutup item saat diserahkan ke pelanggan.", en: "Ready marks the food as done. Picked-up / Delivered closes the item on handover to the customer." },
     box: { x: 68, y: 20, w: 29, h: 62 }, pin: { x: 93, y: 14 },
     detail: "Diambil · Diantar",
@@ -101,7 +101,7 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
             onClick={() => setShowScreen(false)}
             className="rounded-full bg-[#0f172a] px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-slate-800"
           >
-            {t("← Kembali ke diagram status", "← Back to the status diagram")}
+            {t("Kembali ke diagram status", "Back to status diagram")}
           </button>
         </div>
       </div>
@@ -178,8 +178,8 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
         <rect x={60} y={372} width={840} height={40} rx={10} fill="#f8fafc" stroke="#e2e8f0" strokeWidth={1.5} />
         <text x={480} y={397} textAnchor="middle" fill="#334155" fontSize={12.5} fontWeight={600}>
           {t(
-            "Setiap perpindahan memakai tombol Portal aslinya — status tidak pernah meloncat sendiri.",
-            "Every transition uses its real Portal button — statuses never jump on their own.",
+            "Setiap perpindahan status memakai tombol di Portal, tanpa perubahan otomatis.",
+            "Each status change uses its Portal button; statuses never change automatically.",
           )}
         </text>
       </SvgDiagram>
@@ -195,8 +195,8 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
         </button>
         <span className="text-[11px] font-semibold text-slate-500">
           {t(
-            "Screenshot demo ditandai jelas bila tersedia; selain itu tampil ilustrasi berwarna yang sama persis.",
-            "A demo screenshot is clearly badged when available; otherwise the identical illustrated screen appears.",
+            "Tangkapan layar demo ditandai label Demo. Jika belum tersedia, tampil ilustrasi layar yang sama.",
+            "Demo screenshots carry a Demo badge. When unavailable, an illustrated screen is shown instead.",
           )}
         </span>
       </div>
@@ -234,8 +234,8 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
       title: t("Admin & Manajer", "Admins & Managers"),
       role: "admin · manager",
       body: t(
-        "Kelola tim, menu, dan kebijakan outlet bersama pemilik — tanpa akses penuh owner.",
-        "Manage team, menu, and outlet policies with the owner — without full owner access.",
+        "Kelola tim, menu, dan kebijakan outlet bersama pemilik, tanpa akses penuh owner.",
+        "Manage team, menu, and outlet policies with the owner, without full owner access.",
       ),
       href: "/docs/owner-manager/team-roles",
     },
@@ -305,9 +305,8 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
             <span className="mt-2.5 block text-[12px] leading-snug text-slate-600">
               {card.body}
             </span>
-            <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-extrabold text-[#15803d] group-hover:underline">
-              {t("Buka panduan", "Open the guide")}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <span className="mt-3 inline-block text-[12px] font-extrabold text-[#15803d] group-hover:underline">
+              {t("Buka panduan", "Open guide")}
             </span>
           </a>
         );
@@ -556,7 +555,7 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
                         />
                       ) : (
                         <span aria-label={t("tidak boleh", "not allowed")} className="text-slate-300">
-                          —
+                          -
                         </span>
                       )}
                     </td>
@@ -569,8 +568,8 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
       </div>
       <p className="text-[11px] leading-snug text-slate-500">
         {t(
-          "Matriks ini mengikuti command-rbac.ts: bila tombol tidak muncul untuk peran Anda, izinnya memang tidak ada — minta pemilik/admin, bukan meminjam akun.",
-          "This matrix follows command-rbac.ts: if a button doesn't appear for your role, the permission genuinely isn't there — ask an owner/admin instead of borrowing an account.",
+          "Matriks ini mengikuti command-rbac.ts. Jika tombol tidak tampil untuk peran Anda, izinnya tidak aktif; hubungi pemilik atau admin, jangan meminjam akun lain.",
+          "This matrix follows command-rbac.ts. If a button isn't shown for your role, that permission isn't enabled; ask an owner or admin instead of borrowing an account.",
         )}
       </p>
     </div>
@@ -602,8 +601,8 @@ export function TroubleshootingDecisionTree({ locale }: { locale: DocsLocale }) 
       label: t("Pembayaran tunai ditolak", "Cash payment rejected"),
       causeTitle: t("Penyebab umum", "Likely cause"),
       cause: t(
-        "Shift kasir belum terbuka, atau tagihan belum final — sistem menolak uang tunai sebelum kedua hal itu siap.",
-        "The cashier shift isn't open yet, or the bill isn't finalized — the system refuses cash until both are ready.",
+        "Shift kasir belum dibuka atau tagihan belum final, jadi sistem menolak pembayaran tunai.",
+        "The cashier shift isn't open yet or the bill isn't finalized, so the system rejects cash payment.",
       ),
       checkTitle: t("Periksa", "Check"),
       check: t(
@@ -627,8 +626,8 @@ export function TroubleshootingDecisionTree({ locale }: { locale: DocsLocale }) 
       ),
       checkTitle: t("Periksa", "Check"),
       check: t(
-        "Lihat badge status di header POS dan panel Kontrol Pesanan Outlet — apakah pesanan sedang “Tutup”?",
-        "Look at the status badge in the POS header and the Outlet Order Controls panel — is ordering “Closed”?",
+        "Lihat badge status di header POS dan panel Kontrol Pesanan Outlet, lalu pastikan status pesanan tidak sedang “Tutup”.",
+        "Check the status badge in the POS header and Outlet Order Controls to confirm ordering isn't “Closed”.",
       ),
       fixTitle: t("Atasi", "Fix"),
       fix: t(

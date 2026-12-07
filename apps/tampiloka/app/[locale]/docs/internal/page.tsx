@@ -3,7 +3,7 @@ import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ArrowRight, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import { getTrackMeta, getTrackPages } from "@/lib/docs/manifest";
@@ -76,7 +76,6 @@ export default async function InternalDocsHubPage({ params }: InternalHubProps) 
             <span className="docs-track-card__meta inline-flex items-center gap-2">
               <Clock size={13} aria-hidden="true" />
               {page.readingTimeMinutes} {copy.minutesUnit}
-              <ArrowRight size={13} aria-hidden="true" />
             </span>
           </Link>
         ))}

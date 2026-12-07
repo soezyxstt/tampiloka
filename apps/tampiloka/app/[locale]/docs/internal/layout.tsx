@@ -24,7 +24,7 @@ interface InternalDocsLayoutProps {
 /**
  * Auth gate for /docs/internal/*. The session is verified server-side on
  * every request (force-dynamic). Without a verified, allowlisted admin
- * session the gated pages are NOT rendered at all — only the branded
+ * session the gated pages are NOT rendered at all; only the branded
  * access card is shown.
  */
 export default async function InternalDocsLayout({ children, params }: InternalDocsLayoutProps) {
@@ -48,7 +48,7 @@ export default async function InternalDocsLayout({ children, params }: InternalD
         <ShieldCheck aria-hidden="true" />
         <p>
           <strong>{copy.internalModeActive}</strong>
-          {email ? <> · {email}</> : null} — {copy.internalModeBody}
+          {email ? <> · {email}</> : null}. {copy.internalModeBody}
         </p>
       </div>
       {children}

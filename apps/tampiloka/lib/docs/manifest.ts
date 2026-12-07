@@ -23,7 +23,7 @@ export type {
 } from "./types";
 
 /**
- * Documentation manifest — the single source of truth for tracks and pages.
+ * Documentation manifest: the single source of truth for tracks and pages.
  *
  * Exactly 4 tracks and 23 pages:
  * - `getting-started`  (public, 3 pages, audience `all`)
@@ -32,7 +32,7 @@ export type {
  * - `internal`         (internal, 8 pages, audience `internal`)
  *
  * Every `href` is `/docs/${track}/${slug}` (internal: `/docs/internal/${slug}`).
- * Content authors: keep this order — the sidebar, prev/next navigation, and
+ * Content authors: keep this order. The sidebar, prev/next navigation, and
  * search all derive their ordering from these arrays.
  */
 
@@ -43,8 +43,8 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
     audience: "all",
     icon: "rocket",
     badge: {
-      id: "Mulai di sini",
-      en: "Start here",
+      id: "Untuk semua peran",
+      en: "For every role",
     },
     title: {
       id: "Mulai & Gambaran Produk",
@@ -52,11 +52,11 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
     },
     shortTitle: {
       id: "Mulai",
-      en: "Start",
+      en: "Getting Started",
     },
     description: {
-      id: "Gambaran ekosistem Tampiloka, arsitektur multi-tenant, dan cara memilih panduan sesuai peran Anda.",
-      en: "An overview of the Tampiloka ecosystem, multi-tenant architecture, and how to pick the guide that matches your role.",
+      id: "Gambaran produk Tampiloka: cara kerja platform untuk banyak outlet yang datanya terpisah, dan panduan memilih bacaan sesuai peran Anda.",
+      en: "How Tampiloka works as one platform for many outlets, and how to choose the guide for your role.",
     },
   },
   {
@@ -65,20 +65,20 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
     audience: "owner-manager",
     icon: "building-2",
     badge: {
-      id: "Untuk Owner & Manager",
-      en: "For Owners & Managers",
+      id: "Untuk pemilik & manajer",
+      en: "For owners & managers",
     },
     title: {
-      id: "Panduan Owner & Manager",
-      en: "Owner & Manager Guide",
+      id: "Panduan Pemilik & Manajer",
+      en: "Guide for Owners & Managers",
     },
     shortTitle: {
-      id: "Owner & Manager",
+      id: "Pemilik & Manajer",
       en: "Owners & Managers",
     },
     description: {
-      id: "Aktivasi akun, kendali outlet, menu dan stok, tim dan peran, serta laporan shift untuk pemilik dan manager.",
-      en: "Account activation, outlet controls, menu and stock, team and roles, and shift reporting for owners and managers.",
+      id: "Panduan pemilik dan manajer untuk aktivasi akun, pengaturan outlet, menu dan stok, tim dan peran, serta laporan shift.",
+      en: "For owners and managers: account activation, outlet settings, menu and stock, team roles, and shift reports.",
     },
   },
   {
@@ -87,20 +87,20 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
     audience: "cashier-kitchen",
     icon: "store",
     badge: {
-      id: "Untuk Kasir & Dapur",
-      en: "For Cashiers & Kitchen",
+      id: "Untuk kasir & dapur",
+      en: "For cashiers & kitchen staff",
     },
     title: {
       id: "Panduan Kasir & Dapur",
-      en: "Cashier & Kitchen Guide",
+      en: "Guide for Cashiers & Kitchen Staff",
     },
     shortTitle: {
       id: "Kasir & Dapur",
       en: "Cashiers & Kitchen",
     },
     description: {
-      id: "Pasang aplikasi, buka shift, alur dapur dan status pesanan, pembayaran, tutup shift, hingga troubleshooting harian.",
-      en: "Install the apps, open a shift, kitchen workflow and order statuses, payments, close shift, and daily troubleshooting.",
+      id: "Panduan kasir dan tim dapur untuk memasang aplikasi, membuka dan menutup shift, menangani pesanan dan pembayaran, dan memeriksa masalah harian di POS.",
+      en: "For cashiers and kitchen teams: install the app, open and close shifts, handle orders and payments, and check daily POS problems.",
     },
   },
   {
@@ -121,14 +121,14 @@ export const DOCS_TRACKS: DocsTrackMeta[] = [
       en: "Internal",
     },
     description: {
-      id: "Arsitektur internal, onboarding klien, referensi CLI, manajemen secret, provisioning operator, rilis, dan runbook operasional tim Tampiloka.",
-      en: "Internal architecture, client onboarding, CLI reference, secrets management, operator provisioning, releases, and the Tampiloka team operations runbook.",
+      id: "Dokumentasi operasional untuk tim Tampiloka: arsitektur, onboarding klien, CLI, secret, provisioning operator, rilis, dan runbook.",
+      en: "Operations documentation for the Tampiloka team: architecture, client onboarding, CLI, secrets, operator provisioning, releases, and runbooks.",
     },
   },
 ];
 
 export const DOCS_PAGES: DocsPageMeta[] = [
-  // ── Track: getting-started (public, audience: all) ──────────────────────
+  // -- Track: getting-started (public, audience: all) --
   {
     track: "getting-started",
     slug: "product-overview",
@@ -137,16 +137,16 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     audience: "all",
     badges: [{ label: { id: "Klien", en: "Client" }, variant: "client" }],
     title: {
-      id: "Gambaran Produk & Ekosistem",
-      en: "Product Overview & Ecosystem",
+      id: "Gambaran Produk Tampiloka",
+      en: "Tampiloka Product Overview",
     },
     shortTitle: {
       id: "Gambaran Produk",
       en: "Product Overview",
     },
     summary: {
-      id: "Mengenal ekosistem Tampiloka — katalog publik, POS kasir dan dapur, serta aplikasi Android dan desktop yang terhubung ke satu platform.",
-      en: "Meet the Tampiloka ecosystem — the public catalog, cashier and kitchen POS, and the Android and desktop apps connected to one platform.",
+      id: "Katalog publik, POS kasir dan dapur, serta aplikasi Android dan desktop Tampiloka dalam satu platform.",
+      en: "The public catalog, cashier and kitchen POS, and the Android and desktop apps, all on one Tampiloka platform.",
     },
     keywords: {
       id: ["gambaran produk", "ekosistem", "tampiloka", "pos", "katalog publik"],
@@ -162,16 +162,16 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     audience: "all",
     badges: [{ label: { id: "Klien", en: "Client" }, variant: "client" }],
     title: {
-      id: "Arsitektur Multi-Tenant & 4 Domain",
-      en: "Multi-Tenant Architecture & 4 Domains",
+      id: "Arsitektur Multi-Tenant & Empat Domain",
+      en: "Multi-Tenant Architecture & Four Domains",
     },
     shortTitle: {
       id: "Arsitektur & Domain",
       en: "Architecture & Domains",
     },
     summary: {
-      id: "Bagaimana satu platform melayani banyak outlet secara terisolasi, dan empat domain utama yang membagi tanggung jawab sistem.",
-      en: "How one platform serves many outlets in isolation, and the four core domains that divide the system's responsibilities.",
+      id: "Satu platform Tampiloka untuk banyak outlet dengan data yang terpisah, dibagi ke dalam empat domain utama.",
+      en: "One Tampiloka platform serves many outlets with separate data, organized into four main domains.",
     },
     keywords: {
       id: ["multi-tenant", "arsitektur", "isolasi tenant", "domain"],
@@ -187,16 +187,16 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     audience: "all",
     badges: [{ label: { id: "Klien", en: "Client" }, variant: "client" }],
     title: {
-      id: "Pilih Peran & Panduan Anda",
-      en: "Choose Your Role & Guide",
+      id: "Pilih Panduan Sesuai Peran Anda",
+      en: "Choose the Guide for Your Role",
     },
     shortTitle: {
       id: "Pilih Peran Anda",
       en: "Choose Your Role",
     },
     summary: {
-      id: "Pemilik, manager, kasir, atau dapur — temukan panduan yang sesuai peran Anda dan urutan bacaan yang disarankan.",
-      en: "Owner, manager, cashier, or kitchen — find the guide that matches your role and the recommended reading order.",
+      id: "Panduan untuk pemilik, manajer, kasir, dan tim dapur, beserta urutan baca yang disarankan untuk tiap peran.",
+      en: "Guides for owners, managers, cashiers, and kitchen teams, with a suggested reading order for each role.",
     },
     keywords: {
       id: ["peran", "owner", "manager", "kasir", "dapur", "panduan"],
@@ -205,7 +205,7 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     readingTimeMinutes: 4,
   },
 
-  // ── Track: owner-manager (public, audience: owner-manager) ─────────────
+  // -- Track: owner-manager (public, audience: owner-manager) --
   {
     track: "owner-manager",
     slug: "account-activation",
@@ -222,8 +222,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Account Activation",
     },
     summary: {
-      id: "Cara akun owner dan anggota tim diaktifkan melalui undangan, dan apa yang harus dilakukan penerima undangan pertama kali.",
-      en: "How owner and team-member accounts are activated through invitations, and what invite recipients do on first sign-in.",
+      id: "Cara pemilik dan anggota tim mengaktifkan akun lewat undangan, dan langkah pertama setelah undangan diterima.",
+      en: "How owners and team members activate their accounts by invitation, and what to do first after you accept an invitation.",
     },
     keywords: {
       id: ["aktivasi akun", "undangan", "invitation", "owner", "tim"],
@@ -239,16 +239,16 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     audience: "owner-manager",
     badges: [{ label: { id: "Klien", en: "Client" }, variant: "client" }],
     title: {
-      id: "Kelola Outlet, Toggle Pesanan & Kebijakan",
-      en: "Outlet Controls, Ordering Toggle & Policies",
+      id: "Kelola Outlet, Pesanan Online & Kebijakan",
+      en: "Manage Outlets, Online Ordering & Policies",
     },
     shortTitle: {
       id: "Kendali Outlet",
       en: "Outlet Controls",
     },
     summary: {
-      id: "Mengatur profil outlet, menyalakan atau mematikan pesanan online, serta kebijakan operasional yang membaca sistem POS.",
-      en: "Manage the outlet profile, turn online ordering on or off, and set the operational policies the POS reads.",
+      id: "Profil outlet, tombol pesanan online, dan kebijakan operasional yang dipakai POS ketika memproses pesanan.",
+      en: "The outlet profile, the online ordering switch, and the operational policies POS uses when it processes orders.",
     },
     keywords: {
       id: ["outlet", "toggle pesanan", "kebijakan", "ordering"],
@@ -275,8 +275,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Menu, Photos & Stock",
     },
     summary: {
-      id: "Menyusun menu, mengunggah foto produk, dan mengelola stok agar katalog publik dan POS selalu sinkron.",
-      en: "Build the menu, upload product photos, and manage stock so the public catalog and POS stay in sync.",
+      id: "Cara menyusun menu, mengunggah foto produk, dan mengelola stok agar katalog publik dan POS tetap sama.",
+      en: "How to build the menu, upload product photos, and manage stock so the public catalog and POS stay in sync.",
     },
     keywords: {
       id: ["menu", "foto produk", "stok", "media", "upload"],
@@ -303,8 +303,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Team & Roles",
     },
     summary: {
-      id: "Mengundang anggota tim dan memahami matriks akses: siapa yang boleh melihat dan melakukan apa di setiap peran.",
-      en: "Invite team members and understand the access matrix: who may view and do what in each role.",
+      id: "Cara mengundang anggota tim dan membaca matriks akses tiap peran: siapa boleh melihat apa dan melakukan apa.",
+      en: "How to invite team members and read the access matrix for each role: who can view what, and who can do what.",
     },
     keywords: {
       id: ["tim", "peran", "matriks akses", "rbac", "izin"],
@@ -331,8 +331,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Shift Reports",
     },
     summary: {
-      id: "Membaca rekap shift dan laporan harian: penjualan, pembayaran, pembatalan, dan selisih kas dari perspektif owner.",
-      en: "Read shift summaries and daily reports: sales, payments, cancellations, and cash differences from the owner's view.",
+      id: "Rekap shift dan laporan harian untuk pemilik: penjualan, pembayaran, pembatalan, dan selisih kas.",
+      en: "Shift summaries and daily reports for owners: sales, payments, cancellations, and cash differences.",
     },
     keywords: {
       id: ["laporan", "rekap shift", "penjualan", "kas"],
@@ -341,7 +341,7 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     readingTimeMinutes: 6,
   },
 
-  // ── Track: cashier-kitchen (public, audience: cashier-kitchen) ──────────
+  // -- Track: cashier-kitchen (public, audience: cashier-kitchen) --
   {
     track: "cashier-kitchen",
     slug: "install-and-sign-in",
@@ -358,8 +358,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Install & Sign In",
     },
     summary: {
-      id: "Tiga jalur pemasangan POS — web, APK Android, dan aplikasi desktop — serta langkah masuk pertama yang benar.",
-      en: "The three POS install paths — web, Android APK, and desktop app — and the correct first sign-in steps.",
+      id: "Tiga cara memasang POS (web, APK Android, dan desktop), dan langkah masuk pertama untuk tiap cara.",
+      en: "Three ways to install POS (web, Android APK, and desktop), and the first sign-in steps for each one.",
     },
     keywords: {
       id: ["install", "pasang", "apk", "desktop", "masuk", "login"],
@@ -383,8 +383,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Open Shift & Cashier",
     },
     summary: {
-      id: "Membuka shift dengan saldo awal kas, lalu menjalankan transaksi kasir sehari-hari di mode POS.",
-      en: "Open a shift with the starting cash float, then run everyday cashier transactions in POS mode.",
+      id: "Buka shift dengan saldo awal kas, lalu catat transaksi kasir harian di POS.",
+      en: "Open a shift with starting cash, then record everyday cashier transactions in POS.",
     },
     keywords: {
       id: ["buka shift", "kasir", "transaksi", "saldo awal"],
@@ -408,8 +408,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Kitchen Workflow",
     },
     summary: {
-      id: "Memahami status pesanan dari masuk hingga selesai dan cara layar dapur memandu antrian kerja tim.",
-      en: "Understand order statuses from incoming to completed and how the kitchen screen guides the team's work queue.",
+      id: "Status pesanan dari masuk sampai selesai, dan cara layar dapur menyusun antrian kerja tim dapur.",
+      en: "Order statuses from incoming to completed, and how the kitchen screen organizes the work queue for the kitchen team.",
     },
     keywords: {
       id: ["dapur", "kitchen", "status pesanan", "alur pesanan"],
@@ -433,8 +433,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Incoming Orders",
     },
     summary: {
-      id: "Menanggapi pesanan online yang masuk — kapan menerima, kapan menolak, dan dampaknya ke pelanggan dan stok.",
-      en: "Respond to incoming online orders — when to accept, when to reject, and the impact on customers and stock.",
+      id: "Pesanan online yang masuk: kapan pesanan diterima, kapan ditolak, dan pengaruhnya ke pelanggan dan stok.",
+      en: "Incoming online orders: when to accept or reject one, and how your choice affects customers and stock.",
     },
     keywords: {
       id: ["pesanan masuk", "terima", "tolak", "incoming orders"],
@@ -458,8 +458,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Bills & Payments",
     },
     summary: {
-      id: "Mencetak tagihan, menerima pembayaran tunai dan non-tunai, serta menangani pembatalan dengan aman.",
-      en: "Print bills, take cash and cashless payments, and handle cancellations safely.",
+      id: "Cetak tagihan, terima pembayaran tunai dan non-tunai, dan tangani pembatalan sesuai prosedurnya.",
+      en: "Print bills, accept cash and cashless payments, and follow the procedure for cancellations.",
     },
     keywords: {
       id: ["tagihan", "pembayaran", "pembatalan", "bill", "payment"],
@@ -483,8 +483,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Close Shift",
     },
     summary: {
-      id: "Menutup shift, menghitung kas fisik, dan merekonsiliasi selisih sebelum menyerahkan laporan ke owner.",
-      en: "Close the shift, count physical cash, and reconcile any difference before handing the report to the owner.",
+      id: "Tutup shift, hitung kas fisik, periksa selisihnya, lalu serahkan laporan ke pemilik.",
+      en: "Close the shift, count the physical cash, check the difference, and hand the report to the owner.",
     },
     keywords: {
       id: ["tutup shift", "rekonsiliasi", "kas", "selisih"],
@@ -511,8 +511,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Daily Troubleshooting",
     },
     summary: {
-      id: "Pohon keputusan untuk masalah operasional harian: tidak bisa masuk, pesanan macet, printer, dan jaringan.",
-      en: "A decision tree for daily operational problems: sign-in issues, stuck orders, printers, and network.",
+      id: "Langkah memeriksa masalah harian: gagal masuk, pesanan macet, printer bermasalah, dan jaringan putus.",
+      en: "Steps for daily problems: failed sign-ins, stuck orders, printer trouble, and network outages.",
     },
     keywords: {
       id: ["troubleshooting", "masalah", "operasional harian", "printer", "jaringan"],
@@ -521,7 +521,7 @@ export const DOCS_PAGES: DocsPageMeta[] = [
     readingTimeMinutes: 8,
   },
 
-  // ── Track: internal (isInternal: true) ──────────────────────────────────
+  // -- Track: internal (isInternal: true) --
   {
     track: "internal",
     slug: "architecture-and-domains",
@@ -538,8 +538,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Internal Architecture",
     },
     summary: {
-      id: "Peta domain internal tim Tampiloka: batas modul, kepemilikan kode, dan bagaimana tenant diisolasi di tingkat data.",
-      en: "The Tampiloka team's internal domain map: module boundaries, code ownership, and how tenants are isolated at the data layer.",
+      id: "Peta domain untuk tim Tampiloka: batas modul, pemilik kode tiap domain, dan cara data tenant dipisahkan.",
+      en: "The domain map for the Tampiloka team: module boundaries, code owners, and how tenant data stays separate.",
     },
     keywords: {
       id: ["arsitektur internal", "peta domain", "multi-tenant", "isolasi"],
@@ -563,8 +563,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Client Onboarding",
     },
     summary: {
-      id: "Pipeline onboarding klien baru dari hari pertama: pembuatan tenant, akun owner, outlet perdana, hingga serah terima akses.",
-      en: "The new-client onboarding pipeline from day one: tenant creation, owner account, first outlet, and access handover.",
+      id: "Langkah onboarding klien baru: buat tenant dan akun pemilik, siapkan outlet pertama, lalu serahkan aksesnya.",
+      en: "Onboard a new client step by step: create the tenant and owner account, set up the first outlet, and hand over access.",
     },
     keywords: {
       id: ["onboarding", "klien baru", "tenant", "provisioning"],
@@ -588,8 +588,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "`tampiloka` CLI",
     },
     summary: {
-      id: "Referensi perintah CLI tampiloka untuk operator internal: sintaks, flag, contoh aman, dan perintah yang dilarang.",
-      en: "Reference for the internal tampiloka CLI: syntax, flags, safe examples, and prohibited commands.",
+      id: "Perintah `tampiloka` untuk operator internal: sintaks, flag, contoh yang aman dipakai, dan perintah yang tidak boleh dijalankan.",
+      en: "The `tampiloka` CLI for internal operators: syntax, flags, safe examples, and commands you must not run.",
     },
     keywords: {
       id: ["cli", "tampiloka cli", "perintah", "operator"],
@@ -616,8 +616,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Infisical & GitHub Sync",
     },
     summary: {
-      id: "Struktur folder Infisical, rotasi secret, dan sinkronisasi ke GitHub Actions — tanpa pernah menaruh nilai secret di repo.",
-      en: "Infisical folder structure, secret rotation, and sync to GitHub Actions — without ever putting secret values in the repo.",
+      id: "Struktur folder Infisical, rotasi secret, dan sinkronisasi ke GitHub Actions, tanpa menyimpan nilai secret di repo.",
+      en: "Infisical folder structure, secret rotation, and sync to GitHub Actions, without storing secret values in the repo.",
     },
     keywords: {
       id: ["infisical", "secret", "github sync", "rotasi"],
@@ -644,8 +644,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Operator Provisioning",
     },
     summary: {
-      id: "Prosedur provision:admin untuk membuat akun operator internal dengan aman, termasuk verifikasi dan audit trail.",
-      en: "The provision:admin procedure for safely creating internal operator accounts, including verification and audit trail.",
+      id: "Cara memakai `provision:admin` untuk membuat akun operator internal, lengkap dengan verifikasi dan catatan audit.",
+      en: "How to use `provision:admin` to create an internal operator account, with verification and an audit trail.",
     },
     keywords: {
       id: ["provisioning", "operator", "provision:admin", "admin"],
@@ -669,8 +669,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Native Releases",
     },
     summary: {
-      id: "Alur rilis aplikasi native direct-distribution: build, penandatanganan, distribusi langsung, dan verifikasi update.",
-      en: "The native direct-distribution release flow: build, signing, direct distribution, and update verification.",
+      id: "Rilis aplikasi native di luar toko aplikasi: build, penandatanganan, distribusi langsung, dan pemeriksaan update.",
+      en: "Release native apps outside an app store: build, signing, direct distribution, and update checks.",
     },
     keywords: {
       id: ["rilis", "native", "direct distribution", "apk", "desktop"],
@@ -697,8 +697,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Runbook & Incidents",
     },
     summary: {
-      id: "Runbook operasional tim: pemeriksaan harian, backup Turso, dan pohon keputusan saat insiden terjadi.",
-      en: "The team's operations runbook: daily checks, Turso backups, and the decision tree when an incident occurs.",
+      id: "Runbook tim untuk pemeriksaan harian, backup Turso, dan langkah yang diambil saat insiden terjadi.",
+      en: "The team runbook for daily checks and Turso backups, and what to do when an incident occurs.",
     },
     keywords: {
       id: ["runbook", "operasional", "backup turso", "insiden"],
@@ -725,8 +725,8 @@ export const DOCS_PAGES: DocsPageMeta[] = [
       en: "Role & Command Matrix",
     },
     summary: {
-      id: "Lampiran: matriks lengkap peran terhadap perintah dan kemampuan, sebagai referensi otorisasi internal.",
-      en: "Appendix: the complete matrix of roles against commands and capabilities, as an internal authorization reference.",
+      id: "Matriks peran terhadap perintah dan kemampuan, untuk referensi otorisasi internal.",
+      en: "Which commands and capabilities each role can use, as an internal authorization reference.",
     },
     keywords: {
       id: ["lampiran", "matriks peran", "matriks perintah", "rbac"],
@@ -740,7 +740,7 @@ export const DOCS_PAGES: DocsPageMeta[] = [
  * Track metadata by id.
  *
  * `DocsTrackId` is a closed union and the manifest is complete, so a miss is
- * a programming error (e.g. unchecked runtime input) — this throws rather
+ * a programming error (e.g. unchecked runtime input). This throws rather
  * than returning `undefined` so callers with typed ids stay ergonomic.
  */
 export function getTrackMeta(track: DocsTrackId): DocsTrackMeta {
@@ -764,7 +764,7 @@ export function getTrackPages(track: DocsTrackId): DocsPageMeta[] {
   return DOCS_PAGES.filter((p) => p.track === track);
 }
 
-/** Every public page — strictly excludes `isInternal === true` pages. */
+/** Every public page. Strictly excludes `isInternal === true` pages. */
 export function getPublicPages(): DocsPageMeta[] {
   return DOCS_PAGES.filter((p) => !p.isInternal);
 }
@@ -773,7 +773,7 @@ export function getPublicPages(): DocsPageMeta[] {
  * Previous/next page within a track, in manifest order.
  *
  * Leak guard: when `includeInternal` is `false`, internal pages are removed
- * from the candidate pool *before* neighbours are computed — so a public
+ * from the candidate pool *before* neighbours are computed, so a public
  * reader can never receive an internal page as `prev`/`next`, and asking for
  * neighbours of an internal page as a public user yields
  * `{ prev: undefined, next: undefined }`. Pass `includeInternal: true` only

@@ -1,7 +1,7 @@
 import type { DocsLocale, DocsPageContent } from "../types";
 
 /**
- * Track 2 — Owner & Manager (5 pages, `id` canonical + `en` mirror).
+ * Track 2: Owner & Manager (5 pages, `id` canonical + `en` mirror).
  * Slugs, titles, summaries, and reading times track `../manifest.ts` exactly.
  */
 export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageContent>> = {
@@ -30,7 +30,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               visualId: "system-architecture",
               title: "Identity sebagai pintu aktivasi",
               caption:
-                "Undangan, verifikasi email, dan reset kata sandi hidup di auth.tampiloka.site; Portal hanya memakai hasilnya untuk menampilkan workspace Anda.",
+                "Undangan, verifikasi email, dan reset kata sandi tersedia di auth.tampiloka.site. Portal hanya memakai hasilnya untuk menampilkan workspace Anda.",
             },
             {
               type: "steps",
@@ -39,7 +39,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Terima undangan lewat email",
                   description:
-                    "Email undangan berisi peran yang ditetapkan untuk Anda di outlet ini. Simpan email ini — tautan verifikasinya hanya untuk aktivasi pertama.",
+                    "Email undangan berisi peran yang ditetapkan untuk Anda di outlet ini. Simpan email ini. Tautan verifikasinya hanya untuk aktivasi pertama.",
                 },
                 {
                   title: "Verifikasi email di Identity",
@@ -64,18 +64,18 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         },
         {
           id: "batas-portal",
-          heading: "Batas Portal yang Perlu Anda Tahu",
+          heading: "Batas Portal Saat Ini",
           blocks: [
             {
               type: "paragraph",
-              text: "Saat ini Portal adalah pemilih workspace baca-saja dan belum memiliki formulir buat staf sendiri. Jangan mencari tombol buat atau undang staf di dalam Portal — alur itu memang belum tersedia di sana.",
+              text: "Saat ini Portal adalah pemilih workspace baca-saja dan belum memiliki formulir buat staf sendiri. Jangan mencari tombol buat atau undang staf di dalam Portal. Alur buat dan undang staf memang belum tersedia di sana.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "Peran ditetapkan saat undangan dibuat",
               caption:
-                "Pemilik, Manajer, Kasir, dan Dapur menerima peran sejak undangan dibuat oleh dukungan onboarding — Portal hanya menampilkan peran itu saat Anda masuk.",
+                "Pemilik, Manajer, Kasir, dan Dapur menerima peran sejak undangan dibuat oleh dukungan onboarding. Portal hanya menampilkan peran itu saat Anda masuk.",
             },
             {
               type: "callout",
@@ -120,7 +120,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Lupa kata sandi? Selalu lewat Identity",
-              body: "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Halaman /auth/sign-in di tampiloka.site adalah pintu masuk publik yang mengarah ke Identity — bukan tempat reset kata sandi.",
+              body: "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Halaman /auth/sign-in di tampiloka.site adalah pintu masuk publik yang mengarah ke Identity. Halaman masuk itu bukan tempat reset kata sandi.",
             },
           ],
         },
@@ -196,13 +196,13 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Pilih Tutup Pesanan pada Kontrol Pesanan Outlet",
                   description:
-                    "Saklar berubah ke keadaan tertutup. Pelanggan baru tidak dapat mengirim pesanan lagi.",
+                    "Saklar pesanan berubah ke posisi tertutup. Pelanggan baru tidak dapat mengirim pesanan lagi.",
                   badge: "owner / admin / manager",
                 },
                 {
                   title: "Pastikan pesanan yang sudah masuk tetap ditangani",
                   description:
-                    "Penutupan menghentikan pesanan baru; permintaan yang sudah masuk tetap menjadi tanggungan tim di tab Pesanan dan Dapur.",
+                    "Penutupan menghentikan pesanan baru. Pesanan yang sudah masuk tetap menjadi tanggungan tim di tab Pesanan dan Dapur.",
                 },
                 {
                   title: "Pilih Buka Pesanan saat siap menerima lagi",
@@ -216,7 +216,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "Beri tahu tim sebelum menutup pesanan",
-              body: "Penutupan pesanan bersifat langsung dan terlihat pelanggan. Sampaikan ke kasir dan dapur lebih dulu agar tidak terkejut oleh berhenti-nya pesanan baru — terutama saat jam makan siang penuh dan antrean dapur panjang.",
+              body: "Penutupan pesanan langsung berlaku dan terlihat pelanggan. Sampaikan penutupan kepada kasir dan dapur lebih dulu. Pesanan baru yang berhenti tiba-tiba dapat mengejutkan tim, terutama saat jam makan siang penuh dan antrean dapur panjang.",
             },
           ],
         },
@@ -226,7 +226,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Profil outlet memiliki teks jam operasional, misalnya 07:00 - 22:00 WIB. Teks ini hanya membantu pelanggan membaca jam layanan — sistem tidak pernah membuka atau menutup pesanan berdasarkan teks tersebut.",
+              text: "Profil outlet memiliki teks jam operasional, misalnya 07:00 - 22:00 WIB. Teks jam operasional hanya membantu pelanggan membaca jam layanan. Sistem tidak pernah membuka atau menutup pesanan berdasarkan teks jam operasional.",
             },
             {
               type: "comparison",
@@ -254,7 +254,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Jangan andalkan jam teks untuk menghentikan pesanan",
-              body: "Jika dapur kewalahan pukul 20:00 — sebelum jam teks berakhir — gunakan Tutup Pesanan. Sebaliknya, mengubah teks jam lebih awal tidak akan menghentikan pesanan yang sudah masuk ke sistem.",
+              body: "Jika dapur kewalahan pukul 20:00, sebelum jam teks berakhir, gunakan Tutup Pesanan. Mengubah teks jam lebih awal juga tidak akan menghentikan pesanan yang sudah masuk ke sistem.",
             },
           ],
         },
@@ -276,7 +276,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   label: "Teks jam operasional masih akurat",
-                  detail: "Perbarui lewat dukungan onboarding bila jam layanan berubah — sebagai informasi, bukan saklar.",
+                  detail: "Perbarui lewat dukungan onboarding bila jam layanan berubah. Teks jam operasional hanya informasi, bukan saklar.",
                 },
               ],
             },
@@ -301,14 +301,14 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Di Portal produksi, tab Menu adalah permukaan ketersediaan harian. Owner, admin, dan manager menandai menu yang habis dan membukanya kembali — perubahan ini langsung terbaca pelanggan di QR menu.",
+              text: "Di Portal produksi, tab Menu adalah halaman ketersediaan harian. Owner, admin, dan manager menandai menu yang habis dan membukanya kembali. Perubahan ini langsung terlihat pelanggan di QR menu.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-menu",
               title: "Tab Menu di Portal produksi",
               caption:
-                "Aksi produksi adalah Tandai habis dan Buka penjualan untuk owner/admin/manager. Pembuatan katalog ada di Demo/Starter — lihat callout demo di bawah.",
+                "Aksi produksi adalah Tandai habis dan Buka penjualan untuk owner/admin/manager. Pembuatan katalog ada di Demo/Starter. Lihat callout demo di bawah.",
             },
             {
               type: "steps",
@@ -322,7 +322,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Pilih Tandai habis pada menu yang stoknya habis",
                   description:
-                    "Menu berhenti tersedia untuk pesanan baru. Pelanggan tidak lagi dapat memesan item tersebut.",
+                    "Menu berhenti tersedia untuk pesanan baru. Pelanggan tidak lagi dapat memesan item yang habis.",
                   badge: "owner / admin / manager",
                 },
                 {
@@ -341,7 +341,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Foto produk disimpan di bucket R2 privat milik outlet itu sendiri dan disajikan lewat URL bertanda tangan. Karena itu foto tidak pernah menjadi tautan publik bebas.",
+              text: "Foto produk disimpan di bucket R2 privat milik outlet itu sendiri dan disajikan lewat URL bertanda tangan. Penyajian lewat URL bertanda tangan menjaga foto tetap tidak menjadi tautan publik bebas.",
             },
             {
               type: "visual",
@@ -365,14 +365,14 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
             {
               type: "callout",
               tone: "tip",
-              title: "Unggah foto yang sudah jelas dan cukup terang",
-              body: "Foto menu yang terang dan dekat membuat pelanggan lebih mudah memilih. Karena foto disimpan privat dan disajikan lewat signed URL, jangan menempelkan tautan foto dari dalam aplikasi ke media sosial sebagai tautan permanen.",
+              title: "Unggah foto yang terang dan dekat",
+              body: "Foto menu yang terang dan dekat membuat pelanggan lebih mudah memilih. Foto disimpan privat dan disajikan lewat signed URL. Jangan menempelkan tautan foto dari dalam aplikasi ke media sosial sebagai tautan permanen.",
             },
           ],
         },
         {
           id: "demo-starter",
-          heading: "Fitur Demo/Starter — Jangan Tertukar",
+          heading: "Fitur Demo/Starter",
           blocks: [
             {
               type: "paragraph",
@@ -384,9 +384,9 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               title: "Pembuatan katalog hanya ada di Demo/Starter",
               body: "Menu baru, import CSV, dan unggah foto katalog tersedia di permukaan Demo/Starter (cafe.tampiloka.site dan /staff/<tenant>/<outlet>). Di Portal produksi, tab Menu berfokus pada Tandai habis / Buka penjualan oleh owner, admin, dan manager.",
               items: [
-                "Menu baru — hanya permukaan Demo/Starter.",
-                "Import CSV — hanya permukaan Demo/Starter.",
-                "Unggah foto katalog — lewat alur media Demo/Starter.",
+                "Menu baru: hanya di Demo/Starter.",
+                "Import CSV: hanya di Demo/Starter.",
+                "Unggah foto katalog: lewat alur media Demo/Starter.",
               ],
             },
             {
@@ -395,8 +395,8 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               title: "Pengaturan kebijakan Demo/Starter",
               body: "Pengaturan PREPAY versus PAY_LATER dan preset pajak PB1 10%, PPN 11%, serta Layanan 5% adalah kemampuan Demo/Starter. Jangan menganggap preset ini otomatis tersedia atau aktif di Portal produksi outlet Anda.",
               items: [
-                "PREPAY vs PAY_LATER — pengaturan Demo/Starter.",
-                "Preset pajak: PB1 10%, PPN 11%, Layanan 5% — Demo/Starter.",
+                "PREPAY vs PAY_LATER: pengaturan Demo/Starter.",
+                "Preset pajak: PB1 10%, PPN 11%, Layanan 5% (Demo/Starter).",
                 "Katalog publik dan POS produksi tetap sinkron lewat ketersediaan menu.",
               ],
             },
@@ -408,12 +408,12 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Apa yang ditandai habis di Portal langsung berhenti dapat dipesan pelanggan. Kebiasaan sederhana ini mencegah pesanan untuk item yang sudah tidak tersedia.",
+              text: "Menu yang ditandai habis di Portal langsung berhenti dapat dipesan pelanggan. Langkah ini mencegah pesanan untuk item yang stoknya sudah habis.",
             },
             {
               type: "comparison",
-              leftTitle: "Portal produksi — app.tampiloka.site",
-              rightTitle: "Demo / Starter — cafe.tampiloka.site",
+              leftTitle: "Portal produksi: app.tampiloka.site",
+              rightTitle: "Demo / Starter: cafe.tampiloka.site",
               leftBadge: "Produksi",
               rightBadge: "Demo",
               rows: [
@@ -473,7 +473,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Setiap akun memiliki satu peran dengan tingkat kepercayaan yang jelas. Semakin tinggi peran, semakin luas kendali atas outlet — dan semakin besar pula dampak kesalahan atau penyalahgunaannya.",
+              text: "Setiap akun memiliki satu peran dengan tingkat kepercayaan yang jelas. Semakin tinggi peran, semakin luas kendali atas outlet. Dampak kesalahan atau penyalahgunaan peran itu juga semakin besar.",
             },
             {
               type: "visual",
@@ -504,7 +504,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Matriks di bawah merangkum pemisahan tugas yang paling sering disalahpahami. Prinsipnya sederhana: kendali outlet untuk owner/admin/manager, pekerjaan shift untuk kasir dan dapur.",
+              text: "Matriks di bawah merangkum pemisahan tugas yang paling sering disalahpahami. Kendali outlet berada pada owner/admin/manager. Pekerjaan shift berada pada kasir dan dapur.",
             },
             {
               type: "table",
@@ -523,7 +523,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "security",
               title: "Peran kasir dan dapur setara, bukan bertingkat",
-              body: "Posisi cashier (Kasir) dan kitchen (Dapur) berada pada tingkat yang sama dalam hierarki — keduanya staf operasional senior, hanya berbeda permukaan kerja. Kenaikan ke manager atau admin adalah penetapan baru lewat undangan, bukan tombol naik peran di Portal.",
+              body: "Cashier (Kasir) dan kitchen (Dapur) berada pada tingkat yang sama dalam hierarki. Keduanya staf operasional senior dan hanya berbeda permukaan kerja. Kenaikan ke manager atau admin adalah penetapan baru lewat undangan, bukan tombol naik peran di Portal.",
             },
           ],
         },
@@ -533,7 +533,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Portal saat ini tidak menyediakan formulir buat staf. Penambahan anggota dan penetapan peran dibuat lewat Identity / dukungan onboarding Tampiloka, lalu anggota tersebut memverifikasi email dan masuk pertama kali.",
+              text: "Portal saat ini tidak menyediakan formulir buat staf. Dukungan onboarding Tampiloka membuat undangan dan menetapkan peran lewat Identity. Anggota baru lalu memverifikasi email dan masuk pertama kali.",
             },
             {
               type: "steps",
@@ -547,7 +547,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Hubungi dukungan onboarding Tampiloka",
                   description:
-                    "Dukungan membuat undangan lewat Identity dengan peran tersebut untuk outlet Anda.",
+                    "Dukungan membuat undangan lewat Identity dengan peran yang dipilih untuk outlet Anda.",
                   badge: "Identity / onboarding",
                 },
                 {
@@ -585,7 +585,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   label: "Apakah peran kasir/dapur sudah cukup?",
-                  detail: "Cashier dan kitchen setara — pilih sesuai permukaan kerja harian orang tersebut.",
+                  detail: "Cashier dan kitchen setara. Pilih sesuai permukaan kerja hariannya.",
                 },
                 {
                   label: "Apakah Pembaca cukup?",
@@ -597,7 +597,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "tip",
               title: "Tinjau peran saat tanggung jawab berubah",
-              body: "Peran mengikuti tanggung jawab. Bila kasir dipromosikan menjadi manager, peran barunya ditetapkan lewat undangan baru oleh dukungan onboarding — bukan diubah sendiri dari Portal yang saat ini baca-saja.",
+              body: "Peran mengikuti tanggung jawab. Bila kasir menerima promosi ke peran manager, dukungan onboarding menetapkan peran baru lewat undangan baru. Portal yang baca-saja saat ini tidak menyediakan cara mengubah peran sendiri.",
             },
           ],
         },
@@ -627,7 +627,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               visualId: "pos-anatomy-rekap",
               title: "Anatomi layar rekap shift",
               caption:
-                "Tagihan lunas, total pendapatan diterima, tunai, non-tunai, tagihan terbuka, dan unit dapur aktif — enam angka yang dibaca owner setiap penutupan.",
+                "Tagihan lunas, total pendapatan diterima, tunai, non-tunai, tagihan terbuka, dan unit dapur aktif: enam angka yang dibaca owner setiap penutupan.",
             },
             {
               type: "table",
@@ -635,10 +635,10 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               headers: ["Metrik", "Artinya", "Cara membaca cepat"],
               rows: [
                 ["Tagihan lunas", "Jumlah tagihan yang sudah dibayar lunas", "Bandingkan dengan tagihan terbuka agar tidak ada yang tertukar"],
-                ["Total pendapatan diterima", "Uang yang benar-benar diterima pada shift ini", "Angka utama owner untuk hari tersebut"],
+                ["Total pendapatan diterima", "Uang yang benar-benar diterima pada shift ini", "Angka utama owner untuk hari itu"],
                 ["Tunai", "Bagian pendapatan diterima secara tunai", "Cocokkan dengan kas fisik saat tutup shift"],
                 ["Non-tunai", "Bagian pendapatan diterima non-tunai", "Pelengkap tunai menuju total pendapatan diterima"],
-                ["Tagihan terbuka", "Tagihan yang belum dibayar", "Belum menjadi pendapatan — kejar atau selesaikan besok"],
+                ["Tagihan terbuka", "Tagihan yang belum dibayar", "Belum menjadi pendapatan. Kejar atau selesaikan besok"],
                 ["Unit dapur aktif", "Unit dapur yang masih dikerjakan", "Indikator antrean yang belum selesai"],
               ],
             },
@@ -650,7 +650,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Rekap yang baik dibaca dari uang yang sudah masuk, bukan dari semua tagihan yang pernah dibuat. Urutan berikut membantu Anda tidak tertipu angka setengah jadi.",
+              text: "Rekap yang baik dibaca dari uang yang sudah masuk, bukan dari semua tagihan yang pernah dibuat. Urutan berikut membantu Anda membaca angka yang belum lengkap dengan benar.",
             },
             {
               type: "steps",
@@ -659,7 +659,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Mulai dari Total pendapatan diterima",
                   description:
-                    "Inilah uang shift ini. Pisahkan dalam hati menjadi Tunai dan Non-tunai untuk dicocokkan dengan kas.",
+                    "Total pendapatan diterima adalah uang shift ini. Pisahkan angka itu menjadi Tunai dan Non-tunai untuk dicocokkan dengan kas.",
                 },
                 {
                   title: "Periksa Tagihan terbuka",
@@ -670,7 +670,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Lihat Unit dapur aktif",
                   description:
-                    "Bila masih ada unit aktif saat kasir menutup, dapur belum benar-benar selesai — serahkan dengan jelas ke shift berikutnya.",
+                    "Bila masih ada unit aktif saat kasir menutup, dapur belum benar-benar selesai. Serahkan unit itu dengan jelas ke shift berikutnya.",
                 },
               ],
             },
@@ -678,7 +678,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Tunai + Non-tunai menjelaskan Total pendapatan diterima",
-              body: "Dua komponen pembayaran itu adalah lensa tercepat untuk memeriksa kewajaran rekap. Jika tunai fisik dan angka Tunai berbeda, selidiki selisihnya sebelum menganggap hari selesai — panduan rekonsiliasi lengkap ada di track Kasir & Dapur.",
+              body: "Dua komponen pembayaran itu adalah cara tercepat memeriksa kewajaran rekap. Jika tunai fisik dan angka Tunai berbeda, selidiki selisihnya sebelum menganggap hari selesai. Panduan rekonsiliasi lengkap ada di track Kasir & Dapur.",
             },
           ],
         },
@@ -692,7 +692,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               items: [
                 {
                   label: "Apakah Total pendapatan diterima masuk akal?",
-                  detail: "Bandingkan dengan Tagihan lunas — pendapatan adalah uang yang diterima, bukan janji tagihan.",
+                  detail: "Bandingkan dengan Tagihan lunas. Pendapatan adalah uang yang diterima, bukan janji tagihan.",
                 },
                 {
                   label: "Apakah Tunai cocok dengan kas fisik?",
@@ -725,7 +725,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   topic: "Unit dapur aktif",
-                  left: "— (bukan angka uang, melainkan beban antrean)",
+                  left: "Bukan angka uang, tetapi beban antrean",
                   right: "Pastikan serah terima ke shift berikutnya jelas",
                 },
               ],
@@ -753,14 +753,14 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Accounts are created by invitation, not by an in-Portal signup form. Tampiloka onboarding support creates the invitation with a role, then you (or a team member) verify your email and sign in for the first time.",
+              text: "Accounts are created by invitation, not by an in-Portal signup form. Tampiloka onboarding support creates the invitation with a role. You (or a team member) then verify your email and sign in for the first time.",
             },
             {
               type: "visual",
               visualId: "system-architecture",
               title: "Identity as the activation front door",
               caption:
-                "Invitations, email verification, and password reset live at auth.tampiloka.site; the Portal simply uses the result to show your workspace.",
+                "Invitations, email verification, and password reset are handled at auth.tampiloka.site. The Portal uses the result to show your workspace.",
             },
             {
               type: "steps",
@@ -769,12 +769,12 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Receive the invitation email",
                   description:
-                    "The invitation email states the role assigned to you at this outlet. Keep it — its verification link is only for first activation.",
+                    "The invitation email states the role assigned to you at this outlet. Keep the email. Its verification link is only for first activation.",
                 },
                 {
                   title: "Verify your email in Identity",
                   description:
-                    "Click the verification link. Your account becomes active and you are guided to set up sign-in at auth.tampiloka.site.",
+                    "Click the verification link. Your account becomes active, and you set up sign-in at auth.tampiloka.site.",
                   badge: "auth.tampiloka.site",
                 },
                 {
@@ -794,24 +794,24 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         },
         {
           id: "portal-limits",
-          heading: "Portal Limits You Should Know",
+          heading: "Current Portal Limits",
           blocks: [
             {
               type: "paragraph",
-              text: "For now the Portal is a read-only workspace selector with no self-serve create-staff form. Do not look for a create or invite staff button inside the Portal — that flow simply is not there yet.",
+              text: "For now the Portal is a read-only workspace selector with no self-serve create-staff form. Don't look for a create or invite staff button inside the Portal. The flow is not there yet.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "Roles are set when the invitation is created",
               caption:
-                "Owner, Manager, Cashier, and Kitchen receive their role from the moment onboarding support creates the invitation — the Portal only displays that role at sign-in.",
+                "Owner, Manager, Cashier, and Kitchen receive their role from the moment onboarding support creates the invitation. The Portal only displays the role at sign-in.",
             },
             {
               type: "callout",
               tone: "warning",
               title: "No Create Staff button in the production Portal yet",
-              body: "Staff invitations and role assignments are created via Identity / Tampiloka onboarding support, not from inside the Portal. To add a team member, contact onboarding support with the name, email, and desired role.",
+              body: "Onboarding support creates staff invitations and assigns roles via Identity, not from inside the Portal. To add a team member, contact onboarding support with the name, email, and desired role.",
               items: [
                 "The Portal currently only selects a workspace: Bisnis / Layanan / Outlet.",
                 "Roles cannot be created or changed from inside the Portal.",
@@ -850,7 +850,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Forgot your password? Always via Identity",
-              body: "Use /forgot-password then /reset-password at auth.tampiloka.site. The /auth/sign-in page on tampiloka.site is the public entry that routes to Identity — it is not where passwords are reset.",
+              body: "Use /forgot-password then /reset-password at auth.tampiloka.site. The /auth/sign-in page on tampiloka.site is the public entry that routes to Identity. Passwords are not reset on the sign-in page.",
             },
           ],
         },
@@ -946,7 +946,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "Tell the team before closing ordering",
-              body: "Closing ordering takes effect immediately and is visible to customers. Brief the cashier and kitchen first so the sudden stop in new orders does not surprise them — especially at a packed lunch rush with a long kitchen queue.",
+              body: "Closing ordering takes effect immediately and is visible to customers. Brief the cashier and kitchen first. New orders stopping suddenly can surprise the team, especially at a packed lunch rush with a long kitchen queue.",
             },
           ],
         },
@@ -956,7 +956,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "The outlet profile carries operating-hours text, for example 07:00 - 22:00 WIB. That text only helps customers read your service hours — the system never opens or closes ordering based on it.",
+              text: "The outlet profile carries operating-hours text, for example 07:00 - 22:00 WIB. Operating-hours text only helps customers read your service hours. The system never opens or closes ordering based on text in the profile.",
             },
             {
               type: "comparison",
@@ -984,7 +984,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Do not rely on hours text to stop orders",
-              body: "If the kitchen is overwhelmed at 20:00 — before hours text ends — use Tutup Pesanan. Conversely, editing the hours text earlier will not stop orders already entering the system.",
+              body: "If the kitchen is overwhelmed at 20:00, before hours text ends, use Tutup Pesanan. Editing the hours text earlier will not stop orders that are already entering the system.",
             },
           ],
         },
@@ -1006,7 +1006,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   label: "Hours text is still accurate",
-                  detail: "Update via onboarding support if service hours change — as information, not a switch.",
+                  detail: "Update via onboarding support if service hours change. The text is information, not a switch.",
                 },
               ],
             },
@@ -1031,14 +1031,14 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "In the production Portal, the Menu tab is your daily availability surface. Owner, admin, and manager mark items sold out and reopen them — customers see the change on the QR menu right away.",
+              text: "In the production Portal, the Menu tab controls daily availability. Owner, admin, and manager mark items sold out and reopen them. Customers see the change on the QR menu right away.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-menu",
               title: "The Menu tab in the production Portal",
               caption:
-                "Production actions are Tandai habis and Buka penjualan for owner/admin/manager. Catalog creation lives in Demo/Starter — see the demo callouts below.",
+                "Production actions are Tandai habis and Buka penjualan for owner/admin/manager. Catalog creation is in Demo/Starter. See the demo callouts below.",
             },
             {
               type: "steps",
@@ -1096,13 +1096,13 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "tip",
               title: "Upload clear, well-lit photos",
-              body: "Bright, close-up menu photos help customers choose faster. Because photos are stored privately and served via signed URLs, do not paste an in-app photo link onto social media as a permanent link.",
+              body: "Bright, close-up menu photos help customers choose faster. Photos are stored privately and served via signed URLs. Don't paste an in-app photo link onto social media as a permanent link.",
             },
           ],
         },
         {
           id: "demo-starter-features",
-          heading: "Demo/Starter Features — Do Not Confuse Them",
+          heading: "Demo/Starter Features",
           blocks: [
             {
               type: "paragraph",
@@ -1114,9 +1114,9 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               title: "Catalog creation exists only in Demo/Starter",
               body: "Menu baru (new menu), CSV import, and catalog photo upload are available on the Demo/Starter surface (cafe.tampiloka.site and /staff/<tenant>/<outlet>). In the production Portal, the Menu tab focuses on Tandai habis / Buka penjualan by owner, admin, and manager.",
               items: [
-                "Menu baru (new menu) — Demo/Starter surface only.",
-                "CSV import — Demo/Starter surface only.",
-                "Catalog photo upload — via the Demo/Starter media flow.",
+                "Menu baru (new menu): Demo/Starter surface only.",
+                "CSV import: Demo/Starter surface only.",
+                "Catalog photo upload: via the Demo/Starter media flow.",
               ],
             },
             {
@@ -1125,8 +1125,8 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               title: "Demo/Starter policy settings",
               body: "The PREPAY versus PAY_LATER setting and the tax presets PB1 10%, PPN 11%, and Service 5% are Demo/Starter capabilities. Do not assume these presets are automatically available or active in your outlet's production Portal.",
               items: [
-                "PREPAY vs PAY_LATER — a Demo/Starter setting.",
-                "Tax presets: PB1 10%, PPN 11%, Service 5% — Demo/Starter.",
+                "PREPAY vs PAY_LATER: a Demo/Starter setting.",
+                "Tax presets: PB1 10%, PPN 11%, Service 5% (Demo/Starter).",
                 "The public catalog and production POS stay in sync through menu availability.",
               ],
             },
@@ -1138,12 +1138,12 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Whatever you mark sold out in the Portal immediately stops being orderable by customers. That simple habit prevents orders for items you no longer have.",
+              text: "Whatever you mark sold out in the Portal immediately stops being orderable by customers. The habit prevents orders for items you no longer have.",
             },
             {
               type: "comparison",
-              leftTitle: "Production Portal — app.tampiloka.site",
-              rightTitle: "Demo / Starter — cafe.tampiloka.site",
+              leftTitle: "Production Portal: app.tampiloka.site",
+              rightTitle: "Demo / Starter: cafe.tampiloka.site",
               leftBadge: "Production",
               rightBadge: "Demo",
               rows: [
@@ -1203,7 +1203,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Every account carries one role with a clear level of trust. The higher the role, the wider its control over the outlet — and the larger the impact of a mistake or misuse.",
+              text: "Every account carries one role with a clear level of trust. The higher the role, the wider its control over the outlet. A mistake or misuse at a higher level has a larger impact.",
             },
             {
               type: "visual",
@@ -1234,7 +1234,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "The matrix below summarizes the separation of duties that is most often misunderstood. The principle is simple: outlet controls belong to owner/admin/manager; shift work belongs to cashier and kitchen.",
+              text: "The matrix below summarizes the separation of duties that is most often misunderstood. Outlet controls belong to owner/admin/manager. Shift work belongs to cashier and kitchen.",
             },
             {
               type: "table",
@@ -1253,7 +1253,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "security",
               title: "Cashier and kitchen are peers, not ranks",
-              body: "The cashier (Kasir) and kitchen (Dapur) roles sit at the same level in the hierarchy — both senior operational staff, only with different work surfaces. Promotion to manager or admin is a new assignment via invitation, not a promote button in the Portal.",
+              body: "The cashier (Kasir) and kitchen (Dapur) roles sit at the same level in the hierarchy. Both are senior operational staff, only with different work surfaces. Promotion to manager or admin is a new assignment via invitation, not a promote button in the Portal.",
             },
           ],
         },
@@ -1263,7 +1263,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "The Portal currently offers no create-staff form. Adding members and assigning roles are created via Identity / Tampiloka onboarding support, after which the member verifies their email and signs in for the first time.",
+              text: "The Portal currently offers no create-staff form. Onboarding support creates invitations and assigns roles via Identity. The new member then verifies their email and signs in for the first time.",
             },
             {
               type: "steps",
@@ -1315,7 +1315,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   label: "Would a cashier/kitchen role suffice?",
-                  detail: "Cashier and kitchen are peers — choose by the person's daily work surface.",
+                  detail: "Cashier and kitchen are peers. Choose by the person's daily work surface.",
                 },
                 {
                   label: "Would Viewer be enough?",
@@ -1327,7 +1327,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "tip",
               title: "Review roles when responsibilities change",
-              body: "Roles follow responsibility. If a cashier is promoted to manager, the new role is assigned via a fresh invitation from onboarding support — it is not changed from inside the currently read-only Portal.",
+              body: "Roles follow responsibility. If a cashier is promoted to manager, onboarding support assigns the new role via a fresh invitation. You can't change the role from inside the read-only Portal.",
             },
           ],
         },
@@ -1357,7 +1357,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               visualId: "pos-anatomy-rekap",
               title: "Anatomy of the shift-summary screen",
               caption:
-                "Tagihan lunas (paid bills), total revenue received, cash, cashless, open bills, and active kitchen units — the six numbers an owner reads at every close.",
+                "Tagihan lunas (paid bills), total revenue received, cash, cashless, open bills, and active kitchen units: the six numbers an owner reads at every close.",
             },
             {
               type: "table",
@@ -1368,7 +1368,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 ["Total pendapatan diterima (total received)", "Money actually received this shift", "The owner's headline number for the day"],
                 ["Tunai (cash)", "Share of received revenue paid in cash", "Reconcile with physical cash at shift close"],
                 ["Non-tunai (cashless)", "Share of received revenue paid cashless", "The cash partner toward total received"],
-                ["Tagihan terbuka (open bills)", "Bills not yet paid", "Not revenue yet — chase or finish tomorrow"],
+                ["Tagihan terbuka (open bills)", "Bills not yet paid", "Not revenue yet. Chase it or finish it tomorrow"],
                 ["Unit dapur aktif (active kitchen units)", "Kitchen units still being worked", "A signal of unfinished queue"],
               ],
             },
@@ -1380,7 +1380,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "A good summary is read from money that has actually arrived, not from every bill ever created. This order keeps half-finished numbers from misleading you.",
+              text: "Read a summary from money that has actually arrived, not from every bill ever created. The reading order below keeps half-finished numbers from misleading you.",
             },
             {
               type: "steps",
@@ -1389,7 +1389,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Start with Total pendapatan diterima",
                   description:
-                    "That is this shift's money. Mentally split it into Tunai and Non-tunai to reconcile against cash.",
+                    "Total pendapatan diterima shows the money received this shift. Separate the total into Tunai and Non-tunai to reconcile against cash.",
                 },
                 {
                   title: "Check Tagihan terbuka",
@@ -1400,7 +1400,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 {
                   title: "Look at Unit dapur aktif",
                   description:
-                    "If kitchen units are still active while the cashier closes, the kitchen is not truly done — hand it over clearly to the next shift.",
+                    "If kitchen units are still active while the cashier closes, the kitchen is not truly done. Hand the remaining units over clearly to the next shift.",
                 },
               ],
             },
@@ -1408,7 +1408,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Cash + cashless explains total received",
-              body: "Those two payment components are the fastest lens for sanity-checking a summary. If physical cash and the Tunai figure disagree, investigate the difference before calling the day done — the full reconciliation guide lives in the Cashier & Kitchen track.",
+              body: "The two payment components are the fastest way to sanity-check a summary. If physical cash and the Tunai figure disagree, investigate the difference before you call the day done. The full reconciliation guide is in the Cashier & Kitchen track.",
             },
           ],
         },
@@ -1422,7 +1422,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               items: [
                 {
                   label: "Does Total pendapatan diterima make sense?",
-                  detail: "Compare with Tagihan lunas — revenue is money received, not promised bills.",
+                  detail: "Compare with Tagihan lunas. Revenue is money received, not promised bills.",
                 },
                 {
                   label: "Does Tunai match physical cash?",
@@ -1434,7 +1434,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   label: "Has Unit dapur aktif been handed over?",
-                  detail: "A hanging queue must have a clear next-shift owner.",
+                  detail: "A queue that is still open needs a clear owner on the next shift.",
                 },
               ],
             },
@@ -1455,7 +1455,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                 },
                 {
                   topic: "Unit dapur aktif",
-                  left: "— (not a money figure, but queue load)",
+                  left: "Not a money figure, but queue load",
                   right: "Make the handover to the next shift explicit",
                 },
               ],

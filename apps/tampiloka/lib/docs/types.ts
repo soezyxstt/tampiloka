@@ -35,7 +35,7 @@ export type DocsBadgeVariant =
 /**
  * Every SVG visual component in the visual library.
  * The shell resolves a `DocsBlock` of type `"visual"` (and a page's
- * `leadVisual`) through this union — adding a visual means adding its id
+ * `leadVisual`) through this union; adding a visual means adding its id
  * here first, then the component.
  */
 export type DocsVisualId =
@@ -208,7 +208,7 @@ export interface DocsPageBadge {
 }
 
 /**
- * Locale-independent metadata for one page — the rows of the manifest.
+ * Locale-independent metadata for one page (the rows of the manifest).
  * `title`/`summary`/`keywords` carry both locales; the shell picks by locale.
  */
 export interface DocsPageMeta {

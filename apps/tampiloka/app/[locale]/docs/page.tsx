@@ -3,7 +3,7 @@ import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ArrowRight, Clock, Lock } from "lucide-react";
+import { Clock, Lock } from "lucide-react";
 import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import { DOCS_TRACKS, getTrackPages } from "@/lib/docs/manifest";
@@ -30,11 +30,11 @@ export async function generateMetadata({ params }: DocsLandingProps): Promise<Me
   return createPageMetadata({
     path: "/docs",
     locale,
-    title: locale === "id" ? "Dokumentasi" : "Docs",
+    title: locale === "id" ? "Dokumentasi Tampiloka" : "Tampiloka Documentation",
     description:
       locale === "id"
-        ? "Dokumentasi Tampiloka: mulai & gambaran produk, panduan owner & manager, kasir & dapur, serta referensi internal tim."
-        : "Tampiloka documentation: getting started & product overview, owner & manager guides, cashier & kitchen, and internal team reference.",
+        ? "Panduan menggunakan Tampiloka untuk pemilik, manajer, kasir, dan dapur, dari gambaran produk sampai pekerjaan harian di POS."
+        : "Guides for using Tampiloka as an owner, manager, cashier, or kitchen team member, from the product overview to daily POS work.",
     imageAlt: "Tampiloka",
   });
 }
@@ -60,24 +60,24 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
       <DocsBreadcrumbs items={[{ label: copy.docsHome }]} />
 
       <h1 className="docs__title">
-        {locale === "id" ? "Semua yang perlu Anda tahu, per peran." : "Everything you need, by role."}
+        {locale === "id" ? "Dokumentasi Tampiloka" : "Tampiloka Documentation"}
       </h1>
       <p className="docs__summary">
         {locale === "id"
-          ? "Panduan resmi Tampiloka untuk pemilik, manager, kasir, dan dapur — dari gambaran produk hingga alur operasional harian. Pilih jalur Anda, atau cari panduan dengan ⌘K."
-          : "The official Tampiloka guides for owners, managers, cashiers, and kitchen teams — from product overview to daily operations. Pick your path, or search guides with ⌘K."}
+          ? "Panduan untuk pemilik usaha, manajer, kasir, dan tim dapur, ditambah dokumentasi internal untuk tim Tampiloka."
+          : "Guides for business owners, managers, cashiers, and kitchen teams, plus internal documentation for the Tampiloka team."}
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <DocsSearchTrigger locale={locale} />
         <span className="text-sm text-slate-500">
           {locale === "id"
-            ? "Tekan Ctrl/⌘ + K dari mana saja di halaman dokumentasi."
-            : "Press Ctrl/⌘ + K anywhere on the docs pages."}
+            ? "Tekan Ctrl/⌘ + K untuk mencari panduan dari halaman dokumentasi mana pun."
+            : "Press Ctrl/⌘ + K to search guides from any documentation page."}
         </span>
       </div>
 
-      {/* ── Interactive 4-track role cards ── */}
+      {/* -- Interactive 4-track role cards -- */}
       <div className="docs-tracks" role="list">
         {DOCS_TRACKS.map((track) => {
           const Icon = DOCS_TRACK_ICONS[track.id];
@@ -122,7 +122,6 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
                     {pages.length}{" "}
                     {locale === "id" ? "panduan" : "guides"} · ±{totalMinutes}{" "}
                     {copy.minutesUnit}
-                    <ArrowRight size={13} aria-hidden="true" />
                   </>
                 )}
               </span>
@@ -135,7 +134,7 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
         <div className="docs-internal-banner" role="note" style={{ marginTop: "1.5rem" }}>
           <Lock aria-hidden="true" />
           <p>
-            <strong>{copy.internalLockedTitle} 🔒.</strong> {copy.internalLockedBody}{" "}
+            <strong>{copy.internalLockedTitle}.</strong> {copy.internalLockedBody}{" "}
             <Link
               href={localizeDocsHref("/docs/internal", locale)}
               style={{ fontWeight: 600, textDecoration: "underline" }}
@@ -146,10 +145,10 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
         </div>
       ) : null}
 
-      {/* ── Quick-start visual overview ── */}
+      {/* -- Quick-start visual overview -- */}
       <section id="quick-start" className="docs-section" data-docs-section aria-labelledby="docs-quickstart-heading">
         <h2 id="docs-quickstart-heading" className="docs-section__heading" data-docs-heading>
-          {locale === "id" ? "Gambaran cepat sistem Tampiloka" : "Tampiloka system at a glance"}
+          {locale === "id" ? "Langkah awal sesuai peran Anda" : "First steps for your role"}
         </h2>
         <DocsVisual
           visualId="system-architecture"
@@ -158,8 +157,8 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
         />
         <p className="docs-paragraph">
           {locale === "id"
-            ? "Mulai dari gambaran produk dan arsitektur multi-tenant, lalu ikuti jalur sesuai peran Anda:"
-            : "Start with the product overview and multi-tenant architecture, then follow the path for your role:"}
+            ? "Panduan awal untuk tiap jalur: baca gambaran produk terlebih dahulu, lalu ikuti panduan sesuai peran Anda."
+            : "A starting guide for each path: read the product overview first, then follow the guide for your role."}
         </p>
         <ol className="docs-steps__list" style={{ marginTop: "1rem" }}>
           {quickStartPages.map((page, index) => (

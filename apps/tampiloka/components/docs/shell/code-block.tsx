@@ -42,7 +42,7 @@ export function DocsCodeBlock({
       try {
         document.execCommand("copy");
       } catch {
-        /* Clipboard unavailable — leave the code visible for manual copy. */
+        /* Clipboard unavailable; leave the code visible for manual copy. */
       }
       document.body.removeChild(textarea);
     }

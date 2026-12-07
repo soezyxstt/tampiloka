@@ -15,7 +15,7 @@ import type { DocsLocale } from "./types";
  * point on the box edge; both are placed in empty space next to their box
  * so arrows never cover text.
  *
- * Sources (public pages only — no sign-in, no credentials were entered):
+ * Sources (public pages only; no sign-in, no credentials were entered):
  *  - `portal-signin`    ← https://app.tampiloka.site/
  *  - `customer-menu`    ← https://cafe.tampiloka.site/menu, then the page's
  *    own "Open table menu" call-to-action (Table M02 QR menu). The `/menu`
@@ -63,15 +63,15 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
   "portal-signin": {
     id: "portal-signin",
     available: true,
-    // portal-signin.png — 14,061 bytes, lossless PNG, 1280×760
+    // portal-signin.png: 14,061 bytes, lossless PNG, 1280×760
     src: "/docs/screenshots/portal-signin.png",
     width: 1280,
     height: 760,
     urlBadge: "app.tampiloka.site",
     isDemoSurface: false,
     title: {
-      id: "Portal Tampiloka — layar masuk produksi",
-      en: "Tampiloka Portal — production sign-in screen",
+      id: "Portal Tampiloka: layar masuk produksi",
+      en: "Tampiloka Portal: production sign-in screen",
     },
     alt: {
       id: "Kartu masuk Portal produksi dengan judul “Ruang kerja Tampiloka” dan tombol “Masuk”",
@@ -86,8 +86,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "green",
         label: { id: "Judul ruang kerja", en: "Workspace heading" },
         detail: {
-          id: "“Ruang kerja Tampiloka” — pastikan ini Portal produksi, bukan halaman demo.",
-          en: "“Tampiloka workspace” — confirms this is the production Portal, not the demo page.",
+          id: "“Ruang kerja Tampiloka” menandakan Anda berada di Portal produksi, bukan halaman demo.",
+          en: "“Tampiloka workspace” confirms you're on the production Portal, not the demo page.",
         },
       },
       {
@@ -98,8 +98,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "blue",
         label: { id: "Kartu masuk", en: "Sign-in card" },
         detail: {
-          id: "Satu kartu untuk semua outlet. Halaman ini tidak punya formulir email/kata sandi.",
-          en: "One card for every outlet. This page has no email/password form.",
+          id: "Satu kartu masuk untuk semua outlet, tanpa formulir email atau kata sandi.",
+          en: "A single sign-in card for all outlets, with no email or password form.",
         },
       },
       {
@@ -110,8 +110,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "amber",
         label: { id: "Tombol Masuk", en: "Sign in button" },
         detail: {
-          id: "Tombol “Masuk” memulai proses masuk ke ruang kerja Anda.",
-          en: "The “Sign in” button starts entry into your workspace.",
+          id: "Tombol “Masuk” membuka proses masuk ke ruang kerja Anda.",
+          en: "The “Sign in” button opens sign-in for your workspace.",
         },
       },
     ],
@@ -120,15 +120,15 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
   "customer-menu": {
     id: "customer-menu",
     available: true,
-    // customer-menu.webp — 66,174 bytes, WebP q80, 1280×760 (see header note)
+    // customer-menu.webp: 66,174 bytes, WebP q80, 1280×760 (see header note)
     src: "/docs/screenshots/customer-menu.webp",
     width: 1280,
     height: 760,
     urlBadge: "cafe.tampiloka.site/menu · Table M02",
     isDemoSurface: true,
     title: {
-      id: "Menu pelanggan demo — Dapur Pagi, Meja M02",
-      en: "Demo customer menu — Dapur Pagi, Table M02",
+      id: "Menu pelanggan demo: Dapur Pagi, Meja M02",
+      en: "Demo customer menu: Dapur Pagi, Table M02",
     },
     alt: {
       id: "Menu pelanggan demo Dapur Pagi untuk Meja M02: baris kategori, kartu item dengan foto, nama, dan harga, serta ikon keranjang di header",
@@ -143,8 +143,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "slate",
         label: { id: "Meja terpilih", en: "Selected table" },
         detail: {
-          id: "“Table M02 (Ruang Utama (Indoor))” di header outlet — pesanan terikat ke meja ini.",
-          en: "“Table M02 (Ruang Utama (Indoor))” in the outlet header — orders attach to this table.",
+          id: "“Table M02 (Ruang Utama (Indoor))” di header outlet menautkan pesanan ke meja ini.",
+          en: "“Table M02 (Ruang Utama (Indoor))” in the outlet header links orders to this table.",
         },
       },
       {
@@ -167,8 +167,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "green",
         label: { id: "Kartu item menu", en: "Menu item card" },
         detail: {
-          id: "Iced Palm Sugar Milk Coffee — Rp28.000, dengan foto dan tombol “+” untuk menambah ke keranjang.",
-          en: "Iced Palm Sugar Milk Coffee — Rp28.000, with a photo and a “+” button to add to the cart.",
+          id: "Iced Palm Sugar Milk Coffee (Rp28.000), dengan foto dan tombol “+” untuk menambah ke keranjang.",
+          en: "Iced Palm Sugar Milk Coffee (Rp28.000), with a photo and a “+” button to add it to the cart.",
         },
       },
       {
@@ -189,15 +189,15 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
   "demo-pos-cashier": {
     id: "demo-pos-cashier",
     available: true,
-    // demo-pos-cashier.png — 51,687 bytes, lossless PNG, 1280×760
+    // demo-pos-cashier.png: 51,687 bytes, lossless PNG, 1280×760
     src: "/docs/screenshots/demo-pos-cashier.png",
     width: 1280,
     height: 760,
     urlBadge: "cafe.tampiloka.site/staff/kopi-senja/pusat",
     isDemoSurface: true,
     title: {
-      id: "Demo POS kasir — Cashier & orders",
-      en: "Demo cashier POS — Cashier & orders",
+      id: "Demo POS kasir: Cashier & orders",
+      en: "Demo cashier POS: Cashier & orders",
     },
     alt: {
       id: "Demo POS kasir Dapur Pagi: navigasi Cashier & orders, kartu pesanan masuk Table M02, tombol Accept, dan tombol New order",
@@ -224,8 +224,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "blue",
         label: { id: "Kartu pesanan masuk", en: "Incoming order card" },
         detail: {
-          id: "Table M02 · Reza Mahendra — 2 item, Rp60.060, menunggu keputusan kasir.",
-          en: "Table M02 · Reza Mahendra — 2 items, Rp60.060, waiting for the cashier's decision.",
+          id: "Table M02 · Reza Mahendra (2 item, Rp60.060), menunggu konfirmasi kasir.",
+          en: "Table M02 · Reza Mahendra (2 items, Rp60.060), waiting for cashier confirmation.",
         },
       },
       {
@@ -236,8 +236,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "amber",
         label: { id: "Terima pesanan", en: "Accept order" },
         detail: {
-          id: "“Accept” menerima pesanan masuk; “Reject” di sebelahnya menolaknya.",
-          en: "“Accept” accepts the incoming order; “Reject” beside it rejects it.",
+          id: "“Accept” menerima pesanan masuk; “Reject” di sebelahnya menolak pesanan.",
+          en: "“Accept” confirms the incoming order; “Reject” next to it declines it.",
         },
       },
       {
@@ -258,15 +258,15 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
   "demo-pos-kitchen": {
     id: "demo-pos-kitchen",
     available: true,
-    // demo-pos-kitchen.png — 87,146 bytes, lossless PNG, 1280×760
+    // demo-pos-kitchen.png: 87,146 bytes, lossless PNG, 1280×760
     src: "/docs/screenshots/demo-pos-kitchen.png",
     width: 1280,
     height: 760,
     urlBadge: "cafe.tampiloka.site/staff/kopi-senja/pusat",
     isDemoSurface: true,
     title: {
-      id: "Demo POS dapur — Kitchen & bar",
-      en: "Demo kitchen POS — Kitchen & bar",
+      id: "Demo POS dapur: Kitchen & bar",
+      en: "Demo kitchen POS: Kitchen & bar",
     },
     alt: {
       id: "Demo POS dapur Dapur Pagi: navigasi Kitchen & bar, pemilih My station, tab filter antrean, dan tiket dapur Table M01",
@@ -317,8 +317,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "green",
         label: { id: "Tiket dapur", en: "Kitchen ticket" },
         detail: {
-          id: "Table M01 · 1× French Butter Croissant (Warm) — Note: Dipanaskan, status Preparing.",
-          en: "Table M01 · 1× French Butter Croissant (Warm) — Note: Dipanaskan, status Preparing.",
+          id: "Table M01 · 1× French Butter Croissant (Warm), catatan: Dipanaskan, status Preparing.",
+          en: "Table M01 · 1× French Butter Croissant (Warm), note: Dipanaskan, status Preparing.",
         },
       },
     ],
