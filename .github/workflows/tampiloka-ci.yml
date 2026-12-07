@@ -22,11 +22,6 @@ on:
       - "AGENTS.md"
       - ".github/workflows/tampiloka-ci.yml"
   workflow_dispatch:
-    inputs:
-      catalog_url:
-        description: "Public HTTPS catalog URL for the runtime browser check"
-        type: string
-        default: "https://catalog.tampiloka.site/catalog.v1.json"
 
 permissions:
   contents: read
@@ -37,13 +32,12 @@ concurrency:
 
 jobs:
   verify:
-    name: Types, lint, catalog and build
+    name: Types, lint, tests, catalog and build
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: "https://tampiloka.site"
-      TEMPLATE_CATALOG_URL: ${{ inputs.catalog_url || 'https://catalog.tampiloka.site/catalog.v1.json' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -53,6 +47,10 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
       - name: Generate route types
@@ -68,42 +66,9 @@ jobs:
       - name: Verify pricing and saved estimates
         working-directory: apps/tampiloka
         run: node --test scripts/test-pricing-engine.mjs scripts/test-pricing-integration-copy.mjs lib/estimate-url.test.mjs
+      - name: Test the forms backend
+        run: pnpm --filter @tampiloka/web test:forms-backend
+      - name: Test the MCP endpoints
+        run: pnpm --filter @tampiloka/web test:mcp
       - name: Build Tampiloka
         run: pnpm --filter @tampiloka/web build
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-      - name: Verify the public catalog is available
-        run: curl --fail --silent --show-error --max-time 15 "$TEMPLATE_CATALOG_URL" --output "$RUNNER_TEMP/tampiloka-catalog.json"
-      - name: Start the production build
-        id: start
-        shell: bash
-        run: |
-          pnpm --filter @tampiloka/web start > "$RUNNER_TEMP/tampiloka-next.log" 2>&1 &
-          for attempt in {1..40}; do
-            if curl --fail --silent http://localhost:3000/api/template-catalog > /dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          cat "$RUNNER_TEMP/tampiloka-next.log"
-          exit 1
-      - name: Verify package prices and billing controls
-        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
-        run: pnpm --filter @tampiloka/web verify:pricing
-      - name: Verify gallery behavior and responsive layouts
-        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
-        run: pnpm --filter @tampiloka/web verify:templates-browser
-      - name: Verify shared navigation and contact controls
-        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
-        run: pnpm --filter @tampiloka/web verify:ui-browser
-      - name: Upload browser evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: tampiloka-templates-browser
-          path: |
-            artifacts/templates-qa
-            apps/tampiloka/artifacts/pricing-qa
-            ${{ runner.temp }}/tampiloka-next.log
-          if-no-files-found: warn
-

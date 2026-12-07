@@ -7,8 +7,8 @@
     "dev": "vite --port 3002",
     "build": "vite build",
     "preview": "vite preview --port 3002",
-    "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "typecheck": "bun check --no-script --timing",
+    "lint": "oxlint ."
   },
   "dependencies": {
     "lucide-react": "^1.49.0",

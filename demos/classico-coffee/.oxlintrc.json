@@ -16,6 +16,7 @@
     "nextjs/no-img-element": "warn",
     "nextjs/no-sync-scripts": "error",
     "react/exhaustive-deps": "warn",
+    "react/incompatible-library": "warn",
     "react/rules-of-hooks": "error",
     "typescript/no-explicit-any": "error"
   }

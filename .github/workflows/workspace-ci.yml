@@ -5,8 +5,7 @@ on:
     branches: [main]
     paths:
       - 'apps/workspace/**'
-      - 'packages/brand-system/styles.css'
-      - 'packages/brand-system/styles/**'
+      - 'packages/brand-system/**'
       - 'demos/historia/app/fonts/**'
       - 'scripts/verify-workspace-admin.mjs'
       - 'package.json'
@@ -16,8 +15,7 @@ on:
   pull_request:
     paths:
       - 'apps/workspace/**'
-      - 'packages/brand-system/styles.css'
-      - 'packages/brand-system/styles/**'
+      - 'packages/brand-system/**'
       - 'demos/historia/app/fonts/**'
       - 'scripts/verify-workspace-admin.mjs'
       - 'package.json'
@@ -52,6 +50,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
       - uses: pnpm/action-setup@v4
         id: identity-pnpm
         with:
@@ -74,9 +76,12 @@ jobs:
         env:
           WORKSPACE_PNPM_BIN: ${{ steps.workspace-pnpm.outputs.bin_dest }}/pnpm
         run: |
-          "$WORKSPACE_PNPM_BIN" --filter . --filter @tampiloka/workspace... install --frozen-lockfile
+          "$WORKSPACE_PNPM_BIN" --filter . --filter @tampiloka/workspace... --filter @tampiloka/brand-system... install --frozen-lockfile
+          "$WORKSPACE_PNPM_BIN" --filter @tampiloka/workspace lint
           "$WORKSPACE_PNPM_BIN" --filter @tampiloka/workspace typecheck
           "$WORKSPACE_PNPM_BIN" --filter @tampiloka/workspace build
+          "$WORKSPACE_PNPM_BIN" --filter @tampiloka/brand-system lint
+          "$WORKSPACE_PNPM_BIN" --filter @tampiloka/brand-system typecheck
           export WORKSPACE_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
           "$WORKSPACE_CHROMIUM_EXECUTABLE" --version
           node scripts/verify-workspace-admin.mjs ../identity
