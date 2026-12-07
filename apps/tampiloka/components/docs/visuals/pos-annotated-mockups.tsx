@@ -5,6 +5,12 @@
  * Tampiloka Portal POS screen (browser chrome included) and overlays
  * curved-arrow callouts 1 to 4 via `<AnnotatedScreenshot />`. Where a live
  * demo capture exists it is used instead and badged as Demo / Starter.
+ *
+ * The HTML mocks' percentage callout coordinates were calibrated at a
+ * 720px-wide browser mockup, so each export below wraps its
+ * `<AnnotatedScreenshot />` in `max-w-[720px] mx-auto`. The docs content
+ * and outer `figure.docs-visual` stay full-width; only this inner wrapper
+ * is constrained, keeping callouts aligned with their target cards.
  */
 
 import type { ReactNode } from "react";
@@ -251,15 +257,17 @@ export function PosAnatomyOwner({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi layar POS pemilik dengan empat penunjuk", en: "Owner POS screen anatomy with four pointers" })}
-    >
-      <OwnerMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi layar POS pemilik dengan empat penunjuk", en: "Owner POS screen anatomy with four pointers" })}
+      >
+        <OwnerMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
 
@@ -386,17 +394,19 @@ export function PosAnatomyCashier({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      liveKey="demo-pos-cashier"
-      liveAlt={pick(locale, { id: "Demo POS kasir: daftar menu dan keranjang", en: "Demo cashier POS: menu list and cart" })}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi layar kasir dengan empat penunjuk", en: "Cashier screen anatomy with four pointers" })}
-    >
-      <CashierMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        liveKey="demo-pos-cashier"
+        liveAlt={pick(locale, { id: "Demo POS kasir: daftar menu dan keranjang", en: "Demo cashier POS: menu list and cart" })}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi layar kasir dengan empat penunjuk", en: "Cashier screen anatomy with four pointers" })}
+      >
+        <CashierMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
 
@@ -502,15 +512,17 @@ export function PosAnatomyOrders({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi tab Pesanan dengan empat penunjuk", en: "Orders tab anatomy with four pointers" })}
-    >
-      <OrdersMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi tab Pesanan dengan empat penunjuk", en: "Orders tab anatomy with four pointers" })}
+      >
+        <OrdersMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
 
@@ -635,15 +647,17 @@ export function PosAnatomyMenu({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi tab Menu dengan empat penunjuk", en: "Menu tab anatomy with four pointers" })}
-    >
-      <MenuMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi tab Menu dengan empat penunjuk", en: "Menu tab anatomy with four pointers" })}
+      >
+        <MenuMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
 
@@ -736,15 +750,17 @@ export function PosAnatomyShiftClose({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi panel tutup shift dan rekonsiliasi kas", en: "Close-shift and cash reconciliation panel anatomy" })}
-    >
-      <ShiftCloseMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi panel tutup shift dan rekonsiliasi kas", en: "Close-shift and cash reconciliation panel anatomy" })}
+      >
+        <ShiftCloseMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
 
@@ -869,14 +885,16 @@ export function PosAnatomyRekap({ locale }: { locale: DocsLocale }) {
     },
   ];
   return (
-    <AnnotatedScreenshot
-      locale={locale}
-      url="app.tampiloka.site"
-      envLabel={pick(locale, prodEnv)}
-      annotations={annotations}
-      ariaLabel={pick(locale, { id: "Anatomi rekap shift dengan lima penunjuk KPI", en: "Shift recap anatomy with five KPI pointers" })}
-    >
-      <RekapMock locale={locale} />
-    </AnnotatedScreenshot>
+    <div className="max-w-[720px] mx-auto">
+      <AnnotatedScreenshot
+        locale={locale}
+        url="app.tampiloka.site"
+        envLabel={pick(locale, prodEnv)}
+        annotations={annotations}
+        ariaLabel={pick(locale, { id: "Anatomi rekap shift dengan lima penunjuk KPI", en: "Shift recap anatomy with five KPI pointers" })}
+      >
+        <RekapMock locale={locale} />
+      </AnnotatedScreenshot>
+    </div>
   );
 }
