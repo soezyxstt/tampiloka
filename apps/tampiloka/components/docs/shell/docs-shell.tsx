@@ -95,9 +95,8 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
   return (
     <>
       {/* ── Top utility bar: role filter tabs + search + mobile toggle ── */}
-      {/* Static (not sticky): the sidebar/TOC rails already stick at
-          --docs-header-height per docs.css; a second sticky bar at the same
-          offset would overlap them while scrolling. */}
+      {/* Static (not sticky): scrolls naturally with the site header so the
+          sidebar and TOC rails stick cleanly to the viewport top (--docs-sticky-top). */}
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
           <button

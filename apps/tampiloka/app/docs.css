@@ -42,7 +42,10 @@
   --docs-surface-raised: #ffffff;
   --docs-code-bg: #0f172a;
   --docs-code-border: #1e293b;
-  --docs-header-height: 4.5rem;
+  /* Neither .site-header (position: relative in marketing.css) nor the docs
+     utility bar is sticky, so sticky rails pin to the viewport top once the
+     header scrolls out of view. */
+  --docs-sticky-top: 0px;
   --docs-radius: 0.75rem;
   --docs-font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --docs-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -78,8 +81,9 @@
 .docs__sidebar {
   box-sizing: border-box;
   position: sticky;
-  top: var(--docs-header-height);
-  height: calc(100vh - var(--docs-header-height));
+  top: var(--docs-sticky-top);
+  height: calc(100vh - var(--docs-sticky-top));
+  max-height: calc(100dvh - var(--docs-sticky-top));
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -105,12 +109,14 @@
 }
 
 .docs__toc {
+  box-sizing: border-box;
   position: sticky;
-  top: var(--docs-header-height);
-  height: calc(100vh - var(--docs-header-height));
+  top: var(--docs-sticky-top);
+  max-height: calc(100vh - var(--docs-sticky-top));
+  max-height: calc(100dvh - var(--docs-sticky-top));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 2.5rem 1.5rem 2.5rem 0;
+  padding: 1.5rem 1.5rem 2.5rem 0;
   scrollbar-width: thin;
   scrollbar-color: var(--docs-border-strong) transparent;
 }
@@ -428,7 +434,7 @@
 /* ── Article sections ───────────────────────────────────────────────────── */
 .docs-article { margin-top: 2.5rem; }
 .docs-section {
-  scroll-margin-top: calc(var(--docs-header-height) + 1.5rem);
+  scroll-margin-top: calc(var(--docs-sticky-top) + 1.5rem);
   padding-top: 2.5rem;
   margin-top: 2.5rem;
   border-top: 1px solid var(--docs-border);
@@ -1077,10 +1083,12 @@
   .docs__layout { grid-template-columns: minmax(0, 1fr); }
   .docs__sidebar {
     position: fixed;
-    inset: var(--docs-header-height) auto 0 0;
+    inset: 0 auto 0 0;
     z-index: 40;
     width: min(85vw, 300px);
-    height: auto;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
     padding: 1.25rem 1rem 2rem 1.25rem;
     box-shadow: 12px 0 32px rgba(15, 23, 42, 0.14);
     transform: translateX(-105%);
