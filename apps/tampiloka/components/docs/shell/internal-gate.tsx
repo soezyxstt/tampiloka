@@ -11,6 +11,10 @@ import { docsUiCopy } from "./ui-copy";
  */
 export function DocsInternalGate({ locale }: { locale: DocsLocale }) {
   const copy = docsUiCopy(locale);
+  const internalNext =
+    locale === "en" ? "/en/docs/internal" : "/docs/internal";
+  const loginHref = `/admin/login?next=${encodeURIComponent(internalNext)}`;
+  const gateCta = locale === "en" ? "Sign in as operator" : "Masuk sebagai operator";
   return (
     <section
       aria-labelledby="docs-internal-gate-title"
@@ -35,10 +39,10 @@ export function DocsInternalGate({ locale }: { locale: DocsLocale }) {
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
-            href="/admin/login"
+            href={loginHref}
             className="inline-flex items-center justify-center rounded-full bg-[#15803d] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#116d35]"
           >
-            {copy.gateCta}
+            {gateCta}
           </Link>
           <Link
             href={localizeDocsHref("/docs", locale)}
