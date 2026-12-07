@@ -533,8 +533,14 @@ export function AnnotatedScreenshot({
               type="button"
               aria-pressed={pinned === a.n}
               aria-label={`${a.n}. ${pick(locale, a.title)}: ${focusLabel}`}
-              onMouseEnter={() => setHovered(a.n)}
-              onMouseLeave={() => setHovered(null)}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "touch") return;
+                setHovered(a.n);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "touch") return;
+                setHovered(null);
+              }}
               onFocus={() => setHovered(a.n)}
               onBlur={() => setHovered(null)}
               onClick={() => setPinned(pinned === a.n ? null : a.n)}
@@ -543,7 +549,7 @@ export function AnnotatedScreenshot({
                 top: `${a.pin.y}%`,
                 opacity: isActive ? 1 : 0.35,
               }}
-              className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-extrabold text-white shadow-md ring-2 ring-white transition-all duration-200 ${tone.badge} ${
+              className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-extrabold text-white shadow-md ring-2 ring-white transition-all duration-200 after:absolute after:-inset-2 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/60 focus-visible:ring-offset-1 ${tone.badge} ${
                 isFocus ? "scale-125" : "hover:scale-110"
               }`}
             >
@@ -589,22 +595,31 @@ export function AnnotatedScreenshot({
           {effectiveAnnotations.map((a) => {
             const tone = TONE_STYLES[a.tone ?? "emerald"];
             const isFocus = selected === a.n;
-            const expanded = selected === null || isFocus;
+            // Inline opacity (like the beacon badges above): the site-motion
+            // `[data-reveal][data-revealed]` rule sets opacity: 1 on every
+            // `main button`, overriding a plain `.opacity-55` utility class.
             return (
               <button
                 key={a.n}
                 type="button"
                 aria-pressed={pinned === a.n}
-                onMouseEnter={() => setHovered(a.n)}
-                onMouseLeave={() => setHovered(null)}
+                style={{ opacity: selected !== null && !isFocus ? 0.55 : 1 }}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "touch") return;
+                  setHovered(a.n);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "touch") return;
+                  setHovered(null);
+                }}
                 onFocus={() => setHovered(a.n)}
                 onBlur={() => setHovered(null)}
                 onClick={() => setPinned(pinned === a.n ? null : a.n)}
-                className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition-all duration-200 ${
+                className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition-[border-color,background-color,color,opacity,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/60 focus-visible:ring-offset-1 ${
                   isFocus
                     ? tone.legendActive
                     : "border-slate-200 bg-white hover:border-slate-300 hover:bg-[#f8fafc]"
-                } ${selected !== null && !isFocus ? "opacity-55" : ""}`}
+                }`}
               >
                 <span
                   aria-hidden="true"
@@ -616,11 +631,9 @@ export function AnnotatedScreenshot({
                   <span className="block text-xs leading-snug font-bold text-[#0f172a]">
                     {pick(locale, a.title)}
                   </span>
-                  {expanded ? (
-                    <span className="mt-0.5 block text-[11px] leading-snug text-slate-600">
-                      {pick(locale, a.body)}
-                    </span>
-                  ) : null}
+                  <span className="mt-0.5 block text-[11px] leading-snug text-slate-600">
+                    {pick(locale, a.body)}
+                  </span>
                   {a.detail ? (
                     <span className="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
                       {a.detail}
