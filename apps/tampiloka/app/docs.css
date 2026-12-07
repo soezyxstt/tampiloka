@@ -76,12 +76,14 @@
 }
 
 .docs__sidebar {
+  box-sizing: border-box;
   position: sticky;
   top: var(--docs-header-height);
   height: calc(100vh - var(--docs-header-height));
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
-  padding: 1.5rem 1rem 2.5rem 1.5rem;
+  padding: 1.5rem 1.25rem 2.5rem 1.5rem;
   border-right: 1px solid var(--docs-border);
   background: var(--docs-surface-raised);
   scrollbar-width: thin;
@@ -298,6 +300,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0 0 0.5rem;
   padding-inline: 0.5rem;
   color: var(--docs-faint);
@@ -306,12 +310,45 @@
   text-transform: uppercase;
 }
 .docs-nav__group-title svg { width: 0.95rem; height: 0.95rem; flex: none; }
+/* Track header: icon + title on the first row, audience on a subtle second
+   line — the long `UNTUK …` pill never squeezes the title into truncation. */
+.docs-nav__group-toggle {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.2rem;
+}
+.docs-nav__group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+.docs-nav__group-label {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
+.docs-nav__group-chevron { flex: none; flex-shrink: 0; }
+.docs-nav__group-audience {
+  padding-left: calc(0.95rem + 0.5rem);
+  color: var(--docs-faint);
+  font: 500 0.6875rem var(--docs-font-body);
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  text-transform: none;
+  white-space: normal;
+}
 
 .docs-nav__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0.45rem 0.6rem;
   border-radius: 8px;
   color: var(--docs-body);
@@ -331,8 +368,15 @@
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--docs-brand);
 }
+.docs-nav__link-label {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
 .docs-nav__badge {
   flex: none;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0.05rem 0.45rem;
   border-radius: 999px;
   background: var(--docs-surface);
@@ -347,6 +391,19 @@
   border-color: #bbf7d0;
   color: #166534;
 }
+.docs-nav__badge--demo {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.docs-nav__badge--locked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0.2rem 0.4rem;
+}
+.docs-nav__badge--locked svg { width: 0.7rem; height: 0.7rem; }
 .docs-nav__link--internal { color: var(--docs-muted); }
 
 /* ── Right TOC rail ─────────────────────────────────────────────────────── */
@@ -402,7 +459,30 @@
   letter-spacing: -0.018em;
   text-wrap: balance;
 }
-.docs-section__heading a { color: inherit; text-decoration: none; }
+.docs-section__heading a,
+.docs-section__heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+.docs-section__heading-link::after {
+  content: "#";
+  margin-left: 0.35em;
+  color: var(--docs-brand);
+  font-size: 0.8em;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+.docs-section__heading-link:hover,
+.docs-section__heading-link:focus-visible {
+  color: var(--docs-brand-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--docs-brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.docs-section__heading-link:hover::after,
+.docs-section__heading-link:focus-visible::after { opacity: 1; }
 
 .docs-paragraph,
 .docs-section p {
@@ -412,7 +492,7 @@
   color: var(--docs-body);
   text-wrap: pretty;
 }
-.docs-section a:not(.docs-card):not(.docs-adjacent__link) {
+.docs-section a:not(.docs-card):not(.docs-adjacent__link):not(.docs-section__heading-link) {
   color: var(--docs-brand-dark);
   font-weight: 500;
   text-decoration: underline;
@@ -420,7 +500,7 @@
   text-underline-offset: 3px;
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
-.docs-section a:not(.docs-card):not(.docs-adjacent__link):hover {
+.docs-section a:not(.docs-card):not(.docs-adjacent__link):not(.docs-section__heading-link):hover {
   color: #14532d;
   text-decoration-color: var(--docs-brand);
 }

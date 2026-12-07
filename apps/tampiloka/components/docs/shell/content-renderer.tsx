@@ -292,7 +292,9 @@ export function DocsContentRenderer({ page, locale }: DocsContentRendererProps) 
         >
           {section.eyebrow ? <p className="docs-section__eyebrow">{section.eyebrow}</p> : null}
           <h2 id={`${section.id}-heading`} className="docs-section__heading" data-docs-heading>
-            <a href={`#${section.id}`}>{section.heading}</a>
+            <a href={`#${section.id}`} className="docs-section__heading-link">
+              {section.heading}
+            </a>
           </h2>
           {section.blocks.map((block, index) => renderBlock(block, locale, index))}
         </section>

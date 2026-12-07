@@ -64,13 +64,13 @@ export function DocsSidebar({
           if (track.locked) {
             return (
               <section key={track.id} className="docs-nav__group" aria-label={track.title}>
-                <h3 className="docs-nav__group-title">
-                  <span className="inline-flex items-center gap-1.5">
+                <h3 className="docs-nav__group-title docs-nav__group-toggle">
+                  <span className="docs-nav__group-head">
                     <Icon aria-hidden="true" />
-                    {track.shortTitle}
-                  </span>
-                  <span className="docs-nav__badge">
-                    <Lock size={10} aria-label={copy.internalBadge} /> 🔒
+                    <span className="docs-nav__group-label">{track.shortTitle}</span>
+                    <span className="docs-nav__badge docs-nav__badge--locked" title={copy.internalBadge}>
+                      <Lock size={11} aria-hidden="true" />
+                    </span>
                   </span>
                 </h3>
                 <Link
@@ -97,35 +97,36 @@ export function DocsSidebar({
             <section key={track.id} className="docs-nav__group" aria-label={track.title}>
               <button
                 type="button"
-                className="docs-nav__group-title w-full cursor-pointer border-0 bg-transparent text-left"
+                className="docs-nav__group-title docs-nav__group-toggle w-full cursor-pointer border-0 bg-transparent text-left"
                 aria-expanded={!isCollapsed}
                 onClick={() =>
                   setCollapsed((current) => ({ ...current, [track.id]: !isCollapsed }))
                 }
               >
-                <span className="inline-flex min-w-0 items-center gap-1.5">
+                <span className="docs-nav__group-head">
                   <Icon aria-hidden="true" />
-                  <span className="truncate">{track.shortTitle}</span>
-                </span>
-                <span className="inline-flex flex-none items-center gap-1">
-                  <span className="docs-nav__badge" title={track.badge}>
-                    {track.badge}
-                  </span>
+                  <span className="docs-nav__group-label">{track.shortTitle}</span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
+                    className="docs-nav__group-chevron"
                     style={{
                       transform: isCollapsed ? "rotate(-90deg)" : "none",
                       transition: "transform 180ms ease",
                     }}
                   />
                 </span>
+                <span className="docs-nav__group-audience">{track.badge}</span>
               </button>
 
               {!isCollapsed ? (
                 <ul className="m-0 grid list-none gap-0.5 p-0">
                   {track.pages.map((page) => {
                     const isActive = page.track === activeTrack && page.slug === activeSlug;
+                    // The track group above already establishes the audience,
+                    // so per-page KLIEN/POS pills are redundant noise in a
+                    // narrow rail. Only a `demo-note` page keeps a pill.
+                    const demoBadge = page.badges.find((badge) => badge.variant === "demo-note");
                     return (
                       <li key={page.slug}>
                         <Link
@@ -136,11 +137,9 @@ export function DocsSidebar({
                             page.isInternal ? " docs-nav__link--internal" : ""
                           }`}
                         >
-                          <span>{page.shortTitle}</span>
-                          {page.isInternal ? (
-                            <span className="docs-nav__badge">🔒</span>
-                          ) : page.badges[0] ? (
-                            <span className="docs-nav__badge">{page.badges[0].label}</span>
+                          <span className="docs-nav__link-label">{page.shortTitle}</span>
+                          {demoBadge ? (
+                            <span className="docs-nav__badge docs-nav__badge--demo">Demo</span>
                           ) : null}
                         </Link>
                       </li>
