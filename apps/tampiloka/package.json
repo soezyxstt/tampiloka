@@ -23,6 +23,7 @@
     "test:forms-backend": "node --experimental-strip-types --test scripts/form-backend.test.mjs && bun test ./scripts/form-auth.test.ts ./scripts/form-api.test.ts",
     "test:forms": "bun test lib/forms lib/storage components/forms components/admin/form-question-editor.test.tsx && bun test scripts/form-api.test.ts scripts/form-auth.test.ts scripts/form-proxy.test.ts scripts/form-maintenance-auth.test.ts && node --experimental-strip-types --test scripts/form-backend.test.mjs components/admin/form-editor-helpers.test.mjs scripts/purge-form-retention.test.mjs scripts/form-maintenance.test.mjs",
     "test:mcp": "bun test scripts/mcp.test.ts && bun test scripts/mcp-http.test.ts && bun test scripts/mcp-auth.test.ts",
+    "test:web-auth": "bun test scripts/web-oidc.test.ts scripts/consent-validation.test.ts",
     "build:cloudflare": "vite build",
     "deploy:cloudflare": "vinext-cloudflare deploy --skip-build"
   },

@@ -1,14 +1,26 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { AdminIconButton } from "./admin-ui";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ClipboardList, Home, LogOut, Menu, PanelLeftClose, X } from "lucide-react";
 export function AdminShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname(); const router = useRouter(); const [open, setOpen] = useState(false); const [collapsed, setCollapsed] = useState(false); const [error, setError] = useState("");
-  async function signOut() { const toastId = toast.loading("Keluar..."); try { const r = await fetch("/api/auth/sign-out", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); if (!r.ok) throw new Error(); toast.dismiss(toastId); router.replace("/admin/login"); router.refresh(); } catch { setError("Gagal keluar. Coba lagi."); toast.error("Gagal keluar. Coba lagi.", { id: toastId }); } }
+  const pathname = usePathname(); const [open, setOpen] = useState(false); const [collapsed, setCollapsed] = useState(false); const [error, setError] = useState("");
+  function signOut() {
+    const toastId = toast.loading("Keluar...");
+    try {
+      // Full-page navigation on purpose: `/api/web-auth/logout` clears the
+      // `__Host-tampiloka_admin_session` / `tampiloka_admin_session` cookies
+      // and redirects the document to `/admin/login`, outside the client router.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/api/web-auth/logout");
+    } catch {
+      setError("Gagal keluar. Coba lagi.");
+      toast.error("Gagal keluar. Coba lagi.", { id: toastId });
+    }
+  }
   return <div className="admin-shell min-h-screen" data-collapsed={collapsed} data-menu-open={open}>
     <aside className="admin-shell__sidebar">
       <div className="admin-shell__brand-row">

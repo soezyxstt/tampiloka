@@ -6,6 +6,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { headers } from "next/headers";
 import { getDb } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
+import { readAdminSessionFromHeaders } from "./web-oidc";
 
 const SESSION_COOKIE_MARKER = "better-auth.session_token";
 
@@ -101,26 +102,60 @@ export function getAuth() {
   });
 }
 
-function getSessionAuth(env: AuthEnv) {
-  return betterAuth({
-    ...createBaseAuthOptions(env),
-    plugins: [],
-  });
+/**
+ * Admin session established by the Central Identity OIDC flow
+ * (`/api/web-auth/*`). The shape matches what `/admin`, `/docs/internal`
+ * and `lib/forms` consumed from Better Auth: `session.user.id` is the
+ * effective CMS user id (shadow-resolved in the callback), and only
+ * verified operators — confirmed via `GET /v1/admin/me` at sign-in —
+ * ever receive a cookie, hence `emailVerified: true`.
+ */
+export interface AdminSession {
+  user: {
+    id: string;
+    email: string;
+    name: string;
+    emailVerified: true;
+  };
+  capabilities: string[];
 }
 
-async function resolveAdminSession(requestHeaders?: Headers) {
-  const env = getAuthEnv();
-  if (!env) return null;
-  const resolvedHeaders = requestHeaders ?? (await headers());
-  if (!hasSessionCookie(resolvedHeaders)) return null;
-  const auth = getSessionAuth(env);
-  const result = await auth.api.getSession({ headers: resolvedHeaders });
-  return result?.user.emailVerified && isAllowedAdmin(result.user.email) ? result : null;
+/**
+ * Verify the signed `tampiloka_admin_session` cookie entirely in memory:
+ * ZERO Postgres calls and ZERO Better Auth calls, so admin/docs pages stay
+ * fast (and avoid Cloudflare Worker 1101s from DB-backed session lookups).
+ * Fails closed (null) on a missing `BETTER_AUTH_SECRET`, a missing,
+ * tampered, or expired cookie.
+ */
+async function resolveAdminSession(
+  requestHeaders?: Headers,
+): Promise<AdminSession | null> {
+  let resolvedHeaders = requestHeaders;
+  if (!resolvedHeaders) {
+    try {
+      resolvedHeaders = await headers();
+    } catch {
+      return null;
+    }
+  }
+  const payload = await readAdminSessionFromHeaders(resolvedHeaders);
+  if (!payload) return null;
+  return {
+    user: {
+      id: payload.userId,
+      email: payload.email,
+      name: payload.name,
+      emailVerified: true,
+    },
+    capabilities: [...payload.capabilities],
+  };
 }
 
 const getCachedAdminSession = cache(async () => resolveAdminSession());
 
-export async function getAdminSession(requestHeaders?: Headers) {
+export async function getAdminSession(
+  requestHeaders?: Headers,
+): Promise<AdminSession | null> {
   if (requestHeaders !== undefined) {
     return resolveAdminSession(requestHeaders);
   }
