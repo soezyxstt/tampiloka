@@ -50,8 +50,8 @@ export const PUBLIC_DOCS_TRACK_IDS: DocsTrackId[] = [
  * description (or any internal titles/summaries) on public surfaces.
  */
 export const LOCKED_INTERNAL_TRACK_DESCRIPTION: Record<DocsLocale, string> = {
-  id: "Panduan ini hanya untuk tim internal Tampiloka. Masuk dengan akun admin yang terdaftar untuk membukanya.",
-  en: "Internal guides are only for the Tampiloka team. Sign in with a registered admin account to open them.",
+  id: "Khusus tim internal Tampiloka.",
+  en: "For the Tampiloka team only.",
 };
 
 type LocalePageMap = Record<DocsLocale, Record<string, DocsPageContent>>;
@@ -138,6 +138,7 @@ export interface DocsSearchEntry {
   keywords: string[];
   href: string;
   trackTitle: string;
+  trackShortTitle: string;
   isInternal: boolean;
 }
 
@@ -196,7 +197,6 @@ export function getDocsSearchIndex(
   locale: DocsLocale,
   isInternalAuthorized: boolean,
 ): DocsSearchEntry[] {
-  const trackTitleById = new Map(DOCS_TRACKS.map((track) => [track.id, track.title[locale]]));
   const entries: DocsSearchEntry[] = [];
   for (const track of DOCS_TRACKS) {
     if (track.isInternal && !isInternalAuthorized) continue;
@@ -209,7 +209,8 @@ export function getDocsSearchIndex(
         summary: page.summary[locale],
         keywords: page.keywords[locale],
         href: localizeDocsHref(page.href, locale),
-        trackTitle: trackTitleById.get(page.track) ?? page.track,
+        trackTitle: track.title[locale],
+        trackShortTitle: track.shortTitle[locale],
         isInternal: page.isInternal,
       });
     }

@@ -12,7 +12,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "id",
       title: "Aktivasi Akun & Undangan",
       summary:
-        "Cara akun owner dan anggota tim diaktifkan melalui undangan, dan apa yang harus dilakukan penerima undangan pertama kali.",
+        "Aktivasi akun lewat email undangan dan langkah masuk pertama.",
       readingTimeMinutes: 5,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -45,7 +45,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Verifikasi email di Identity",
                   description:
                     "Klik tautan verifikasi. Akun menjadi aktif, dan Anda diarahkan menyiapkan akses masuk di auth.tampiloka.site.",
-                  badge: "auth.tampiloka.site",
                 },
                 {
                   title: "Masuk lewat Portal",
@@ -56,7 +55,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Pilih workspace Anda",
                   description:
                     "Portal menampilkan pemilih baca-saja Bisnis / Layanan / Outlet. Pilih outlet Anda untuk mulai bekerja.",
-                  badge: "Bisnis / Layanan / Outlet",
                 },
               ],
             },
@@ -68,7 +66,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "Saat ini Portal adalah pemilih workspace baca-saja dan belum memiliki formulir buat staf sendiri. Jangan mencari tombol buat atau undang staf di dalam Portal. Alur buat dan undang staf memang belum tersedia di sana.",
+              text: "Portal saat ini adalah pemilih workspace baca-saja dan belum menyediakan formulir tambah atau undang staf sendiri.",
             },
             {
               type: "visual",
@@ -81,7 +79,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "Belum ada tombol Buat Staf di Portal produksi",
-              body: "Undangan staf dan penetapan peran dibuat lewat Identity / dukungan onboarding Tampiloka, bukan dari dalam Portal. Jika Anda butuh menambah anggota tim, hubungi dukungan onboarding dengan nama, email, dan peran yang diinginkan.",
+              body: "Undangan staf dan penetapan peran dibuat oleh dukungan onboarding Tampiloka lewat Identity. Kirim nama, email, dan peran yang diinginkan saat menambah anggota tim.",
               items: [
                 "Portal saat ini hanya memilih workspace: Bisnis / Layanan / Outlet.",
                 "Peran tidak dapat dibuat atau diubah sendiri dari Portal.",
@@ -120,7 +118,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Lupa kata sandi? Selalu lewat Identity",
-              body: "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Halaman /auth/sign-in di tampiloka.site adalah pintu masuk publik yang mengarah ke Identity. Halaman masuk itu bukan tempat reset kata sandi.",
+              body: "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Halaman /auth/sign-in di tampiloka.site hanya mengarah ke Identity, bukan tempat reset kata sandi.",
             },
           ],
         },
@@ -130,9 +128,9 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       slug: "outlet-controls",
       track: "owner-manager",
       locale: "id",
-      title: "Kelola Outlet, Toggle Pesanan & Kebijakan",
+      title: "Kelola Outlet, Pesanan Online & Kebijakan",
       summary:
-        "Mengatur profil outlet, menyalakan atau mematikan pesanan online, serta kebijakan operasional yang membaca sistem POS.",
+        "Profil outlet, saklar buka/tutup pesanan, dan kebijakan operasional POS.",
       readingTimeMinutes: 6,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-owner",
@@ -197,7 +195,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Pilih Tutup Pesanan pada Kontrol Pesanan Outlet",
                   description:
                     "Saklar pesanan berubah ke posisi tertutup. Pelanggan baru tidak dapat mengirim pesanan lagi.",
-                  badge: "owner / admin / manager",
                 },
                 {
                   title: "Pastikan pesanan yang sudah masuk tetap ditangani",
@@ -208,7 +205,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Pilih Buka Pesanan saat siap menerima lagi",
                   description:
                     "Saklar kembali ke Outlet menerima pesanan, dan QR menu dapat dipakai pelanggan seperti biasa.",
-                  badge: "Buka Pesanan",
                 },
               ],
             },
@@ -216,7 +212,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "Beri tahu tim sebelum menutup pesanan",
-              body: "Penutupan pesanan langsung berlaku dan terlihat pelanggan. Sampaikan penutupan kepada kasir dan dapur lebih dulu. Pesanan baru yang berhenti tiba-tiba dapat mengejutkan tim, terutama saat jam makan siang penuh dan antrean dapur panjang.",
+              body: "Penutupan pesanan langsung berlaku di QR menu pelanggan. Beri tahu kasir dan dapur lebih dulu agar tim tidak terkejut saat pesanan berhenti mendadak.",
             },
           ],
         },
@@ -254,7 +250,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Jangan andalkan jam teks untuk menghentikan pesanan",
-              body: "Jika dapur kewalahan pukul 20:00, sebelum jam teks berakhir, gunakan Tutup Pesanan. Mengubah teks jam lebih awal juga tidak akan menghentikan pesanan yang sudah masuk ke sistem.",
+              body: "Gunakan Tutup Pesanan bila dapur kewalahan sebelum jam tutup. Mengubah teks jam operasional tidak menghentikan pesanan masuk.",
             },
           ],
         },
@@ -290,7 +286,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "id",
       title: "Menu, Foto Produk & Stok",
       summary:
-        "Menyusun menu, mengunggah foto produk, dan mengelola stok agar katalog publik dan POS selalu sinkron.",
+        "Susun menu, unggah foto produk, dan kelola ketersediaan stok.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-menu",
@@ -323,13 +319,11 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Pilih Tandai habis pada menu yang stoknya habis",
                   description:
                     "Menu berhenti tersedia untuk pesanan baru. Pelanggan tidak lagi dapat memesan item yang habis.",
-                  badge: "owner / admin / manager",
                 },
                 {
                   title: "Pilih Buka penjualan saat stok tersedia lagi",
                   description:
                     "Menu kembali muncul sebagai dapat dipesan di QR menu dan operasional kasir.",
-                  badge: "Buka penjualan",
                 },
               ],
             },
@@ -462,7 +456,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "id",
       title: "Tim, Peran & Matriks Akses",
       summary:
-        "Mengundang anggota tim dan memahami matriks akses: siapa yang boleh melihat dan melakukan apa di setiap peran.",
+        "Peran staf dan matriks izin untuk setiap aksi di Portal.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "interactive-role-matrix",
@@ -548,7 +542,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Hubungi dukungan onboarding Tampiloka",
                   description:
                     "Dukungan membuat undangan lewat Identity dengan peran yang dipilih untuk outlet Anda.",
-                  badge: "Identity / onboarding",
                 },
                 {
                   title: "Anggota memverifikasi email",
@@ -609,7 +602,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "id",
       title: "Laporan & Rekap Shift",
       summary:
-        "Membaca rekap shift dan laporan harian: penjualan, pembayaran, pembatalan, dan selisih kas dari perspektif owner.",
+        "Membaca rekap shift harian: penjualan, pembayaran, pembatalan, dan selisih kas.",
       readingTimeMinutes: 6,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-rekap",
@@ -665,7 +658,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Periksa Tagihan terbuka",
                   description:
                     "Tagihan terbuka adalah pekerjaan yang belum selesai, bukan pendapatan. Catat nilainya untuk tindak lanjut berikutnya.",
-                  badge: "Belum diterima",
                 },
                 {
                   title: "Lihat Unit dapur aktif",
@@ -678,7 +670,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Tunai + Non-tunai menjelaskan Total pendapatan diterima",
-              body: "Dua komponen pembayaran itu adalah cara tercepat memeriksa kewajaran rekap. Jika tunai fisik dan angka Tunai berbeda, selidiki selisihnya sebelum menganggap hari selesai. Panduan rekonsiliasi lengkap ada di track Kasir & Dapur.",
+              body: "Cocokkan kas fisik dengan angka Tunai sebelum menutup hari. Panduan rekonsiliasi lengkap ada di bagian Kasir & Dapur.",
             },
           ],
         },
@@ -742,7 +734,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "en",
       title: "Account Activation & Invitations",
       summary:
-        "How owner and team-member accounts are activated through invitations, and what invite recipients do on first sign-in.",
+        "Account activation via email invitation and first sign-in steps.",
       readingTimeMinutes: 5,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -775,7 +767,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Verify your email in Identity",
                   description:
                     "Click the verification link. Your account becomes active, and you set up sign-in at auth.tampiloka.site.",
-                  badge: "auth.tampiloka.site",
                 },
                 {
                   title: "Sign in through the Portal",
@@ -786,7 +777,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Pick your workspace",
                   description:
                     "The Portal shows the read-only Bisnis / Layanan / Outlet selector. Choose your outlet to start working.",
-                  badge: "Bisnis / Layanan / Outlet",
                 },
               ],
             },
@@ -798,7 +788,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
           blocks: [
             {
               type: "paragraph",
-              text: "For now the Portal is a read-only workspace selector with no self-serve create-staff form. Don't look for a create or invite staff button inside the Portal. The flow is not there yet.",
+              text: "The Portal is currently a read-only workspace selector with no self-serve form to create or invite staff.",
             },
             {
               type: "visual",
@@ -811,7 +801,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "No Create Staff button in the production Portal yet",
-              body: "Onboarding support creates staff invitations and assigns roles via Identity, not from inside the Portal. To add a team member, contact onboarding support with the name, email, and desired role.",
+              body: "Onboarding support creates staff invitations and assigns roles via Identity. Send the member's name, email, and desired role to add them.",
               items: [
                 "The Portal currently only selects a workspace: Bisnis / Layanan / Outlet.",
                 "Roles cannot be created or changed from inside the Portal.",
@@ -850,7 +840,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Forgot your password? Always via Identity",
-              body: "Use /forgot-password then /reset-password at auth.tampiloka.site. The /auth/sign-in page on tampiloka.site is the public entry that routes to Identity. Passwords are not reset on the sign-in page.",
+              body: "Use /forgot-password then /reset-password at auth.tampiloka.site. The /auth/sign-in page on tampiloka.site only routes to Identity and does not reset passwords.",
             },
           ],
         },
@@ -860,9 +850,9 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       slug: "outlet-controls",
       track: "owner-manager",
       locale: "en",
-      title: "Outlet Controls, Ordering Toggle & Policies",
+      title: "Manage Outlets, Online Ordering & Policies",
       summary:
-        "Manage the outlet profile, turn online ordering on or off, and set the operational policies the POS reads.",
+        "Outlet profile, online ordering switch, and POS operational policies.",
       readingTimeMinutes: 6,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-owner",
@@ -927,7 +917,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Choose Tutup Pesanan in Kontrol Pesanan Outlet",
                   description:
                     "The switch flips closed. New customers can no longer submit orders.",
-                  badge: "owner / admin / manager",
                 },
                 {
                   title: "Make sure already-received orders are still handled",
@@ -938,7 +927,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Choose Buka Pesanan when ready to accept again",
                   description:
                     "The switch returns to Outlet menerima pesanan, and customers can use the QR menu as usual.",
-                  badge: "Buka Pesanan",
                 },
               ],
             },
@@ -946,7 +934,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "warning",
               title: "Tell the team before closing ordering",
-              body: "Closing ordering takes effect immediately and is visible to customers. Brief the cashier and kitchen first. New orders stopping suddenly can surprise the team, especially at a packed lunch rush with a long kitchen queue.",
+              body: "Closing ordering takes effect immediately on the customer QR menu. Tell the cashier and kitchen first so they are not caught off guard when orders stop.",
             },
           ],
         },
@@ -984,7 +972,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Do not rely on hours text to stop orders",
-              body: "If the kitchen is overwhelmed at 20:00, before hours text ends, use Tutup Pesanan. Editing the hours text earlier will not stop orders that are already entering the system.",
+              body: "Use Tutup Pesanan if the kitchen is overwhelmed before closing time. Editing the operating-hours text does not stop incoming orders.",
             },
           ],
         },
@@ -1020,7 +1008,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "en",
       title: "Menu, Product Photos & Stock",
       summary:
-        "Build the menu, upload product photos, and manage stock so the public catalog and POS stay in sync.",
+        "Organize menus, upload product photos, and manage stock availability.",
       readingTimeMinutes: 8,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-menu",
@@ -1053,13 +1041,11 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Choose Tandai habis on the item that ran out",
                   description:
                     "The item stops being available for new orders. Customers can no longer order it.",
-                  badge: "owner / admin / manager",
                 },
                 {
                   title: "Choose Buka penjualan when stock is back",
                   description:
                     "The item becomes orderable again on the QR menu and in cashier operations.",
-                  badge: "Buka penjualan",
                 },
               ],
             },
@@ -1192,7 +1178,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "en",
       title: "Team, Roles & Access Matrix",
       summary:
-        "Invite team members and understand the access matrix: who may view and do what in each role.",
+        "Staff roles and the permission matrix for every Portal action.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "interactive-role-matrix",
@@ -1278,7 +1264,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Contact Tampiloka onboarding support",
                   description:
                     "Support creates the invitation via Identity with that role for your outlet.",
-                  badge: "Identity / onboarding",
                 },
                 {
                   title: "The member verifies their email",
@@ -1339,7 +1324,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
       locale: "en",
       title: "Shift Summaries & Daily Reports",
       summary:
-        "Read shift summaries and daily reports: sales, payments, cancellations, and cash differences from the owner's view.",
+        "Daily shift summaries: sales, payments, cancellations, and cash variance.",
       readingTimeMinutes: 6,
       lastUpdated: "2026-12-07",
       leadVisual: "pos-anatomy-rekap",
@@ -1395,7 +1380,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
                   title: "Check Tagihan terbuka",
                   description:
                     "Open bills are unfinished work, not revenue. Note the amount for follow-up.",
-                  badge: "Not yet received",
                 },
                 {
                   title: "Look at Unit dapur aktif",
@@ -1408,7 +1392,7 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
               type: "callout",
               tone: "info",
               title: "Cash + cashless explains total received",
-              body: "The two payment components are the fastest way to sanity-check a summary. If physical cash and the Tunai figure disagree, investigate the difference before you call the day done. The full reconciliation guide is in the Cashier & Kitchen track.",
+              body: "Reconcile physical cash against the Tunai figure before closing the day. See the Cashiers & Kitchen guide for full reconciliation steps.",
             },
           ],
         },

@@ -1,10 +1,9 @@
-import { Clock } from "lucide-react";
 import type { DocsPageMeta, DocsTrackMeta } from "@/lib/docs/manifest";
 import type { DocsLocale, DocsPageContent } from "@/lib/docs/types";
+import { getTrackLandingHref } from "@/lib/docs/registry";
 import { DocsBreadcrumbs } from "./breadcrumbs";
 import { localizeDocsHref } from "./localize";
 import { docsUiCopy } from "./ui-copy";
-import { getTrackLandingHref } from "@/lib/docs/registry";
 
 export interface DocsPageHeaderProps {
   locale: DocsLocale;
@@ -18,7 +17,7 @@ function formatDate(isoDate: string, locale: DocsLocale): string {
   if (Number.isNaN(date.getTime())) return isoDate;
   return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
   }).format(date);
 }
@@ -33,39 +32,32 @@ export function DocsPageHeader({ locale, meta, track, content }: DocsPageHeaderP
       <DocsBreadcrumbs
         items={[
           { label: copy.docsHome, href: localizeDocsHref("/docs", locale) },
-          { label: track.title[locale], href: getTrackLandingHref(track.id, locale) },
-          { label: meta.title[locale] },
+          { label: track.shortTitle[locale], href: getTrackLandingHref(track.id, locale) },
         ]}
       />
       <h1 className="docs__title">{meta.title[locale]}</h1>
       <p className="docs__summary">{meta.summary[locale]}</p>
 
-      {meta.badges.length > 0 ? (
-        <div className="docs__badges">
-          {meta.badges.map((badge) => (
-            <span key={badge.variant} className={`docs-badge docs-badge--${badge.variant}`}>
-              {badge.label[locale]}
-            </span>
-          ))}
-          {meta.isInternal && !meta.badges.some((badge) => badge.variant === "internal") ? (
-            <span className="docs-badge docs-badge--internal">🔒 Internal</span>
-          ) : null}
-        </div>
-      ) : null}
-
-      <div className="docs__meta">
-        <span className="docs-badge" aria-label={`${copy.readingTime}`}>
-          <Clock size={12} aria-hidden="true" />
+      <p className="docs-meta-line mt-4 flex flex-wrap items-center gap-x-2 border-t border-[#dfe5df] pt-3 text-[0.8125rem] text-[#64706a]">
+        {meta.isInternal ? (
+          <>
+            <span>{copy.internalTab}</span>
+            <span aria-hidden="true">·</span>
+          </>
+        ) : null}
+        <span>
           {readingTime} {copy.readingTime}
         </span>
         {lastUpdated ? (
-          <span>
-            {copy.lastUpdated}:{" "}
-            <time dateTime={lastUpdated}>{formatDate(lastUpdated, locale)}</time>
-          </span>
+          <>
+            <span aria-hidden="true">·</span>
+            <span>
+              {copy.lastUpdated}{" "}
+              <time dateTime={lastUpdated}>{formatDate(lastUpdated, locale)}</time>
+            </span>
+          </>
         ) : null}
-        <span>{track.shortTitle[locale]}</span>
-      </div>
+      </p>
     </header>
   );
 }

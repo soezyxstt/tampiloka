@@ -10,9 +10,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "product-overview",
       track: "getting-started",
       locale: "id",
-      title: "Gambaran Produk & Ekosistem",
+      title: "Gambaran Produk Tampiloka",
       summary:
-        "Mengenal ekosistem Tampiloka: katalog publik, POS kasir dan dapur, serta aplikasi Android dan desktop pada satu platform.",
+        "Katalog pelanggan, Portal POS, dan aplikasi Android/desktop dalam satu platform.",
       readingTimeMinutes: 5,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -23,7 +23,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka adalah satu platform untuk menjalankan outlet Anda. Pelanggan melihat katalog dan memesan, tim bekerja di POS, dan Anda mengawasi semuanya dari satu akun. Halaman ini menjelaskan peta besarnya. Detail alur kerja ada di track sesuai peran Anda.",
+              text: "Tampiloka menyatukan katalog pelanggan, POS kasir dan dapur, serta pengelolaan outlet dalam satu akun.",
             },
             {
               type: "visual",
@@ -40,21 +40,18 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Katalog Pelanggan",
                   description:
                     "Landing per outlet di subdomain pelanggan Anda. Pelanggan membuka QR menu, melihat menu dan foto, lalu mengirim pesanan.",
-                  badge: "Untuk pelanggan",
                   icon: "store",
                 },
                 {
                   title: "Portal Workspace",
                   description:
                     "Ruang kerja tim di app.tampiloka.site untuk kasir, pesanan, dapur, menu, meja, tagihan, dan staf.",
-                  badge: "Untuk tim",
                   icon: "monitor-smartphone",
                 },
                 {
                   title: "Identity",
                   description:
                     "Satu pintu masuk aman di auth.tampiloka.site untuk verifikasi email, lupa kata sandi, dan reset kata sandi.",
-                  badge: "Untuk semua pengguna",
                   icon: "shield-check",
                 },
               ],
@@ -67,7 +64,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Setiap domain menangani satu tanggung jawab. Pemisahan tugas ini menjaga sistem tetap aman dan mudah dirawat. Anda cukup mengingat dua domain yang paling sering dipakai: subdomain outlet Anda untuk pelanggan, dan app.tampiloka.site untuk tim.",
+              text: "Setiap domain menangani satu tugas. Dua domain yang paling sering dipakai sehari-hari adalah subdomain outlet Anda untuk pelanggan dan app.tampiloka.site untuk tim.",
             },
             {
               type: "table",
@@ -152,19 +149,16 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Pesanan muncul di Portal",
                   description:
                     "Tim melihat pesanan di tab Pesanan, menerimanya, lalu unit dapur masuk ke antrian tab Dapur.",
-                  badge: "Tab Pesanan & Dapur",
                 },
                 {
                   title: "Dapur menyelesaikan unit",
                   description:
                     "Dapur menandai unit selesai secara bertahap. Kasir memantau progresnya sebelum menagih pelanggan.",
-                  badge: "Tab Dapur",
                 },
                 {
                   title: "Kasir menagih dan menutup shift",
                   description:
                     "Tagihan dibayar tunai atau non-tunai di tab Tagihan. Di akhir shift, owner membaca Rekap Shift / Ringkasan Harian.",
-                  badge: "Tab Tagihan",
                 },
               ],
             },
@@ -181,8 +175,8 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   detail: "Tim masuk lewat app.tampiloka.site; urusan kata sandi ditangani auth.tampiloka.site.",
                 },
                 {
-                  label: "Sudah memilih track peran Anda",
-                  detail: "Owner & Manager, atau Kasir & Dapur. Lanjutkan di track berikutnya.",
+                  label: "Sudah memilih panduan sesuai peran Anda",
+                  detail: "Pemilik & Manajer, atau Kasir & Dapur. Lanjutkan ke bagian berikutnya.",
                 },
               ],
             },
@@ -194,9 +188,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "architecture-domains",
       track: "getting-started",
       locale: "id",
-      title: "Arsitektur Multi-Tenant & 4 Domain",
+      title: "Arsitektur Multi-Tenant & Empat Domain",
       summary:
-        "Bagaimana satu platform melayani banyak outlet secara terisolasi, dan empat domain utama yang membagi tanggung jawab sistem.",
+        "Pemisahan empat domain produksi dan isolasi data per outlet.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "multi-tenant-isolation",
@@ -207,7 +201,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka memisahkan empat tanggung jawab ke empat domain. Pemisahan tugas ini membuat setiap bagian lebih mudah diamankan dan dipelihara. Pemisahan tugas ini juga menjaga pengalaman pelanggan, ruang kerja tim, dan keamanan akun tetap rapi.",
+              text: "Tampiloka membagi halaman publik, autentikasi, ruang kerja tim, dan katalog outlet ke empat domain terpisah.",
             },
             {
               type: "visual",
@@ -316,7 +310,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Verifikasi email Anda",
                   description:
                     "Klik tautan verifikasi pada email undangan. Langkah ini mengaktifkan akun sebelum Anda masuk pertama kali.",
-                  badge: "auth.tampiloka.site",
                 },
                 {
                   title: "Masuk lewat Portal",
@@ -327,7 +320,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Lupa kata sandi? Kembali ke Identity",
                   description:
                     "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Jangan mencari menu reset di dalam Portal.",
-                  badge: "PKCE S256",
                 },
               ],
             },
@@ -385,9 +377,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "choose-your-role",
       track: "getting-started",
       locale: "id",
-      title: "Pilih Peran & Panduan Anda",
+      title: "Pilih Panduan Sesuai Peran Anda",
       summary:
-        "Pemilik, manager, kasir, atau dapur: temukan panduan yang sesuai peran Anda dan urutan bacaan yang disarankan.",
+        "Urutan baca untuk pemilik, manajer, kasir, dan tim dapur.",
       readingTimeMinutes: 4,
       lastUpdated: "2026-12-07",
       leadVisual: "role-picker-cards",
@@ -398,14 +390,14 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Peran Anda menentukan panduan mana yang paling berguna hari ini. Anda tetap bisa membaca track lain nanti. Mulai dari track yang paling dekat dengan pekerjaan harian Anda.",
+              text: "Mulai dari panduan yang paling dekat dengan pekerjaan harian Anda. Anda tetap dapat membaca bagian lain kapan saja.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "Empat peran utama di outlet",
               caption:
-                "Pemilik, Manajer, Kasir, dan Dapur masing-masing mendapatkan track bacaannya sendiri, dengan Staf dan Pembaca sebagai peran pendukung.",
+                "Pemilik, Manajer, Kasir, dan Dapur masing-masing memiliki panduan bacaannya sendiri, dengan Staf dan Pembaca sebagai peran pendukung.",
             },
             {
               type: "cards",
@@ -415,28 +407,24 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Pemilik (owner)",
                   description:
                     "Mengaktifkan akun, mengendalikan outlet, meninjau laporan shift, dan memastikan tim bekerja dengan peran yang benar.",
-                  badge: "Track Owner & Manager",
                   icon: "crown",
                 },
                 {
                   title: "Admin & Manajer",
                   description:
                     "Mengoperasikan outlet sehari-hari: membuka dan menutup pesanan, menandai menu habis, dan membaca rekap shift.",
-                  badge: "Track Owner & Manager",
                   icon: "building-2",
                 },
                 {
                   title: "Kasir",
                   description:
                     "Membuka shift, menerima pesanan, menagih pembayaran, dan menutup shift dengan rekonsiliasi kas.",
-                  badge: "Track Kasir & Dapur",
                   icon: "calculator",
                 },
                 {
                   title: "Dapur",
                   description:
                     "Mengelola antrian unit dapur dari pesanan masuk hingga selesai, dan memberi tanda unit yang siap.",
-                  badge: "Track Kasir & Dapur",
                   icon: "chef-hat",
                 },
               ],
@@ -460,7 +448,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Aktivasi akun & undangan",
                   description:
                     "Pelajari cara akun Anda dan tim diaktifkan, termasuk verifikasi email pertama kali.",
-                  badge: "Owner & Manager",
                 },
                 {
                   title: "Kendali outlet, menu, lalu tim",
@@ -468,7 +455,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                     "Lanjut ke toggle pesanan, menu dan stok, tim dan peran, terakhir laporan shift. Urutan ini sama dengan urutan hari pertama operasional.",
                 },
                 {
-                  title: "Baru kemudian intip track Kasir & Dapur",
+                  title: "Baru kemudian intip panduan Kasir & Dapur",
                   description:
                     "Tidak wajib di hari pertama, tetapi berguna saat Anda melatih kasir baru atau memeriksa antrean dapur.",
                 },
@@ -479,14 +466,14 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
               title: "Jika Anda kasir atau dapur",
               steps: [
                 {
-                  title: "Loncat ke track Kasir & Dapur",
+                  title: "Loncat ke panduan Kasir & Dapur",
                   description:
                     "Mulai dari pemasangan aplikasi (web, APK, desktop) dan langkah masuk yang benar dengan akun Anda.",
                 },
                 {
                   title: "Ikuti alur satu shift utuh",
                   description:
-                    "Buka shift, terima dan proses pesanan, tagih pembayaran, lalu tutup shift sesuai urutan halaman di track itu.",
+                    "Buka shift, terima dan proses pesanan, tagih pembayaran, lalu tutup shift sesuai urutan halaman di bagian itu.",
                 },
                 {
                   title: "Kembali ke sini bila bingung istilah",
@@ -507,15 +494,15 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
             },
             {
               type: "table",
-              caption: "Sekilas peran dan track bacaannya",
+              caption: "Sekilas peran dan panduan bacaannya",
               headers: ["Peran", "Label di Portal", "Mulai dari"],
               rows: [
-                ["owner", "Pemilik", "Track Owner & Manager"],
-                ["admin", "Admin", "Track Owner & Manager"],
-                ["manager", "Manajer", "Track Owner & Manager"],
-                ["cashier", "Kasir", "Track Kasir & Dapur"],
-                ["kitchen", "Dapur", "Track Kasir & Dapur"],
-                ["staff", "Staf", "Track Kasir & Dapur (presensi & bantuan meja)"],
+                ["owner", "Pemilik", "Panduan Pemilik & Manajer"],
+                ["admin", "Admin", "Panduan Pemilik & Manajer"],
+                ["manager", "Manajer", "Panduan Pemilik & Manajer"],
+                ["cashier", "Kasir", "Panduan Kasir & Dapur"],
+                ["kitchen", "Dapur", "Panduan Kasir & Dapur"],
+                ["staff", "Staf", "Panduan Kasir & Dapur (presensi & bantuan meja)"],
                 ["viewer", "Pembaca", "Baca sesuai kebutuhan; akses lihat-saja"],
               ],
             },
@@ -535,9 +522,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "product-overview",
       track: "getting-started",
       locale: "en",
-      title: "Product Overview & Ecosystem",
+      title: "Tampiloka Product Overview",
       summary:
-        "Meet the Tampiloka ecosystem: the public catalog, cashier and kitchen POS, and the Android and desktop apps on one platform.",
+        "Customer catalog, POS Portal, and Android/desktop apps in one platform.",
       readingTimeMinutes: 5,
       lastUpdated: "2026-12-07",
       leadVisual: "system-architecture",
@@ -548,7 +535,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka is one platform for running your outlet. Customers browse the catalog and order, your team works in the POS, and you oversee everything from one account. Start with the big picture here, then read the detailed workflows in the track for your role.",
+              text: "Tampiloka brings your customer catalog, cashier and kitchen POS, and outlet controls into one account.",
             },
             {
               type: "visual",
@@ -565,21 +552,18 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Customer Catalog",
                   description:
                     "Your outlet landing page on your customer subdomain. Customers open the QR menu, browse the menu and photos, then place an order.",
-                  badge: "For customers",
                   icon: "store",
                 },
                 {
                   title: "Workspace Portal",
                   description:
                     "Your team's workspace at app.tampiloka.site for cashier, orders, kitchen, menu, tables, bills, and staff.",
-                  badge: "For your team",
                   icon: "monitor-smartphone",
                 },
                 {
                   title: "Identity",
                   description:
                     "One secure front door at auth.tampiloka.site for email verification, forgot password, and password reset.",
-                  badge: "For every user",
                   icon: "shield-check",
                 },
               ],
@@ -592,7 +576,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Each domain owns one responsibility, which keeps the platform secure and easy to maintain. You only need to remember the two you use most: your outlet subdomain for customers, and app.tampiloka.site for your team.",
+              text: "Each domain owns one job. The two you use daily are your outlet subdomain for customers and app.tampiloka.site for your team.",
             },
             {
               type: "table",
@@ -677,19 +661,16 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "The order appears in the Portal",
                   description:
                     "Your team sees the order in the Pesanan tab, accepts it, and kitchen units enter the Dapur queue.",
-                  badge: "Pesanan & Dapur tabs",
                 },
                 {
                   title: "The kitchen completes units",
                   description:
                     "The kitchen marks units done step by step. The cashier watches progress before billing the customer.",
-                  badge: "Dapur tab",
                 },
                 {
                   title: "Cashier bills and closes the shift",
                   description:
                     "Customers pay bills in cash or cashless in the Tagihan tab. At shift end, the owner reads Rekap Shift / Ringkasan Harian.",
-                  badge: "Tagihan tab",
                 },
               ],
             },
@@ -719,9 +700,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "architecture-domains",
       track: "getting-started",
       locale: "en",
-      title: "Multi-Tenant Architecture & 4 Domains",
+      title: "Multi-Tenant Architecture & Four Domains",
       summary:
-        "How one platform serves many outlets in isolation, and the four core domains that divide the system's responsibilities.",
+        "Four production domains and strict data isolation per outlet.",
       readingTimeMinutes: 7,
       lastUpdated: "2026-12-07",
       leadVisual: "multi-tenant-isolation",
@@ -732,7 +713,7 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka assigns one responsibility to each of four domains. The separation makes every part easier to secure and maintain. It also keeps customer pages, team workspaces, and account security separate.",
+              text: "Tampiloka splits public pages, authentication, the team workspace, and per-outlet catalogs across four domains.",
             },
             {
               type: "visual",
@@ -841,7 +822,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Verify your email",
                   description:
                     "Click the verification link in the invitation email. Verification activates your account before your first sign-in.",
-                  badge: "auth.tampiloka.site",
                 },
                 {
                   title: "Sign in through the Portal",
@@ -852,7 +832,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Forgot your password? Return to Identity",
                   description:
                     "Use /forgot-password then /reset-password at auth.tampiloka.site. Do not look for a reset menu inside the Portal.",
-                  badge: "PKCE S256",
                 },
               ],
             },
@@ -910,9 +889,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "choose-your-role",
       track: "getting-started",
       locale: "en",
-      title: "Choose Your Role & Guide",
+      title: "Choose the Guide for Your Role",
       summary:
-        "Owner, manager, cashier, or kitchen: find the guide that matches your role and the recommended reading order.",
+        "Reading order for owners, managers, cashiers, and kitchen teams.",
       readingTimeMinutes: 4,
       lastUpdated: "2026-12-07",
       leadVisual: "role-picker-cards",
@@ -923,14 +902,14 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Your role decides which guide is most useful today. You can read the other track later. Start with the track closest to your daily work.",
+              text: "Start with the guide closest to your daily work. You can read the other sections anytime.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "The four main roles at an outlet",
               caption:
-                "Owner, Manager, Cashier, and Kitchen each get their own reading track, with Staff and Viewer as supporting roles.",
+                "Owner, Manager, Cashier, and Kitchen each get their own reading guide, with Staff and Viewer as supporting roles.",
             },
             {
               type: "cards",
@@ -940,28 +919,24 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Owner (Pemilik)",
                   description:
                     "Activates the account, controls the outlet, reviews shift reports, and makes sure the team works with the right roles.",
-                  badge: "Owner & Manager track",
                   icon: "crown",
                 },
                 {
                   title: "Admin & Manager (Manajer)",
                   description:
                     "Runs the outlet day to day: opening and closing ordering, marking menus sold out, and reading shift summaries.",
-                  badge: "Owner & Manager track",
                   icon: "building-2",
                 },
                 {
                   title: "Cashier (Kasir)",
                   description:
                     "Opens the shift, accepts orders, takes payments, and closes the shift with cash reconciliation.",
-                  badge: "Cashier & Kitchen track",
                   icon: "calculator",
                 },
                 {
                   title: "Kitchen (Dapur)",
                   description:
                     "Works the kitchen unit queue from incoming order to done, and flags units that are ready.",
-                  badge: "Cashier & Kitchen track",
                   icon: "chef-hat",
                 },
               ],
@@ -985,7 +960,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
                   title: "Account activation & invitations",
                   description:
                     "Learn how your account and your team's accounts are activated, including first-time email verification.",
-                  badge: "Owner & Manager",
                 },
                 {
                   title: "Outlet controls, then menu, then team",

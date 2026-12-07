@@ -3,21 +3,13 @@ import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Clock, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import { DOCS_TRACKS, getTrackPages } from "@/lib/docs/manifest";
-import {
-  LOCKED_INTERNAL_TRACK_DESCRIPTION,
-  getTrackLandingHref,
-} from "@/lib/docs/registry";
+import { LOCKED_INTERNAL_TRACK_DESCRIPTION } from "@/lib/docs/registry";
 import { createPageMetadata } from "@/lib/seo";
-import { DocsVisual } from "@/components/docs/visuals";
-import { DocsBreadcrumbs } from "@/components/docs/shell/breadcrumbs";
-import { DocsSearchTrigger } from "@/components/docs/shell/search-trigger";
-import { DOCS_TRACK_ICONS } from "@/components/docs/shell/track-icons";
 import { localizeDocsHref } from "@/components/docs/shell/localize";
-import { docsUiCopy } from "@/components/docs/shell/ui-copy";
 
 interface DocsLandingProps {
   params: Promise<{ locale: string }>;
@@ -33,8 +25,8 @@ export async function generateMetadata({ params }: DocsLandingProps): Promise<Me
     title: locale === "id" ? "Dokumentasi Tampiloka" : "Tampiloka Documentation",
     description:
       locale === "id"
-        ? "Panduan menggunakan Tampiloka untuk pemilik, manajer, kasir, dan dapur, dari gambaran produk sampai pekerjaan harian di POS."
-        : "Guides for using Tampiloka as an owner, manager, cashier, or kitchen team member, from the product overview to daily POS work.",
+        ? "Panduan produk dan operasional harian untuk pemilik, manajer, kasir, dan dapur."
+        : "Product and daily operations guides for owners, managers, cashiers, and kitchen teams.",
     imageAlt: "Tampiloka",
   });
 }
@@ -44,148 +36,108 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
   if (!hasLocale(locales, requestedLocale)) notFound();
   const locale = requestedLocale as Locale;
   setRequestLocale(locale);
-  const copy = docsUiCopy(locale);
 
   const session = await getAdminSession().catch(() => null);
-  const isInternalAuthorized = Boolean(session);
+  const isAdmin = Boolean(session);
 
   const publicTracks = DOCS_TRACKS.filter((track) => !track.isInternal);
   const internalTrack = DOCS_TRACKS.find((track) => track.id === "internal");
-  const quickStartPages = publicTracks
-    .map((track) => getTrackPages(track.id)[0])
-    .filter(Boolean);
+  const internalPages = isAdmin ? getTrackPages("internal") : [];
 
   return (
     <div className="docs__content">
-      <DocsBreadcrumbs items={[{ label: copy.docsHome }]} />
-
       <h1 className="docs__title">
-        {locale === "id" ? "Dokumentasi Tampiloka" : "Tampiloka Documentation"}
+        {locale === "id" ? "Dokumentasi" : "Documentation"}
       </h1>
       <p className="docs__summary">
         {locale === "id"
-          ? "Panduan untuk pemilik usaha, manajer, kasir, dan tim dapur, ditambah dokumentasi internal untuk tim Tampiloka."
-          : "Guides for business owners, managers, cashiers, and kitchen teams, plus internal documentation for the Tampiloka team."}
+          ? "Panduan produk dan operasional harian untuk pemilik, manajer, kasir, dan dapur."
+          : "Product and daily operations guides for owners, managers, cashiers, and kitchen teams."}
       </p>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <DocsSearchTrigger locale={locale} />
-        <span className="text-sm text-slate-500">
-          {locale === "id"
-            ? "Tekan Ctrl/⌘ + K untuk mencari panduan dari halaman dokumentasi mana pun."
-            : "Press Ctrl/⌘ + K to search guides from any documentation page."}
-        </span>
-      </div>
-
-      {/* -- Interactive 4-track role cards -- */}
-      <div className="docs-tracks" role="list">
-        {DOCS_TRACKS.map((track) => {
-          const Icon = DOCS_TRACK_ICONS[track.id];
-          const pages = getTrackPages(track.id).filter((page) => !page.isInternal || isInternalAuthorized);
-          const totalMinutes = getTrackPages(track.id).reduce(
-            (sum, page) => sum + page.readingTimeMinutes,
-            0,
-          );
-          const href =
-            track.id === "internal"
-              ? localizeDocsHref("/docs/internal", locale)
-              : getTrackLandingHref(track.id, locale);
-          const locked = track.isInternal && !isInternalAuthorized;
+      <div className="docs-directory">
+        {publicTracks.map((track) => {
+          const pages = getTrackPages(track.id).filter((page) => !page.isInternal);
           return (
-            <Link
+            <section
               key={track.id}
-              href={href}
-              role="listitem"
-              className={`docs-track-card${track.isInternal ? " docs-track-card--internal" : ""}`}
+              className="docs-directory__group"
+              aria-labelledby={`docs-track-${track.id}`}
             >
-              <span className="docs-track-card__icon" aria-hidden="true">
-                <Icon size={22} />
-              </span>
-              <span className="docs-badge docs-card__badge">
-                {track.badge[locale]}
-                {track.isInternal ? " 🔒" : ""}
-              </span>
-              <h2 className="docs-track-card__title">{track.title[locale]}</h2>
-              <p className="docs-track-card__description">
-                {locked
-                  ? LOCKED_INTERNAL_TRACK_DESCRIPTION[locale]
-                  : track.description[locale]}
-              </p>
-              <span className="docs-track-card__meta inline-flex items-center gap-2">
-                {locked ? (
-                  <>
-                    <Lock size={13} aria-hidden="true" />
-                    {copy.internalLockedCta}
-                  </>
-                ) : (
-                  <>
-                    {pages.length}{" "}
-                    {locale === "id" ? "panduan" : "guides"} · ±{totalMinutes}{" "}
-                    {copy.minutesUnit}
-                  </>
-                )}
-              </span>
-            </Link>
+              <h2 id={`docs-track-${track.id}`} className="docs-directory__group-title">
+                {track.shortTitle[locale]}
+              </h2>
+              <p className="docs-directory__group-desc">{track.description[locale]}</p>
+              <ul className="docs-directory__list">
+                {pages.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      href={localizeDocsHref(page.href, locale)}
+                      className="docs-directory__row"
+                    >
+                      <div className="min-w-0">
+                        <div className="docs-directory__title">{page.title[locale]}</div>
+                        <p className="docs-directory__summary">{page.summary[locale]}</p>
+                      </div>
+                      <span className="docs-directory__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           );
         })}
-      </div>
 
-      {!isInternalAuthorized && internalTrack ? (
-        <div className="docs-internal-banner" role="note" style={{ marginTop: "1.5rem" }}>
-          <Lock aria-hidden="true" />
-          <p>
-            <strong>{copy.internalLockedTitle}.</strong> {copy.internalLockedBody}{" "}
-            <Link
-              href={localizeDocsHref("/docs/internal", locale)}
-              style={{ fontWeight: 600, textDecoration: "underline" }}
+        {internalTrack ? (
+          isAdmin ? (
+            <section
+              className="docs-directory__group"
+              aria-labelledby="docs-track-internal"
             >
-              {copy.internalLockedCta}
-            </Link>
-          </p>
-        </div>
-      ) : null}
-
-      {/* -- Quick-start visual overview -- */}
-      <section id="quick-start" className="docs-section" data-docs-section aria-labelledby="docs-quickstart-heading">
-        <h2 id="docs-quickstart-heading" className="docs-section__heading" data-docs-heading>
-          {locale === "id" ? "Langkah awal sesuai peran Anda" : "First steps for your role"}
-        </h2>
-        <DocsVisual
-          visualId="system-architecture"
-          locale={locale}
-          title={locale === "id" ? "Arsitektur sistem Tampiloka" : "Tampiloka system architecture"}
-        />
-        <p className="docs-paragraph">
-          {locale === "id"
-            ? "Panduan awal untuk tiap jalur: baca gambaran produk terlebih dahulu, lalu ikuti panduan sesuai peran Anda."
-            : "A starting guide for each path: read the product overview first, then follow the guide for your role."}
-        </p>
-        <ol className="docs-steps__list" style={{ marginTop: "1rem" }}>
-          {quickStartPages.map((page, index) => (
-            <li key={page.slug} className="docs-step">
-              <span className="docs-step__index" aria-hidden="true">
-                {index + 1}
-              </span>
-              <div>
-                <div className="docs-step__head">
-                  <Link
-                    href={localizeDocsHref(page.href, locale)}
-                    className="docs-step__title"
-                    style={{ textDecoration: "none" }}
-                  >
-                    {page.title[locale]}
-                  </Link>
-                  <span className="docs-step__badge inline-flex items-center gap-1">
-                    <Clock size={11} aria-hidden="true" />
-                    {page.readingTimeMinutes} {copy.minutesUnit}
-                  </span>
-                </div>
-                <p className="docs-step__description">{page.summary[locale]}</p>
+              <h2 id="docs-track-internal" className="docs-directory__group-title">
+                {internalTrack.shortTitle[locale]}
+              </h2>
+              <p className="docs-directory__group-desc">{internalTrack.description[locale]}</p>
+              <ul className="docs-directory__list">
+                {internalPages.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      href={localizeDocsHref(page.href, locale)}
+                      className="docs-directory__row"
+                    >
+                      <div className="min-w-0">
+                        <div className="docs-directory__title">{page.title[locale]}</div>
+                        <p className="docs-directory__summary">{page.summary[locale]}</p>
+                      </div>
+                      <span className="docs-directory__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <div className="border-t border-[#dfe5df] pt-6 mt-2 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-[#59665e]">
+                <Lock size={14} className="shrink-0 text-[#64706a]" aria-hidden="true" />
+                <span className="font-medium text-[#15241e]">
+                  {internalTrack.shortTitle[locale]}
+                </span>
+                <span>{LOCKED_INTERNAL_TRACK_DESCRIPTION[locale]}</span>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+              <Link
+                href={localizeDocsHref("/docs/internal", locale)}
+                className="text-sm font-medium text-[#15803d] hover:text-[#116d35] transition-colors"
+              >
+                {locale === "id" ? "Masuk admin" : "Admin sign in"}
+              </Link>
+            </div>
+          )
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -14,7 +14,6 @@ import { DocsAdjacentNav } from "@/components/docs/shell/adjacent-nav";
 import { DocsContentRenderer } from "@/components/docs/shell/content-renderer";
 import { DocsInternalGate } from "@/components/docs/shell/internal-gate";
 import { DocsPageHeader } from "@/components/docs/shell/page-header";
-import { DocsVisual } from "@/components/docs/visuals";
 
 export const dynamic = "force-dynamic";
 
@@ -71,12 +70,6 @@ export default async function InternalDocsArticlePage({ params }: InternalDocsPa
   return (
     <div className="docs__content">
       <DocsPageHeader locale={locale} meta={meta} track={trackMeta} content={content} />
-
-      {content.leadVisual ? (
-        <div style={{ marginTop: "2rem" }}>
-          <DocsVisual visualId={content.leadVisual} locale={locale} />
-        </div>
-      ) : null}
 
       <DocsContentRenderer page={content} locale={locale} />
 

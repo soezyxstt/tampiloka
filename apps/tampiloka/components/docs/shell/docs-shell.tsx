@@ -2,16 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Lock, Menu, Search, X } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import type { DocsNavTrack, DocsSearchEntry, DocsTrackId } from "@/lib/docs/registry";
 import type { DocsLocale } from "@/lib/docs/types";
 import { DocsSidebar } from "./sidebar";
 import { DocsSearchModal } from "./search-modal";
 import { DocsToc } from "./toc";
-import { DOCS_TRACK_ICONS } from "./track-icons";
 import { docsUiCopy } from "./ui-copy";
-
-export const DOCS_SEARCH_OPEN_EVENT = "tampiloka:docs-open-search";
 
 export interface DocsShellProps {
   children: ReactNode;
@@ -38,13 +35,6 @@ function parseDocsRoute(pathname: string | null): {
   return { track, slug: segments[2] ?? null };
 }
 
-/** Client trigger used by the landing hero / server pages to open ⌘K search. */
-export function openDocsSearch() {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(DOCS_SEARCH_OPEN_EVENT));
-  }
-}
-
 export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps) {
   // Note: `isInternalAuthorized` is already baked into the server-built
   // `nav` / `searchIndex` props (locked internal group, filtered search),
@@ -53,7 +43,6 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [roleFilter, setRoleFilter] = useState<DocsTrackId | "all">("all");
 
   const { track: activeTrack, slug: activeSlug } = useMemo(
     () => parseDocsRoute(pathname),
@@ -68,112 +57,56 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
     setSidebarOpen(false);
   }
 
-  // ⌘K / Ctrl-K toggles search, "tampiloka:docs-open-search" opens it.
+  // Cmd/Ctrl + K toggles search; Escape closes the mobile sidebar drawer.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setSearchOpen((current) => !current);
+        return;
+      }
+      if (event.key === "Escape" && sidebarOpen && !searchOpen) {
+        setSidebarOpen(false);
       }
     }
-    function onOpenEvent() {
-      setSearchOpen(true);
-    }
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener(DOCS_SEARCH_OPEN_EVENT, onOpenEvent);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener(DOCS_SEARCH_OPEN_EVENT, onOpenEvent);
     };
-  }, []);
+  }, [sidebarOpen, searchOpen]);
 
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
 
-  const currentTrackTitle =
-    nav.find((track) => track.id === activeTrack)?.shortTitle ?? copy.docsHome;
+  const mobileMenuLabel = activeTrack
+    ? (nav.find((track) => track.id === activeTrack)?.shortTitle ?? copy.menu)
+    : copy.menu;
 
   return (
     <>
-      {/* ── Top utility bar: role filter tabs + search + mobile toggle ── */}
-      {/* Static (not sticky): scrolls naturally with the site header so the
-          sidebar and TOC rails stick cleanly to the viewport top (--docs-sticky-top). */}
-      <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
-          <button
-            type="button"
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 transition hover:border-emerald-300 hover:text-emerald-700 max-[860px]:inline-flex min-[861px]:hidden"
-            aria-expanded={sidebarOpen}
-            aria-controls="docs-sidebar"
-            aria-label={sidebarOpen ? copy.closeMenu : copy.openMenu}
-            onClick={() => setSidebarOpen((current) => !current)}
-          >
-            {sidebarOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
-            {copy.menu}
-          </button>
+      {/* Single slim mobile utility bar (<= 860px only; zero extra desktop top bar) */}
+      <div className="docs-mobile-bar flex h-12 items-center justify-between gap-3 border-b border-[#dfe5df] bg-[#fcfdfb] px-[6%] min-[861px]:hidden">
+        <button
+          type="button"
+          className="inline-flex min-h-9 min-w-0 items-center gap-2 rounded-lg px-1.5 text-sm font-medium text-[#15241e] transition hover:text-[#15803d]"
+          aria-expanded={sidebarOpen}
+          aria-controls="docs-sidebar"
+          aria-label={sidebarOpen ? copy.closeMenu : copy.openMenu}
+          onClick={() => setSidebarOpen((current) => !current)}
+        >
+          <Menu size={18} className="flex-none text-[#36463d]" aria-hidden="true" />
+          <span className="truncate">{mobileMenuLabel}</span>
+        </button>
 
-          <div
-            role="tablist"
-            aria-label={copy.roleFilterLabel}
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={roleFilter === "all"}
-              onClick={() => setRoleFilter("all")}
-              className={`inline-flex min-h-9 items-center rounded-full px-3 text-[0.8125rem] font-semibold transition ${
-                roleFilter === "all"
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"
-              }`}
-            >
-              {copy.allRoles}
-            </button>
-            {nav.map((track) => {
-              const Icon = DOCS_TRACK_ICONS[track.id];
-              const selected = roleFilter === track.id;
-              return (
-                <button
-                  key={track.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setRoleFilter(track.id)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-semibold transition ${
-                    selected
-                      ? track.isInternal
-                        ? "bg-slate-900 text-white"
-                        : "bg-emerald-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"
-                  }`}
-                >
-                  <Icon size={13} aria-hidden="true" />
-                  {copy.trackTabs[track.id] ?? track.shortTitle}
-                  {track.isInternal ? (
-                    track.locked ? (
-                      <Lock size={11} aria-hidden="true" />
-                    ) : (
-                      <span aria-hidden="true">🔒</span>
-                    )
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="inline-flex min-h-10 flex-none items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-500 transition hover:border-emerald-300 hover:bg-white hover:text-slate-900"
-            aria-label={`${copy.searchTitle} (⌘K)`}
-          >
-            <Search size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">{copy.searchButton}</span>
-            <kbd className="hidden rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-slate-500 md:inline">
-              ⌘K
-            </kbd>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={openSearch}
+          className="inline-flex h-9 flex-none items-center gap-1.5 rounded-lg border border-[#dfe5df] bg-white px-3 text-sm font-medium text-[#59665e] transition hover:border-[#cddad0] hover:text-[#15241e]"
+          aria-label={copy.searchTitle}
+        >
+          <Search size={16} aria-hidden="true" />
+          <span>{copy.searchShort}</span>
+        </button>
       </div>
 
       {/* Mobile sidebar backdrop */}
@@ -181,7 +114,7 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
         <button
           type="button"
           aria-label={copy.closeMenu}
-          className="fixed inset-0 z-30 cursor-default bg-slate-950/40 min-[861px]:hidden"
+          className="fixed inset-0 z-50 cursor-default bg-[#15241e]/35 backdrop-blur-[2px] min-[861px]:hidden"
           onClick={closeSidebar}
         />
       ) : null}
@@ -197,17 +130,12 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
             locale={locale}
             activeTrack={activeTrack}
             activeSlug={activeSlug}
-            activeFilter={roleFilter}
             onNavigate={closeSidebar}
+            onOpenSearch={openSearch}
           />
         </aside>
 
-        <div className="docs__main">
-          <div className="docs__mobilebar" style={{ margin: "-0.5rem -1.25rem 1rem" }}>
-            <span className="docs__mobilebar-title">{currentTrackTitle}</span>
-          </div>
-          {children}
-        </div>
+        <div className="docs__main">{children}</div>
 
         <aside className="docs__toc" aria-label={copy.onThisPage}>
           <DocsToc locale={locale} />
@@ -220,7 +148,6 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
         onClose={() => setSearchOpen(false)}
         entries={searchIndex}
         locale={locale}
-        activeTrack={roleFilter}
       />
     </>
   );

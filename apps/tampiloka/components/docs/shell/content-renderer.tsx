@@ -18,7 +18,6 @@ import type {
 import { DocsVisual } from "@/components/docs/visuals";
 import { DocsCodeBlock } from "./code-block";
 import { localizeDocsHref } from "./localize";
-import { docsIconForKey } from "./track-icons";
 
 /** Render plain text with inline `code` spans preserved as <code>. */
 function renderInline(text: string) {
@@ -101,7 +100,6 @@ function renderBlock(block: DocsBlock, locale: DocsLocale, key: number) {
                 <div>
                   <div className="docs-step__head">
                     <h4 className="docs-step__title">{step.title}</h4>
-                    {step.badge ? <span className="docs-step__badge">{step.badge}</span> : null}
                   </div>
                   <p className="docs-step__description">{renderInline(step.description)}</p>
                   {step.code ? <code className="docs-step__code">{step.code}</code> : null}
@@ -159,21 +157,15 @@ function renderBlock(block: DocsBlock, locale: DocsLocale, key: number) {
       return (
         <div key={key} className={`docs-cards docs-cards--${block.columns ?? 2}`}>
           {block.items.map((item) => {
-            const Icon = docsIconForKey(item.icon);
             const href = resolveHref(item.href, locale);
             const inner = (
               <>
-                <span className="docs-card__icon" aria-hidden="true">
-                  <Icon size={18} />
-                </span>
-                {item.badge ? (
-                  <span className="docs-badge docs-card__badge">{item.badge}</span>
-                ) : null}
                 <h4 className="docs-card__title">{item.title}</h4>
                 <p className="docs-card__description">{renderInline(item.description)}</p>
                 {href ? (
-                  <span className="docs-card__cta">
-                    {locale === "id" ? "Buka panduan" : "Open guide"} <ArrowRight size={13} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} />
+                  <span className="docs-card__cta inline-flex items-center gap-1">
+                    <span>{locale === "id" ? "Buka panduan" : "Open guide"}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
                   </span>
                 ) : null}
               </>
@@ -224,16 +216,16 @@ function renderBlock(block: DocsBlock, locale: DocsLocale, key: number) {
                   <th scope="col">
                     {block.leftTitle}
                     {block.leftBadge ? (
-                      <span className="docs-badge docs-badge--green" style={{ marginLeft: "0.5rem" }}>
-                        {block.leftBadge}
+                      <span className="ml-1.5 font-normal text-[#59665e]">
+                        ({block.leftBadge})
                       </span>
                     ) : null}
                   </th>
                   <th scope="col">
                     {block.rightTitle}
                     {block.rightBadge ? (
-                      <span className="docs-badge docs-badge--slate" style={{ marginLeft: "0.5rem" }}>
-                        {block.rightBadge}
+                      <span className="ml-1.5 font-normal text-[#59665e]">
+                        ({block.rightBadge})
                       </span>
                     ) : null}
                   </th>
@@ -255,16 +247,26 @@ function renderBlock(block: DocsBlock, locale: DocsLocale, key: number) {
 
     case "badges":
       return (
-        <div key={key} className="docs-badges">
+        <dl
+          key={key}
+          className="mb-7 divide-y divide-[#dfe5df] border-y border-[#dfe5df]"
+        >
           {block.items.map((item) => (
-            <div key={item.label} className="docs-badges__item">
-              <span className={`docs-badge docs-badge--${item.tone ?? "green"}`}>{item.label}</span>
+            <div
+              key={item.label}
+              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4"
+            >
+              <dt className="min-w-[10rem] flex-none text-sm font-semibold text-[#15241e]">
+                {item.label}
+              </dt>
               {item.description ? (
-                <span className="docs-badges__description">{renderInline(item.description)}</span>
+                <dd className="m-0 text-sm leading-relaxed text-[#59665e]">
+                  {renderInline(item.description)}
+                </dd>
               ) : null}
             </div>
           ))}
-        </div>
+        </dl>
       );
 
     default:

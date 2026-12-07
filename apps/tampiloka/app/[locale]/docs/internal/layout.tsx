@@ -3,11 +3,10 @@ import type { ReactNode } from "react";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
+import { Lock } from "lucide-react";
 import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import { DocsInternalGate } from "@/components/docs/shell/internal-gate";
-import { docsUiCopy } from "@/components/docs/shell/ui-copy";
 
 export const dynamic = "force-dynamic";
 
@@ -39,17 +38,15 @@ export default async function InternalDocsLayout({ children, params }: InternalD
     return <DocsInternalGate locale={locale} />;
   }
 
-  const copy = docsUiCopy(locale);
   const email = (session as { user?: { email?: string } }).user?.email;
 
   return (
     <>
-      <div className="docs-internal-banner" role="status">
-        <ShieldCheck aria-hidden="true" />
-        <p>
-          <strong>{copy.internalModeActive}</strong>
-          {email ? <> · {email}</> : null}. {copy.internalModeBody}
-        </p>
+      <div className="docs-internal-strip" role="status">
+        <Lock size={13} aria-hidden="true" />
+        <span>
+          Internal{email ? <> · {email}</> : null}
+        </span>
       </div>
       {children}
     </>

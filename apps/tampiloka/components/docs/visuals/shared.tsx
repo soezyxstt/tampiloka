@@ -8,22 +8,22 @@ export function pick(locale: DocsLocale, value: L): string {
   return value[locale];
 }
 
-/** Brand-system palette (mirrors `@tampiloka/brand-system` + docs.css tokens). */
+/** Brand-system palette (mirrors native Tampiloka & docs.css tokens). */
 export const BRAND = {
   green: "#22c55e",
   greenDark: "#15803d",
-  greenLight: "#dcfce7",
-  ink: "#0f172a",
-  surface: "#f8fafc",
-  border: "#e2e8f0",
+  greenLight: "#eaf5ec",
+  ink: "#15241e",
+  surface: "#f0f5ed",
+  border: "#dfe5df",
   amber: "#f59e0b",
-  amberDark: "#d97706",
+  amberDark: "#b45309",
   blue: "#3b82f6",
   blueDark: "#2563eb",
   red: "#ef4444",
   redDark: "#dc2626",
-  slate: "#64748b",
-  slateStrong: "#475569",
+  slate: "#59665e",
+  slateStrong: "#36463d",
 } as const;
 
 export type ArrowColor = "green" | "slate" | "amber" | "blue" | "red";
@@ -140,7 +140,7 @@ export function SvgNode({
   title,
   lines = [],
   fill = "#ffffff",
-  stroke = "#cbd5e1",
+  stroke = "#cddad0",
   titleFill = BRAND.ink,
   subFill = BRAND.slateStrong,
   titleSize = 15,
@@ -279,7 +279,7 @@ export function SvgDiagram({
   );
 }
 
-/** Small legend chip used under diagrams (HTML, so it wraps on mobile). */
+/** Inline legend item used under diagrams (HTML, so it wraps on mobile). */
 export function LegendChip({
   swatch,
   label,
@@ -290,10 +290,10 @@ export function LegendChip({
   dashed?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+    <span className="inline-flex items-center gap-1.5 pr-2 text-xs text-[#59665e]">
       <span
         aria-hidden="true"
-        className="inline-block h-2.5 w-4 rounded-sm"
+        className="inline-block h-2.5 w-3.5 shrink-0 rounded-[3px]"
         style={{
           backgroundColor: `${swatch}26`,
           border: `1.5px ${dashed ? "dashed" : "solid"} ${swatch}`,
