@@ -8,12 +8,12 @@
  * Class API (BEM, `docs__*` layout + `docs-*` blocks):
  *   Layout    .docs .docs__layout .docs__sidebar(.--open) .docs__main
  *             .docs__content .docs__toc .docs__mobilebar
- *   Header    .docs__breadcrumb .docs__eyebrow .docs__title .docs__summary
+ *   Header    .docs__breadcrumb .docs__title .docs__summary
  *             .docs__meta .docs__badges
  *   Sidebar   .docs-search .docs-nav .docs-nav__group .docs-nav__group-title
  *             .docs-nav__link(.--active) .docs-nav__badge
  *   TOC       .docs-toc .docs-toc__title .docs-toc__link(.--active)
- *   Sections  .docs-section .docs-section__eyebrow .docs-section__heading
+ *   Sections  .docs-section .docs-section__heading
  *   Blocks    .docs-paragraph .docs-callout(--info|--tip|--warning|--security|--demo)
  *             .docs-visual(__frame|__caption) .docs-code(__header|__label|__pre|__copy)
  *             .docs-table(__wrap) .docs-cards(--2|--3) .docs-card
@@ -169,14 +169,6 @@
   color: var(--docs-border-strong);
 }
 .docs__breadcrumb [aria-current="page"] { color: var(--docs-ink); font-weight: 600; }
-
-.docs__eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--docs-brand-dark);
-  font: 600 0.75rem var(--docs-font-body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 
 .docs__title {
   margin: 0;
@@ -442,13 +434,6 @@
   border-top: 1px solid var(--docs-border);
 }
 .docs-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.docs-section__eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--docs-brand-dark);
-  font: 600 0.75rem var(--docs-font-body);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
 .docs-section__heading {
   margin: 0 0 1.25rem;
   color: var(--docs-ink);

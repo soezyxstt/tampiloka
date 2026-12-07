@@ -60,9 +60,6 @@ export default async function InternalDocsHubPage({ params }: InternalHubProps) 
           { label: `${track.title[locale]} 🔒` },
         ]}
       />
-      <p className="docs__eyebrow">
-        {track.badge[locale]} · {copy.internalBadge}
-      </p>
       <h1 className="docs__title">{track.title[locale]}</h1>
       <p className="docs__summary">{track.description[locale]}</p>
 

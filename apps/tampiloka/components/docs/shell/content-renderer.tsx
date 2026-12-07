@@ -290,7 +290,6 @@ export function DocsContentRenderer({ page, locale }: DocsContentRendererProps) 
           data-docs-title={section.heading}
           aria-labelledby={`${section.id}-heading`}
         >
-          {section.eyebrow ? <p className="docs-section__eyebrow">{section.eyebrow}</p> : null}
           <h2 id={`${section.id}-heading`} className="docs-section__heading" data-docs-heading>
             <a href={`#${section.id}`} className="docs-section__heading-link">
               {section.heading}

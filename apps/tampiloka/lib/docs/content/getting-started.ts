@@ -20,7 +20,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "ekosistem-satu-pandangan",
           heading: "Ekosistem dalam Satu Pandangan",
-          eyebrow: "Mulai di sini",
           blocks: [
             {
               type: "paragraph",
@@ -205,7 +204,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "empat-domain",
           heading: "Empat Domain, Empat Tanggung Jawab",
-          eyebrow: "Arsitektur",
           blocks: [
             {
               type: "paragraph",
@@ -397,7 +395,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "pilih-peran",
           heading: "Pilih Peran Anda",
-          eyebrow: "Mulai di sini",
           blocks: [
             {
               type: "paragraph",
@@ -548,7 +545,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "ecosystem-at-a-glance",
           heading: "The Ecosystem at a Glance",
-          eyebrow: "Start here",
           blocks: [
             {
               type: "paragraph",
@@ -733,7 +729,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "four-domains",
           heading: "Four Domains, Four Responsibilities",
-          eyebrow: "Architecture",
           blocks: [
             {
               type: "paragraph",
@@ -925,7 +920,6 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         {
           id: "pick-your-role",
           heading: "Pick Your Role",
-          eyebrow: "Start here",
           blocks: [
             {
               type: "paragraph",

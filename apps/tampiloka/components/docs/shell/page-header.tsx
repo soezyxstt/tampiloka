@@ -37,10 +37,6 @@ export function DocsPageHeader({ locale, meta, track, content }: DocsPageHeaderP
           { label: meta.title[locale] },
         ]}
       />
-      <p className="docs__eyebrow">
-        {track.badge[locale]}
-        {meta.isInternal ? ` · ${copy.internalBadge}` : ""}
-      </p>
       <h1 className="docs__title">{meta.title[locale]}</h1>
       <p className="docs__summary">{meta.summary[locale]}</p>
 

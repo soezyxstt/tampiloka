@@ -20,7 +20,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "cara-kerja-undangan",
           heading: "Cara Kerja Undangan Akun",
-          eyebrow: "Untuk Owner & Manager",
           blocks: [
             {
               type: "paragraph",
@@ -141,7 +140,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "kontrol-pesanan",
           heading: "Kontrol Pesanan Outlet",
-          eyebrow: "Untuk Owner & Manager",
           blocks: [
             {
               type: "paragraph",
@@ -300,7 +298,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "menu-produksi",
           heading: "Menu di Portal Produksi",
-          eyebrow: "Untuk Owner & Manager",
           blocks: [
             {
               type: "paragraph",
@@ -473,7 +470,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "hierarki-peran",
           heading: "Hierarki Peran",
-          eyebrow: "Untuk Owner & Manager",
           blocks: [
             {
               type: "paragraph",
@@ -621,7 +617,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "rekap-shift",
           heading: "Rekap Shift / Ringkasan Harian",
-          eyebrow: "Untuk Owner & Manager",
           blocks: [
             {
               type: "paragraph",
@@ -755,7 +750,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "how-invitations-work",
           heading: "How Account Invitations Work",
-          eyebrow: "For Owners & Managers",
           blocks: [
             {
               type: "paragraph",
@@ -876,7 +870,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "ordering-control",
           heading: "Outlet Ordering Control",
-          eyebrow: "For Owners & Managers",
           blocks: [
             {
               type: "paragraph",
@@ -1035,7 +1028,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "production-menu",
           heading: "The Menu in the Production Portal",
-          eyebrow: "For Owners & Managers",
           blocks: [
             {
               type: "paragraph",
@@ -1208,7 +1200,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "role-hierarchy",
           heading: "The Role Hierarchy",
-          eyebrow: "For Owners & Managers",
           blocks: [
             {
               type: "paragraph",
@@ -1356,7 +1347,6 @@ export const OWNER_MANAGER_PAGES: Record<DocsLocale, Record<string, DocsPageCont
         {
           id: "shift-summary",
           heading: "Rekap Shift / Daily Summary",
-          eyebrow: "For Owners & Managers",
           blocks: [
             {
               type: "paragraph",

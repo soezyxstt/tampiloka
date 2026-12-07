@@ -26,7 +26,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "tiga-jalur-pemasangan",
           heading: "Tiga Jalur Pemasangan, Satu Ruang Kerja",
-          eyebrow: "Pilih perangkat Anda",
           blocks: [
             {
               type: "paragraph",
@@ -69,7 +68,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "masuk-lewat-web",
           heading: "Masuk Lewat Web",
-          eyebrow: "Tanpa instalasi",
           blocks: [
             {
               type: "paragraph",
@@ -113,7 +111,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "masuk-lewat-android-apk",
           heading: "Android: APK Langsung, Biometrik, dan Notifikasi Push",
-          eyebrow: "APK bertanda tangan",
           blocks: [
             {
               type: "paragraph",
@@ -169,7 +166,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "masuk-lewat-desktop-windows",
           heading: "Windows Desktop: Installer NSIS dan Pembaruan Bertanda Tangan",
-          eyebrow: "Aplikasi desktop Tauri",
           blocks: [
             {
               type: "paragraph",
@@ -233,7 +229,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-sebelum-buka-shift",
           heading: "Checklist Sebelum Shift Pertama Anda",
-          eyebrow: "Siap cetak — centang di meja kasir",
           blocks: [
             {
               type: "checklist",
@@ -279,7 +274,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "aturan-shift-dulu",
           heading: "Aturan Emas: Shift Dibuka Sebelum Kas Diterima",
-          eyebrow: "Tidak bisa ditawar",
           blocks: [
             {
               type: "paragraph",
@@ -303,7 +297,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "membuka-shift",
           heading: "Membuka Shift Kasir",
-          eyebrow: "Modal kas awal adalah titik nol kas",
           blocks: [
             {
               type: "steps",
@@ -343,7 +336,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "transaksi-tab-kasir",
           heading: "Transaksi di Tab Kasir",
-          eyebrow: "Keranjang, meja, dan Buat pesanan",
           blocks: [
             {
               type: "steps",
@@ -412,7 +404,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "peran-dan-batasan-tab-kasir",
           heading: "Siapa Boleh Apa di Kasir",
-          eyebrow: "Batasan peran melindungi kas",
           blocks: [
             {
               type: "comparison",
@@ -478,7 +469,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "tab-dapur-antrean-kerja",
           heading: "Tab Dapur: Antrean Kerja yang Hidup",
-          eyebrow: "Terlihat oleh lima peran",
           blocks: [
             {
               type: "paragraph",
@@ -507,7 +497,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "state-machine-pesanan",
           heading: "State Machine Pesanan, Persis Seperti di Layar",
-          eyebrow: "Satu arah, tanpa lompatan",
           blocks: [
             {
               type: "table",
@@ -560,7 +549,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "langkah-dapur",
           heading: "Tekan Tombol yang Benar, pada Kartu yang Benar",
-          eyebrow: "Siapkan → Siap Saji → Diambil / Diantar",
           blocks: [
             {
               type: "steps",
@@ -619,7 +607,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-dapur",
           heading: "Checklist Disiplin Dapur",
-          eyebrow: "Siap cetak — tempel di dinding pass",
           blocks: [
             {
               type: "checklist",
@@ -671,7 +658,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "tab-pesanan-requested",
           heading: "Tab Pesanan ({n}): Menjawab ORDER REQUESTED",
-          eyebrow: "Lencana jumlah adalah antrean jawaban",
           blocks: [
             {
               type: "paragraph",
@@ -695,7 +681,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "terima-atau-tolak",
           heading: "Terima Pesanan atau Tolak Pesanan",
-          eyebrow: "Dua tombol, dua konsekuensi",
           blocks: [
             {
               type: "steps",
@@ -759,7 +744,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "permintaan-bantuan-meja",
           heading: "Tab Staf: Permintaan Bantuan Meja",
-          eyebrow: "Tangani, lalu Tandai selesai",
           blocks: [
             {
               type: "paragraph",
@@ -825,7 +809,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-pesanan-masuk",
           heading: "Checklist Menjawab Pesanan Masuk",
-          eyebrow: "Siap cetak — di dekat layar pemantau",
           blocks: [
             {
               type: "checklist",
@@ -873,7 +856,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "tab-tagihan",
           heading: "Tab Tagihan: Siapa Utang Apa, ke Meja Mana",
-          eyebrow: "Sisa adalah satu-satunya angka yang penting",
           blocks: [
             {
               type: "paragraph",
@@ -918,7 +900,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "terima-pembayaran-tunai",
           heading: "Terima Tunai & Cetak Struk",
-          eyebrow: "Tunai hanya setelah shift dibuka",
           blocks: [
             {
               type: "steps",
@@ -959,7 +940,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "pembatalan-item-refund",
           heading: "Batalkan Item: Khusus Owner, Admin, Manager",
-          eyebrow: "Kasir dan dapur tidak dapat membatalkan item",
           blocks: [
             {
               type: "paragraph",
@@ -1005,7 +985,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-tagihan",
           heading: "Checklist Tagihan yang Bersih",
-          eyebrow: "Siap cetak — sebelum dan sesudah pembayaran",
           blocks: [
             {
               type: "comparison",
@@ -1069,7 +1048,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "tutup-shift-kasir",
           heading: "Panel Shift Kasir: Tutup Shift Kasir",
-          eyebrow: "Hitung fisik, lalu bandingkan",
           blocks: [
             {
               type: "paragraph",
@@ -1116,7 +1094,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "selisih-wajib-alasan",
           heading: "Bila Selisih Tidak Nol, Alasan Wajib",
-          eyebrow: "Selisih ≠ 0",
           blocks: [
             {
               type: "callout",
@@ -1166,7 +1143,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "rekap-dan-serah-terima",
           heading: "Rekap Shift, Ringkasan Harian, dan Serah Terima",
-          eyebrow: "Shift selesai boleh ditutup, hari belum selesai dibaca",
           blocks: [
             {
               type: "visual",
@@ -1229,7 +1205,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "pohon-keputusan",
           heading: "Mulai dari Gejala, Ikuti Cabangnya",
-          eyebrow: "Jangan menebak — periksa berurutan",
           blocks: [
             {
               type: "paragraph",
@@ -1283,7 +1258,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "lima-insiden-harian",
           heading: "Lima Insiden Harian, Satu Perbaikan Masing-Masing",
-          eyebrow: "Kartu meja — ikuti nomornya",
           blocks: [
             {
               type: "steps",
@@ -1326,7 +1300,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "bandingkan-gejala",
           heading: "Bedakan Gejala yang Mirip",
-          eyebrow: "Salah diagnosis = perbaikan yang salah",
           blocks: [
             {
               type: "comparison",
@@ -1366,7 +1339,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-eskalasi",
           heading: "Checklist Eskalasi yang Berguna",
-          eyebrow: "Siap cetak — isi sebelum memanggil manager",
           blocks: [
             {
               type: "checklist",
@@ -1424,7 +1396,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "three-install-paths",
           heading: "Three Install Paths, One Workspace",
-          eyebrow: "Pick your device",
           blocks: [
             {
               type: "paragraph",
@@ -1467,7 +1438,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "sign-in-on-web",
           heading: "Signing In on the Web",
-          eyebrow: "No installation",
           blocks: [
             {
               type: "paragraph",
@@ -1511,7 +1481,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "sign-in-on-android-apk",
           heading: "Android: Direct APK, Biometrics, and Push Notifications",
-          eyebrow: "Signed APK",
           blocks: [
             {
               type: "paragraph",
@@ -1567,7 +1536,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "sign-in-on-windows-desktop",
           heading: "Windows Desktop: Signed NSIS Installer and Signed Updates",
-          eyebrow: "Tauri desktop app",
           blocks: [
             {
               type: "paragraph",
@@ -1631,7 +1599,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "checklist-before-first-shift",
           heading: "Checklist Before Your First Shift",
-          eyebrow: "Printable — tick it at the cashier desk",
           blocks: [
             {
               type: "checklist",
@@ -1677,7 +1644,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "shift-first-rule",
           heading: "The Golden Rule: Open the Shift Before Taking Cash",
-          eyebrow: "Non-negotiable",
           blocks: [
             {
               type: "paragraph",
@@ -1701,7 +1667,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "opening-the-shift",
           heading: "Opening the Cashier Shift",
-          eyebrow: "The starting float is cash zero",
           blocks: [
             {
               type: "steps",
@@ -1741,7 +1706,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "cashier-tab-transactions",
           heading: "Transactions on the Kasir Tab",
-          eyebrow: "Cart, table, and Buat pesanan",
           blocks: [
             {
               type: "steps",
@@ -1810,7 +1774,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "roles-and-tab-limits",
           heading: "Who May Do What at the Cashier",
-          eyebrow: "Role limits protect the cash",
           blocks: [
             {
               type: "comparison",
@@ -1876,7 +1839,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "kitchen-tab-work-queue",
           heading: "The Dapur Tab: A Living Work Queue",
-          eyebrow: "Visible to five roles",
           blocks: [
             {
               type: "paragraph",
@@ -1905,7 +1867,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "order-state-machine",
           heading: "The Order State Machine, Exactly as On Screen",
-          eyebrow: "One direction, no shortcuts",
           blocks: [
             {
               type: "table",
@@ -1958,7 +1919,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "kitchen-steps",
           heading: "Press the Right Button, on the Right Card",
-          eyebrow: "Siapkan → Siap Saji → Diambil / Diantar",
           blocks: [
             {
               type: "steps",
@@ -2017,7 +1977,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "kitchen-checklist",
           heading: "Kitchen Discipline Checklist",
-          eyebrow: "Printable — pin it at the pass",
           blocks: [
             {
               type: "checklist",
@@ -2069,7 +2028,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "orders-tab-requested",
           heading: "The Pesanan ({n}) Tab: Answering REQUESTED Orders",
-          eyebrow: "The count badge is your answering queue",
           blocks: [
             {
               type: "paragraph",
@@ -2093,7 +2051,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "accept-or-reject",
           heading: "Accept the Order or Reject It",
-          eyebrow: "Two buttons, two consequences",
           blocks: [
             {
               type: "steps",
@@ -2157,7 +2114,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "table-help-requests",
           heading: "The Staf Tab: Table-Help Requests",
-          eyebrow: "Handle it, then Tandai selesai",
           blocks: [
             {
               type: "paragraph",
@@ -2223,7 +2179,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "incoming-checklist",
           heading: "Incoming-Orders Answering Checklist",
-          eyebrow: "Printable — beside the monitoring screen",
           blocks: [
             {
               type: "checklist",
@@ -2271,7 +2226,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "bills-tab",
           heading: "The Tagihan Tab: Who Owes What, at Which Table",
-          eyebrow: "Sisa is the only number that matters",
           blocks: [
             {
               type: "paragraph",
@@ -2316,7 +2270,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "taking-cash-payments",
           heading: "Terima Tunai & Cetak Struk",
-          eyebrow: "Cash only after the shift is open",
           blocks: [
             {
               type: "steps",
@@ -2357,7 +2310,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "item-cancellation-refund",
           heading: "Batalkan Item: Owner, Admin, Managers Only",
-          eyebrow: "Cashier and kitchen cannot cancel items",
           blocks: [
             {
               type: "paragraph",
@@ -2403,7 +2355,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "bills-checklist",
           heading: "Clean-Bills Checklist",
-          eyebrow: "Printable — before and after payment",
           blocks: [
             {
               type: "comparison",
@@ -2467,7 +2418,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "close-shift-panel",
           heading: "The Shift Kasir Panel: Tutup Shift Kasir",
-          eyebrow: "Count physically, then compare",
           blocks: [
             {
               type: "paragraph",
@@ -2514,7 +2464,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "variance-reason-mandatory",
           heading: "When Selisih Is Not Zero, a Reason Is Mandatory",
-          eyebrow: "Selisih ≠ 0",
           blocks: [
             {
               type: "callout",
@@ -2564,7 +2513,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "recap-and-handover",
           heading: "Rekap Shift, Ringkasan Harian, and Handover",
-          eyebrow: "The shift may close; the day still needs reading",
           blocks: [
             {
               type: "visual",
@@ -2627,7 +2575,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "decision-tree",
           heading: "Start from the Symptom, Follow Its Branch",
-          eyebrow: "Do not guess — check in order",
           blocks: [
             {
               type: "paragraph",
@@ -2681,7 +2628,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "five-daily-incidents",
           heading: "Five Daily Incidents, One Fix Each",
-          eyebrow: "Desk cards — follow their numbers",
           blocks: [
             {
               type: "steps",
@@ -2724,7 +2670,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "look-alike-symptoms",
           heading: "Telling Look-Alike Symptoms Apart",
-          eyebrow: "Wrong diagnosis = wrong fix",
           blocks: [
             {
               type: "comparison",
@@ -2764,7 +2709,6 @@ export const CASHIER_KITCHEN_PAGES: Record<
         {
           id: "escalation-checklist",
           heading: "A Useful Escalation Checklist",
-          eyebrow: "Printable — fill it in before calling the manager",
           blocks: [
             {
               type: "checklist",

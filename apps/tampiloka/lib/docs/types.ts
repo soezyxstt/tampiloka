@@ -181,7 +181,6 @@ export type DocsBlock =
 export interface DocsSection {
   id: string;
   heading: string;
-  eyebrow?: string;
   blocks: DocsBlock[];
 }
 

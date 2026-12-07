@@ -28,7 +28,6 @@ interface DocsUiCopy {
   internalBadge: string;
   minutesUnit: string;
   roleFilterLabel: string;
-  quickStart: string;
   internalModeActive: string;
   internalModeBody: string;
   gateTitle: string;
@@ -71,7 +70,6 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     internalBadge: "Internal 🔒",
     minutesUnit: "menit",
     roleFilterLabel: "Filter berdasarkan peran",
-    quickStart: "Mulai dari sini",
     internalModeActive: "Mode Internal Aktif",
     internalModeBody: "Anda melihat dokumentasi internal tim Tampiloka.",
     gateTitle: "Akses Internal Diperlukan",
@@ -114,7 +112,6 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     internalBadge: "Internal 🔒",
     minutesUnit: "min",
     roleFilterLabel: "Filter by role",
-    quickStart: "Start here",
     internalModeActive: "Internal Mode Active",
     internalModeBody: "You are viewing Tampiloka internal team documentation.",
     gateTitle: "Internal Access Required",

@@ -22,7 +22,6 @@ export const INTERNAL_PAGES: Record<DocsLocale, Record<string, DocsPageContent>>
         {
           id: "lima-repo-inti",
           heading: "Lima Repo Inti & Kepemilikan",
-          eyebrow: "Peta sistem",
           blocks: [
             {
               type: "paragraph",
@@ -184,7 +183,6 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         {
           id: "pipeline-tujuh-langkah",
           heading: "Pipeline Onboarding: Tujuh Langkah SOP",
-          eyebrow: "SOP operator",
           blocks: [
             {
               type: "visual",
@@ -309,7 +307,6 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
         {
           id: "daftar-perintah",
           heading: "Daftar Perintah",
-          eyebrow: "CLI operator",
           blocks: [
             {
               type: "visual",
@@ -467,7 +464,6 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
         {
           id: "topologi-folder",
           heading: "Topologi Folder Infisical",
-          eyebrow: "Sumber kebenaran secret",
           blocks: [
             {
               type: "visual",
@@ -608,7 +604,6 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
         {
           id: "dua-sistem-admin",
           heading: "Dua Sistem Admin yang Berbeda",
-          eyebrow: "Jangan tertukar",
           blocks: [
             {
               type: "visual",
@@ -760,7 +755,6 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
         {
           id: "model-distribusi-langsung",
           heading: "Model Distribusi Langsung (Tanpa Store)",
-          eyebrow: "Android APK + Windows Tauri",
           blocks: [
             {
               type: "visual",
@@ -893,7 +887,6 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
         {
           id: "urutan-probe-kesehatan",
           heading: "Urutan Probe Kesehatan (Berurutan)",
-          eyebrow: "Selalu dari hulu ke hilir",
           blocks: [
             {
               type: "visual",
@@ -1073,7 +1066,6 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         {
           id: "bobot-peran",
           heading: "Bobot Peran di identity.ts",
-          eyebrow: "Lampiran engineering",
           blocks: [
             {
               type: "visual",
@@ -1216,7 +1208,6 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         {
           id: "lima-repo-inti",
           heading: "The 5 Core Repos & Ownership",
-          eyebrow: "System map",
           blocks: [
             {
               type: "paragraph",
@@ -1378,7 +1369,6 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         {
           id: "pipeline-tujuh-langkah",
           heading: "Onboarding Pipeline: The 7-Step SOP",
-          eyebrow: "Operator SOP",
           blocks: [
             {
               type: "visual",
@@ -1503,7 +1493,6 @@ curl -s https://<slug>.clients.tampiloka.site/api/v1/deployment
         {
           id: "daftar-perintah",
           heading: "Command List",
-          eyebrow: "Operator CLI",
           blocks: [
             {
               type: "visual",
@@ -1661,7 +1650,6 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
         {
           id: "topologi-folder",
           heading: "Infisical Folder Topology",
-          eyebrow: "Secrets source of truth",
           blocks: [
             {
               type: "visual",
@@ -1802,7 +1790,6 @@ tampiloka deploy --env production --confirm-production --cafe-runtime workers --
         {
           id: "dua-sistem-admin",
           heading: "Two Separate Admin Systems",
-          eyebrow: "Do not confuse them",
           blocks: [
             {
               type: "visual",
@@ -1954,7 +1941,6 @@ pnpm --filter @tampiloka/identity run provision:admin -- <verified-email> --revo
         {
           id: "model-distribusi-langsung",
           heading: "Direct Distribution Model (No Store)",
-          eyebrow: "Android APK + Windows Tauri",
           blocks: [
             {
               type: "visual",
@@ -2087,7 +2073,6 @@ curl -s https://tampiloka.site/.well-known/assetlinks.json`,
         {
           id: "urutan-probe-kesehatan",
           heading: "Ordered Health Probe Sequence",
-          eyebrow: "Always upstream to downstream",
           blocks: [
             {
               type: "visual",
@@ -2267,7 +2252,6 @@ curl -s https://<client-slug>.clients.tampiloka.site/api/v1/deployment`,
         {
           id: "bobot-peran",
           heading: "Role Weights in identity.ts",
-          eyebrow: "Engineering appendix",
           blocks: [
             {
               type: "visual",

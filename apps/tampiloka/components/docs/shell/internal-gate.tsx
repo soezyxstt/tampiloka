@@ -27,9 +27,6 @@ export function DocsInternalGate({ locale }: { locale: DocsLocale }) {
           >
             {copy.gateTitle}
           </h1>
-          <p className="mt-2 font-mono text-xs font-semibold tracking-[0.14em] text-red-600 uppercase">
-            /docs/internal 🔒
-          </p>
         </div>
 
         <div className="space-y-4 px-6 py-7 text-[0.95rem] leading-relaxed text-slate-600 sm:px-10">

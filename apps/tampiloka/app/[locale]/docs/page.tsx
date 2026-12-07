@@ -59,7 +59,6 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
     <div className="docs__content">
       <DocsBreadcrumbs items={[{ label: copy.docsHome }]} />
 
-      <p className="docs__eyebrow">{copy.docsHome} Tampiloka</p>
       <h1 className="docs__title">
         {locale === "id" ? "Semua yang perlu Anda tahu, per peran." : "Everything you need, by role."}
       </h1>
@@ -149,7 +148,6 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
 
       {/* ── Quick-start visual overview ── */}
       <section id="quick-start" className="docs-section" data-docs-section aria-labelledby="docs-quickstart-heading">
-        <p className="docs-section__eyebrow">{copy.quickStart}</p>
         <h2 id="docs-quickstart-heading" className="docs-section__heading" data-docs-heading>
           {locale === "id" ? "Gambaran cepat sistem Tampiloka" : "Tampiloka system at a glance"}
         </h2>
