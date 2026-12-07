@@ -831,11 +831,11 @@ function RekapMock({ locale }: { locale: DocsLocale }) {
             <span className="block text-sm font-extrabold text-[#0f172a] sm:text-lg">7</span>
           </span>
         </div>
-        <span className="mt-auto block rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3">
+        <span className="mt-3 flex flex-1 flex-col rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3">
           <span className="mb-1.5 block text-[8px] font-bold tracking-wide text-slate-500 uppercase">
             {t("Pendapatan per jam", "Revenue by hour")}
           </span>
-          <span className="flex h-10 items-end gap-1 sm:h-14" aria-hidden="true">
+          <span className="flex min-h-10 flex-1 items-end gap-1 sm:min-h-14" aria-hidden="true">
             {[22, 30, 26, 44, 62, 88, 74, 96, 70, 54, 38, 28].map((h, i) => (
               <span
                 key={i}
