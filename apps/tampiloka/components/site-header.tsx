@@ -41,6 +41,7 @@ export function SiteHeader() {
       openMenuLabel={copy.nav.openNavigation}
       closeMenuLabel={copy.nav.closeNavigation}
       currentPath={pathname}
+      hideOnScroll={false}
       localization={<LanguageSwitcher />}
       renderInternalLink={({ href, children, className, ariaLabel, ariaCurrent, onClick }) => {
         const props = {
