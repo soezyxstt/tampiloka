@@ -7,7 +7,6 @@ import type { DocsNavTrack, DocsSearchEntry, DocsTrackId } from "@/lib/docs/regi
 import type { DocsLocale } from "@/lib/docs/types";
 import { DocsSidebar } from "./sidebar";
 import { DocsSearchModal } from "./search-modal";
-import { DocsToc } from "./toc";
 import { docsUiCopy } from "./ui-copy";
 
 export interface DocsShellProps {
@@ -136,10 +135,6 @@ export function DocsShell({ children, locale, nav, searchIndex }: DocsShellProps
         </aside>
 
         <div className="docs__main">{children}</div>
-
-        <aside className="docs__toc" aria-label={copy.onThisPage}>
-          <DocsToc locale={locale} />
-        </aside>
       </div>
 
       <DocsSearchModal

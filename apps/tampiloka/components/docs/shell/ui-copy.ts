@@ -8,7 +8,6 @@ interface DocsUiCopy {
   searchTitle: string;
   searchEmpty: string;
   searchNavigateHint: string;
-  onThisPage: string;
   backToAllGuides: string;
   internalOverview: string;
   internalTab: string;
@@ -40,7 +39,6 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     searchTitle: "Cari dokumentasi",
     searchEmpty: "Tidak ada hasil.",
     searchNavigateHint: "↑↓ pindah · Enter buka · Esc tutup",
-    onThisPage: "Di halaman ini",
     backToAllGuides: "Kembali ke semua panduan",
     internalOverview: "Ringkasan",
     internalTab: "Internal",
@@ -70,7 +68,6 @@ export const DOCS_UI_COPY: Record<DocsLocale, DocsUiCopy> = {
     searchTitle: "Search documentation",
     searchEmpty: "No results found.",
     searchNavigateHint: "↑↓ move · Enter open · Esc close",
-    onThisPage: "On this page",
     backToAllGuides: "Back to all guides",
     internalOverview: "Overview",
     internalTab: "Internal",
