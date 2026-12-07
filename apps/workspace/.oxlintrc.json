@@ -14,6 +14,8 @@
     "jsx-a11y/role-supports-aria-props": "warn",
     "react/exhaustive-deps": "warn",
     "react/incompatible-library": "warn",
+    "react/jsx-key": "error",
+    "react/no-danger-with-children": "error",
     "react/rules-of-hooks": "error",
     "typescript/no-explicit-any": "error"
   }
