@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope, Geist_Mono } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
@@ -12,6 +11,7 @@ import SiteMotion from "@/components/site-motion";
 import { getPrimaryCopy } from "@/i18n/primary-copy";
 import { locales, type Locale } from "@/i18n/routing";
 import { shellCopy } from "@/i18n/shell-copy";
+import { geistMono, inter, manrope } from "@/lib/fonts";
 import {
   createPageMetadata,
   DEFAULT_ROBOTS,
@@ -27,25 +27,6 @@ import "../marketing.css";
 import "../showcase.css";
 import "../studio-sections.css";
 import "../inner-pages.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const viewport: Viewport = {
   width: "device-width",
