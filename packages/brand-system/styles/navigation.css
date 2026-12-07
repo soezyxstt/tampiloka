@@ -330,6 +330,18 @@
   .site-header--has-subnav .language-switcher a { min-width: 34px; min-height: 36px; }
   .site-header--has-subnav .header-mobile-actions { display: none; }
 }
+/* Six-link navigation (incl. "Dokumentasi") overflows at 768px with the
+   spacing above, so tighten the smallest tablet widths further. Scoped to
+   subnav headers, which is currently only Tampiloka's header. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .site-header.site-header--has-subnav { gap: 8px; padding-inline: 2.5%; }
+  .site-header--has-subnav .header-brand { width: 108px; }
+  .site-header--has-subnav .header-desktop-nav { gap: 7px; }
+  .site-header--has-subnav .header-contact-link { padding-inline: 10px; }
+  .site-header--has-subnav .language-switcher { padding: 2px; }
+  .site-header--has-subnav .language-switcher a { min-width: 32px; min-height: 34px; }
+  .site-header--has-subnav .header-subnav__trigger { width: 32px; height: 32px; margin-left: -4px; margin-right: -8px; }
+}
 @media (prefers-reduced-motion: reduce) { .header-subnav__panel, .header-subnav__trigger, .header-subnav__trigger svg, .header-sheet__submenu, .header-sheet__toggle svg { transition-duration: .01ms; } }
 
 .header-sheet__toggle[aria-current="page"] { color: #15803d; }

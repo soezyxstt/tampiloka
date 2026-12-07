@@ -41,6 +41,12 @@ export function DocsSearchModal({
   const [highlighted, setHighlighted] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   const results = useMemo(() => {
     const terms = searchTerms(query);
@@ -58,12 +64,59 @@ export function DocsSearchModal({
 
   useEffect(() => {
     if (!open) return;
+    const activeElement = document.activeElement;
+    previouslyFocusedRef.current =
+      activeElement instanceof HTMLElement && !dialogRef.current?.contains(activeElement)
+        ? activeElement
+        : null;
     const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    // The dialog is `aria-modal="true"`, so Escape and Tab are handled at the
+    // window level for as long as it is open — not only while the input (or
+    // any other control inside the dialog) has focus.
+    const trapKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!active || !dialog.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", trapKeyDown, true);
     return () => {
       window.cancelAnimationFrame(raf);
+      window.removeEventListener("keydown", trapKeyDown, true);
       document.body.style.overflow = previousOverflow;
+      const previouslyFocused = previouslyFocusedRef.current;
+      previouslyFocusedRef.current = null;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
   }, [open]);
 
@@ -92,10 +145,8 @@ export function DocsSearchModal({
         event.preventDefault();
         goToEntry(entry);
       }
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
     }
+    // Escape is handled at the window level while the dialog is open.
   }
 
   return (
@@ -107,6 +158,7 @@ export function DocsSearchModal({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={copy.searchTitle}
