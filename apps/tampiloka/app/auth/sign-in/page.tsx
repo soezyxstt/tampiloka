@@ -24,8 +24,11 @@ export default async function SignInPage({
   );
   const startUrl = workspaceBaseUrl && new URL("/auth/start", workspaceBaseUrl).href;
   if (identityBaseUrl && startUrl && !query.sig) redirect(startUrl);
-  const continuation = workspaceBaseUrl && getOAuthContinuation(query, workspaceBaseUrl);
-  const restartUrl = startUrl && getSignInRestartUrl(query.redirect_uri, startUrl);
+  // `tampiloka-web` (and native) continuations validate against their exact
+  // allowlisted callbacks without needing the portal origin; the portal
+  // pairing still requires the configured workspace origin.
+  const continuation = getOAuthContinuation(query, workspaceBaseUrl);
+  const restartUrl = getSignInRestartUrl(query.redirect_uri, startUrl);
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
