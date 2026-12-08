@@ -22,7 +22,10 @@ import {
 import { getAdminSession, requireAdmin } from "../lib/auth/index";
 import { GET as webAuthStart } from "../app/api/web-auth/start/route";
 import { GET as webAuthCallback } from "../app/api/web-auth/callback/route";
-import { GET as webAuthLogout } from "../app/api/web-auth/logout/route";
+import {
+  GET as webAuthLogout,
+  POST as webAuthLogoutPost,
+} from "../app/api/web-auth/logout/route";
 
 const SECRET = "web-oidc-test-secret-not-for-production";
 
@@ -805,4 +808,177 @@ test("callback rejects unverified / capability-less operators and normalizes ema
     "https://tampiloka.site/admin/login?error=auth_failed",
   );
   assert.equal(mintedSessionPayload(dbFailedResponse), null);
+});
+
+test("web-auth routes never mutate Response.redirect() headers (Cloudflare workerd regression)", async () => {
+  const originalRedirect = Response.redirect;
+  let redirectCalls = 0;
+
+  Response.redirect = ((url: string | URL, status = 302) => {
+    redirectCalls += 1;
+    const response = originalRedirect.call(Response, url, status);
+    const immutableHeaders = new Proxy(response.headers, {
+      get(target, prop, receiver) {
+        if (prop === "set" || prop === "append" || prop === "delete") {
+          return () => {
+            throw new TypeError("Can't modify immutable headers");
+          };
+        }
+        const value = Reflect.get(target, prop, receiver);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+    Object.defineProperty(response, "headers", { value: immutableHeaders });
+    return response;
+  }) as typeof Response.redirect;
+
+  try {
+    await withEnv(
+      {
+        BETTER_AUTH_SECRET: SECRET,
+        NEXT_PUBLIC_SITE_URL: undefined,
+        BETTER_AUTH_URL: undefined,
+        IDENTITY_ORIGIN: undefined,
+        NEXT_PUBLIC_IDENTITY_URL: undefined,
+        CMS_DATABASE_URL: undefined,
+      },
+      async () => {
+        // 1. GET /api/web-auth/start (success)
+        const startRes = await webAuthStart(
+          new Request("https://tampiloka.site/api/web-auth/start?next=/admin"),
+        );
+        assert.equal(startRes.status, 302);
+        assert.equal(startRes.headers.get("cache-control"), "no-store");
+        const authorizeLocation = startRes.headers.get("location") ?? "";
+        assert.ok(
+          authorizeLocation.startsWith(
+            "https://auth.tampiloka.site/api/auth/oauth2/authorize?",
+          ),
+          `unexpected authorize location: ${authorizeLocation}`,
+        );
+        const startCookies = setCookies(startRes);
+        const stateSetCookie = startCookies.find((c) =>
+          c.startsWith(`${OAUTH_STATE_COOKIE_HOST_NAME}=`),
+        );
+        assert.ok(stateSetCookie, "expected state Set-Cookie on /start");
+
+        // 2. GET /api/web-auth/callback (error path without code/state)
+        const callbackErrRes = await webAuthCallback(
+          new Request("https://tampiloka.site/api/web-auth/callback"),
+        );
+        assert.equal(callbackErrRes.status, 302);
+        assert.equal(callbackErrRes.headers.get("cache-control"), "no-store");
+        assert.equal(
+          callbackErrRes.headers.get("location"),
+          "https://tampiloka.site/admin/login?error=auth_failed",
+        );
+        assert.ok(
+          setCookies(callbackErrRes).some((c) =>
+            c.startsWith(`${OAUTH_STATE_COOKIE_HOST_NAME}=;`),
+          ),
+        );
+
+        // 3. GET /api/web-auth/callback (success path)
+        const stateCookiePair = cookiePair(stateSetCookie);
+        const statePayload = decodeSignedBody(
+          stateCookiePair.slice(stateCookiePair.indexOf("=") + 1),
+        );
+        const state = String(statePayload.state);
+        const originalFetch = globalThis.fetch;
+        globalThis.fetch = (async (input: unknown) => {
+          const url = String(input);
+          if (url.endsWith("/api/auth/oauth2/token")) {
+            return Response.json({ access_token: "access-token-workerd" });
+          }
+          if (url.endsWith("/v1/admin/me")) {
+            return Response.json({
+              user: {
+                id: "identity-user-1",
+                email: "operator@example.com",
+                name: "Web Operator",
+                emailVerified: true,
+              },
+              capabilities: ["forms"],
+            });
+          }
+          throw new Error(`unexpected fetch: ${url}`);
+        }) as typeof fetch;
+        try {
+          const callbackOkRes = await webAuthCallback(
+            new Request(
+              `https://tampiloka.site/api/web-auth/callback?code=code-123&state=${encodeURIComponent(state)}`,
+              { headers: { cookie: stateCookiePair } },
+            ),
+          );
+          assert.equal(callbackOkRes.status, 302);
+          assert.equal(callbackOkRes.headers.get("cache-control"), "no-store");
+          assert.equal(
+            callbackOkRes.headers.get("location"),
+            "https://tampiloka.site/admin",
+          );
+          assert.ok(
+            setCookies(callbackOkRes).some(
+              (c) =>
+                c.startsWith(`${ADMIN_SESSION_COOKIE_HOST_NAME}=`) &&
+                c.includes("Max-Age=28800"),
+            ),
+          );
+        } finally {
+          globalThis.fetch = originalFetch;
+        }
+
+        // 4. GET & POST /api/web-auth/logout
+        for (const [method, handler] of [
+          ["GET", webAuthLogout],
+          ["POST", webAuthLogoutPost],
+        ] as const) {
+          const logoutRes = await handler(
+            new Request("https://tampiloka.site/api/web-auth/logout", { method }),
+          );
+          assert.equal(logoutRes.status, 302);
+          assert.equal(logoutRes.headers.get("cache-control"), "no-store");
+          assert.equal(
+            logoutRes.headers.get("location"),
+            "https://tampiloka.site/admin/login",
+          );
+          const logoutCookies = setCookies(logoutRes);
+          assert.ok(
+            logoutCookies.some(
+              (c) =>
+                c.startsWith(`${ADMIN_SESSION_COOKIE_HOST_NAME}=;`) &&
+                c.includes("Max-Age=0"),
+            ),
+          );
+          assert.ok(
+            logoutCookies.some(
+              (c) =>
+                c.startsWith(`${ADMIN_SESSION_COOKIE_NAME}=;`) &&
+                c.includes("Max-Age=0"),
+            ),
+          );
+        }
+      },
+    );
+
+    // 5. GET /api/web-auth/start (fail-closed error path when secret is missing)
+    await withEnv({ BETTER_AUTH_SECRET: undefined }, async () => {
+      const failRes = await webAuthStart(
+        new Request("https://tampiloka.site/api/web-auth/start"),
+      );
+      assert.equal(failRes.status, 302);
+      assert.equal(failRes.headers.get("cache-control"), "no-store");
+      assert.equal(
+        failRes.headers.get("location"),
+        "https://tampiloka.site/admin/login?error=auth_failed",
+      );
+    });
+
+    assert.equal(
+      redirectCalls,
+      0,
+      "web-auth routes must construct new Response(null, { status: 302, headers }) instead of calling Response.redirect()",
+    );
+  } finally {
+    Response.redirect = originalRedirect;
+  }
 });
