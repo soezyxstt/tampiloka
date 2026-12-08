@@ -23,7 +23,6 @@ import {
   Coffee,
   Croissant,
   Lock,
-  MousePointerClick,
   ShoppingCart,
   Store,
 } from "lucide-react";
@@ -235,8 +234,8 @@ export interface ScreenshotAnnotation {
   pin: { x: number; y: number };
   /** Optional explicit arrow target; defaults to the nearest box edge. */
   target?: { x: number; y: number };
-  /** Optional mono detail chip, e.g. `"POST /api/v1/media"`. */
-  detail?: string;
+  /** Optional subtle detail badge, e.g. `"Bayar di awal"` or localized `{ id, en }`. */
+  detail?: string | L;
 }
 
 const TONE_STYLES: Record<
@@ -363,15 +362,6 @@ export function AnnotatedScreenshot({
   const focusLabel = pick(locale, {
     id: "Fokus ke sorotan",
     en: "Focus highlight",
-  });
-  const showAllLabel = pick(locale, { id: "Semua sorotan", en: "All highlights" });
-  const liveChip = pick(locale, {
-    id: "Screenshot langsung",
-    en: "Live screenshot",
-  });
-  const mockChip = pick(locale, {
-    id: "Ilustrasi antarmuka",
-    en: "Interface illustration",
   });
 
   const selectedAnnotation =
@@ -558,39 +548,11 @@ export function AnnotatedScreenshot({
           );
         })}
 
-        <span className="absolute bottom-2 left-2 z-10 rounded-full bg-[#0f172a]/85 px-2 py-0.5 text-[10px] font-bold text-white">
-          {showLive ? liveChip : mockChip}
-        </span>
         </figure>
       </div>
 
       {/* Interactive legend strip */}
       <div className="border-t border-slate-200 bg-white p-3 sm:p-4">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 uppercase">
-            <MousePointerClick aria-hidden="true" className="h-3.5 w-3.5 text-[#15803d]" />
-            {pick(locale, {
-              id: "Klik / sentuh nomor untuk fokus",
-              en: "Click / tap a number to focus",
-            })}
-          </span>
-          <button
-            type="button"
-            aria-pressed={selected === null}
-            onClick={() => {
-              setPinned(null);
-              setHovered(null);
-            }}
-            className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
-              selected === null
-                ? "bg-[#15803d] text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
-          >
-            {showAllLabel}
-          </button>
-        </div>
-
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {effectiveAnnotations.map((a) => {
             const tone = TONE_STYLES[a.tone ?? "emerald"];
@@ -635,8 +597,8 @@ export function AnnotatedScreenshot({
                     {pick(locale, a.body)}
                   </span>
                   {a.detail ? (
-                    <span className="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
-                      {a.detail}
+                    <span className="mt-1 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                      {typeof a.detail === "string" ? a.detail : pick(locale, a.detail)}
                     </span>
                   ) : null}
                 </span>
@@ -648,7 +610,10 @@ export function AnnotatedScreenshot({
         <p aria-live="polite" className="sr-only">
           {selectedAnnotation
             ? `${selectedAnnotation.n}. ${pick(locale, selectedAnnotation.title)}: ${pick(locale, selectedAnnotation.body)}`
-            : showAllLabel}
+            : pick(locale, {
+                id: "Menampilkan semua keterangan",
+                en: "Showing all callouts",
+              })}
         </p>
       </div>
     </div>
@@ -826,8 +791,8 @@ export function DemoPosCashierMock({ locale }: { locale: DocsLocale }) {
       <div className="flex items-center gap-2 bg-amber-400 px-3 py-1.5 text-[10px] font-extrabold text-amber-950 sm:text-[11px]">
         <span className="truncate">
           {pick(locale, {
-            id: "Demo POS: data contoh, bukan produksi",
-            en: "Demo POS: sample data, not production",
+            id: "Demo POS · data contoh",
+            en: "Demo POS · sample data",
           })}
         </span>
         <span className={`${chip} ml-auto bg-amber-950 text-amber-300`}>DEMO</span>
@@ -883,21 +848,21 @@ export function DemoPosKitchenMock({ locale }: { locale: DocsLocale }) {
     buttonClass: string;
   }> = [
     {
-      label: { id: "Baru · REQUESTED", en: "New · REQUESTED" },
+      label: { id: "Baru", en: "New" },
       tone: "bg-amber-100 text-amber-800 border-amber-200",
       header: "bg-amber-400",
       button: pick(locale, { id: "Siapkan", en: "Prepare" }),
       buttonClass: "bg-[#2563eb] text-white",
     },
     {
-      label: { id: "Disiapkan · PREPARING", en: "Preparing · PREPARING" },
+      label: { id: "Disiapkan", en: "Preparing" },
       tone: "bg-blue-100 text-blue-800 border-blue-200",
       header: "bg-[#3b82f6]",
       button: pick(locale, { id: "Siap Saji", en: "Ready" }),
       buttonClass: "bg-[#22c55e] text-[#052e16]",
     },
     {
-      label: { id: "Siap · READY", en: "Ready · READY" },
+      label: { id: "Siap", en: "Ready" },
       tone: "bg-emerald-100 text-emerald-800 border-emerald-200",
       header: "bg-[#22c55e]",
       button: pick(locale, { id: "Diambil", en: "Picked up" }),
@@ -909,8 +874,8 @@ export function DemoPosKitchenMock({ locale }: { locale: DocsLocale }) {
       <div className="flex items-center gap-2 bg-amber-400 px-3 py-1.5 text-[10px] font-extrabold text-amber-950 sm:text-[11px]">
         <span className="truncate">
           {pick(locale, {
-            id: "Demo Dapur: data contoh, bukan produksi",
-            en: "Demo Kitchen: sample data, not production",
+            id: "Demo Dapur · data contoh",
+            en: "Demo Kitchen · sample data",
           })}
         </span>
         <span className={`${chip} ml-auto bg-amber-950 text-amber-300`}>DEMO</span>

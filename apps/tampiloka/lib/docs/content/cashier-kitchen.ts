@@ -3,9 +3,9 @@ import type { DocsLocale, DocsPageContent } from "../types";
 /**
  * Track 3: Cashier & Kitchen Daily POS Operations (7 pages, `id` + `en`).
  *
- * Slugs, titles, summaries, and reading times mirror
- * `apps/tampiloka/lib/docs/manifest.ts` exactly. Indonesian UI labels are
- * quoted verbatim in both locales because that is what staff see on screen.
+ * Practical, staff-friendly daily operations guides for cashiers, baristas,
+ * and kitchen teams. Indonesian UI labels are quoted verbatim in both locales
+ * because that is what staff see on screen.
  */
 export const CASHIER_KITCHEN_PAGES: Record<
   DocsLocale,
@@ -16,11 +16,11 @@ export const CASHIER_KITCHEN_PAGES: Record<
       slug: "install-and-sign-in",
       track: "cashier-kitchen",
       locale: "id",
-      title: "Pasang & Masuk (Web, APK, Desktop)",
+      title: "Pasang & Masuk (Web, Android, Desktop)",
       summary:
-        "Membuka POS lewat web, APK Android, atau desktop Windows.",
+        "Membuka POS lewat web browser, aplikasi Android, atau aplikasi desktop Windows.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "install-channels",
       sections: [
         {
@@ -29,37 +29,37 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "POS Tampiloka berjalan di web, Android, dan Windows desktop dengan akun, Bisnis, Layanan, dan Outlet yang sama. Pilih satu jalur sesuai perangkat outlet dan jangan pasang ketiganya di satu perangkat.",
+              text: "POS Tampiloka bisa dibuka lewat Web (Browser), Aplikasi Android, atau Aplikasi Desktop Windows menggunakan akun, Bisnis, Layanan, dan Outlet yang sama. Pilih satu cara yang paling nyaman untuk perangkat di meja kasir atau dapur Anda.",
             },
             {
               type: "visual",
               visualId: "install-channels",
               title: "Tiga cara membuka POS",
               caption:
-                "Web dibuka di browser. Android dipasang dari APK rilis bertanda tangan. Desktop Windows dipasang dari installer NSIS bertanda tangan, dan pembaruan ditawarkan di dalam aplikasi.",
+                "Web langsung dibuka di browser. Aplikasi Android dan Aplikasi Desktop Windows dipasang dari tautan resmi yang dibagikan tim Tampiloka atau Pemilik outlet.",
             },
             {
               type: "table",
               caption: "Perbandingan tiga cara membuka POS",
-              headers: ["Jalur", "Cara memasang / membuka", "Cara masuk", "Pembaruan"],
+              headers: ["Pilihan", "Cara memasang / membuka", "Cara masuk", "Pembaruan"],
               rows: [
                 [
-                  "Web",
-                  "Buka https://app.tampiloka.site di browser",
-                  "OAuth PKCE S256 lewat auth.tampiloka.site, dengan email dan kata sandi atau Google",
-                  "Tidak perlu memasang aplikasi. Browser membuka versi terbaru dari server.",
+                  "Web (Browser)",
+                  "Buka https://app.tampiloka.site langsung di browser",
+                  "Klik Masuk, lalu masuk dengan email dan kata sandi atau akun Google",
+                  "Otomatis selalu versi terbaru setiap kali halaman dibuka",
                 ],
                 [
-                  "Android (APK langsung)",
-                  "Pasang APK rilis bertanda tangan dari site.tampiloka.app, verifikasi SHA256SUMS",
-                  "Login membuka browser sistem, lalu kembali lewat tampiloka://auth/callback",
-                  "Unduh APK rilis bertanda tangan terbaru secara manual",
+                  "Aplikasi Android",
+                  "Unduh dan pasang aplikasi dari tautan resmi yang dibagikan tim Tampiloka atau Pemilik outlet",
+                  "Ketuk Masuk di aplikasi, lalu masuk dengan email dan kata sandi atau akun Google",
+                  "Unduh dan pasang versi terbaru dari tautan resmi bila ada pemberitahuan pembaruan",
                 ],
                 [
-                  "Windows Desktop (Tauri)",
-                  "Pasang installer NSIS bertanda tangan",
-                  "Sesi desktop setelah masuk; pembaruan ditawarkan di dalam aplikasi",
-                  "Periksa pembaruan, lalu pasang pembaruan bertanda tangan (Ed25519)",
+                  "Aplikasi Desktop Windows",
+                  "Unduh dan pasang file pemasangan resmi yang dibagikan tim Tampiloka atau Pemilik outlet",
+                  "Masuk dengan email dan kata sandi atau akun Google, lalu pilih outlet",
+                  "Pembaruan muncul di dalam aplikasi dan tinggal dipasang",
                 ],
               ],
             },
@@ -67,157 +67,157 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "masuk-lewat-web",
-          heading: "Masuk lewat web",
+          heading: "Masuk lewat Web (Browser)",
           blocks: [
             {
               type: "paragraph",
-              text: "Jalur web cocok untuk perangkat bersama dan untuk memulai shift dengan cepat. Anda tidak perlu memasang berkas. Browser selalu membuka versi terbaru dari server, jadi tidak ada versi aplikasi yang tertinggal di perangkat.",
+              text: "Jalur web paling praktis untuk komputer kasir yang dipakai bergantian antar-shift. Anda tidak perlu memasang aplikasi apa pun, dan halaman selalu menampilkan versi terbaru.",
             },
             {
               type: "steps",
               title: "Langkah masuk di web",
               steps: [
                 {
-                  title: "Buka Ruang kerja Tampiloka",
+                  title: "Buka halaman POS Tampiloka",
                   description:
-                    "Kunjungi https://app.tampiloka.site atau mulai dari tampiloka.site/auth/sign-in. Kedua alamat tersebut membuka alur masuk yang sama.",
+                    "Buka https://app.tampiloka.site di browser komputer atau tablet Anda.",
                 },
                 {
-                  title: "Klik Masuk",
+                  title: "Klik tombol Masuk",
                   description:
-                    "Pilih Masuk. Anda diarahkan ke auth.tampiloka.site dengan OAuth PKCE S256. Alur masuk tersebut tidak menyimpan kata sandi di halaman POS.",
+                    "Tekan tombol Masuk untuk membuka halaman masuk akun Tampiloka.",
                 },
                 {
-                  title: "Masuk dengan email dan kata sandi, atau Google",
+                  title: "Masuk dengan email atau Google",
                   description:
-                    "Masuk dengan email dan kata sandi akun Tampiloka Anda, atau lanjutkan dengan Google bila akun Anda terhubung ke Google.",
+                    "Masukkan email dan kata sandi akun Tampiloka Anda, atau pilih lanjutkan dengan Google bila akun Anda terhubung ke Google.",
                 },
                 {
-                  title: "Pilih konteks bila ditawarkan",
+                  title: "Pilih outlet yang sedang dijaga",
                   description:
-                    "Pemilih Bisnis, Layanan, dan Outlet hanya muncul bila Anda memiliki lebih dari satu pilihan. Periksa outlet yang dipilih sebelum membuka shift.",
+                    "Jika Anda bekerja di lebih dari satu outlet, layar akan meminta Anda memilih Bisnis, Layanan, dan Outlet. Pastikan outlet yang dipilih sudah benar sebelum membuka shift.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Untuk perangkat bersama, gunakan web",
-              body: "Pada komputer kasir bersama, gunakan web agar tidak ada berkas instalasi yang tertinggal antar-shift. Masuk, kerjakan shift, lalu akhiri sesi di perangkat. Anda tidak perlu menghapus aplikasi.",
+              title: "Pakai web untuk komputer kasir bersama",
+              body: "Pada komputer yang dipakai bergantian oleh beberapa kasir, gunakan browser agar pergantian shift lebih cepat. Setelah selesai bekerja, cukup keluar dari akun agar kasir berikutnya bisa masuk dengan akunnya sendiri.",
             },
           ],
         },
         {
           id: "masuk-lewat-android-apk",
-          heading: "Android: pasang APK, kunci biometrik, dan notifikasi push",
+          heading: "Aplikasi Android: pasang, kunci sidik jari/wajah, dan notifikasi",
           blocks: [
             {
               type: "paragraph",
-              text: "Aplikasi Android tersedia sebagai APK rilis bertanda tangan melalui site.tampiloka.app. Periksa berkas terhadap SHA256SUMS yang diterbitkan bersama rilis sebelum memasang. Bila sidik jari berkas tidak cocok, jangan pasang APK tersebut. Masuk membuka browser sistem dan kembali ke aplikasi lewat tampiloka://auth/callback. Kredensial tidak diketik di dalam aplikasi Android.",
+              text: "Aplikasi Android cocok untuk HP atau tablet yang dipakai menerima pesanan atau memantau dapur. Pastikan Anda hanya mengunduh aplikasi dari tautan resmi yang dibagikan tim Tampiloka atau Pemilik outlet.",
             },
             {
               type: "steps",
               title: "Pasang dan masuk di Android",
               steps: [
                 {
-                  title: "Unduh dan verifikasi APK",
+                  title: "Unduh dan pasang dari tautan resmi",
                   description:
-                    "Unduh APK rilis bertanda tangan dari site.tampiloka.app. Cocokkan hash berkas dengan SHA256SUMS pada rilis yang sama sebelum memasang.",
+                    "Buka tautan resmi yang dibagikan tim Tampiloka atau Pemilik outlet, unduh aplikasinya, lalu ikuti petunjuk pemasangan di HP Anda.",
                 },
                 {
-                  title: "Masuk lewat browser sistem",
+                  title: "Masuk dengan email atau Google",
                   description:
-                    "Mulai masuk dari aplikasi. Browser sistem akan terbuka. Setelah masuk selesai, Anda kembali ke aplikasi melalui tampiloka://auth/callback.",
+                    "Buka aplikasi, ketuk Masuk, lalu selesaikan masuk dengan email dan kata sandi atau akun Google Anda. Setelah berhasil, Anda akan kembali ke aplikasi secara otomatis.",
                 },
                 {
-                  title: "Aktifkan Strong Biometric Lock",
+                  title: "Aktifkan kunci sidik jari atau wajah (opsional)",
                   description:
-                    "Aktifkan Buka dengan biometrik untuk mengunci sesi perangkat. Gunakan Kunci sesi untuk mengunci sesi kapan pun. Gunakan Akhiri sesi di perangkat ini untuk mengakhiri sesi pada perangkat tersebut. Bila perangkat hilang, akhiri sesi pada perangkat itu terlebih dahulu.",
+                    "Bila ingin membuka aplikasi lebih cepat tanpa mengetik ulang kata sandi, nyalakan Buka dengan biometrik. Gunakan Kunci sesi saat meninggalkan HP sebentar, dan gunakan Akhiri sesi di perangkat ini bila HP akan dipakai orang lain atau hilang.",
                 },
                 {
-                  title: "Aktifkan notifikasi pesanan di perangkat ini",
+                  title: "Nyalakan izin notifikasi pesanan",
                   description:
-                    "Di panel Perangkat dan pembaruan, nyalakan Aktifkan notifikasi pesanan. Izin berlaku per perangkat dan per outlet lewat FCM. Nyalakan hanya untuk outlet yang dipantau perangkat ini.",
+                    "Buka panel Perangkat dan pembaruan, lalu nyalakan Aktifkan notifikasi pesanan dan izinkan notifikasi di HP agar bunyi peringatan langsung terdengar saat pesanan baru masuk. Nyalakan hanya untuk outlet yang sedang Anda pantau.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Pembaruan APK langsung harus dilakukan manual",
-              body: "APK langsung tidak diperbarui sendiri di dalam aplikasi. Unduh APK rilis bertanda tangan terbaru, lalu pasang APK tersebut untuk memperbarui aplikasi. Tautan toko di dalam aplikasi hanya berlaku bila penerbitan Play Store diaktifkan untuk perangkat tersebut.",
+              title: "Cara memperbarui aplikasi Android",
+              body: "Saat tim Tampiloka atau Pemilik outlet mengabarkan ada versi baru, unduh dan pasang aplikasi terbaru dari tautan resmi yang dibagikan. Pemasangan versi baru tidak menghapus data outlet Anda.",
               items: [
-                "Periksa SHA256SUMS pada setiap rilis baru sebelum memasang.",
-                "Jangan pasang APK dari sumber selain site.tampiloka.app.",
-                "Beri tahu owner atau manager bila versi pada perangkat jauh tertinggal dari rilis terbaru.",
+                "Selalu unduh dari tautan resmi yang diberikan tim Tampiloka atau Pemilik outlet.",
+                "Jangan memasang file aplikasi dari sumber yang tidak dikenal.",
+                "Beri tahu Pemilik atau Manajer bila aplikasi di HP outlet terasa tertinggal versinya.",
               ],
             },
             {
               type: "callout",
               tone: "security",
-              title: "Kunci biometrik tidak membuka shift",
-              body: "Strong Biometric Lock melindungi sesi pada satu perangkat dan memberi umpan balik sentuh melalui haptics. Kunci biometrik tidak membuka shift, tidak menerima pembayaran, dan tidak menggantikan izin peran. Kasir tetap membuka shift di awal kerja dan menutup shift di akhir kerja.",
+              title: "Kunci sidik jari/wajah hanya untuk keamanan perangkat",
+              body: "Fitur kunci sidik jari atau wajah berguna agar orang lain tidak sembarangan membuka layar POS di HP Anda. Fitur ini tidak otomatis membuka shift kasir dan tidak mengubah hak akses peran. Kasir tetap perlu membuka shift di awal kerja dan menutup shift saat selesai.",
             },
           ],
         },
         {
           id: "masuk-lewat-desktop-windows",
-          heading: "Windows desktop: installer NSIS dan pembaruan bertanda tangan",
+          heading: "Aplikasi Desktop Windows: pasang dan pembaruan mudah",
           blocks: [
             {
               type: "paragraph",
-              text: "Aplikasi desktop Windows dibangun dengan Tauri. Pasang aplikasi tersebut lewat installer NSIS bertanda tangan. Pembaruan di dalam aplikasi ditandatangani Ed25519, jadi aplikasi hanya dapat memasang pembaruan resmi. Desktop cocok untuk meja kasir yang menyala sepanjang hari.",
+              text: "Aplikasi Desktop Windows cocok untuk komputer meja kasir yang menyala sepanjang jam operasional. Setelah dipasang sekali, Anda cukup membuka ikon Tampiloka di layar komputer setiap hari.",
             },
             {
               type: "steps",
-              title: "Pasang, masuk, dan perbarui di desktop",
+              title: "Pasang, masuk, dan perbarui di komputer Windows",
               steps: [
                 {
-                  title: "Pasang installer NSIS bertanda tangan",
+                  title: "Pasang dari file resmi",
                   description:
-                    "Jalankan installer resmi, lalu masuk dengan akun Tampiloka Anda dan pilih outlet yang benar bila pemilih konteks muncul.",
+                    "Jalankan file pemasangan resmi yang dibagikan tim Tampiloka atau Pemilik outlet. Setelah terpasang, buka aplikasi, masuk dengan akun Tampiloka Anda, dan pilih outlet yang benar.",
                 },
                 {
-                  title: "Periksa pembaruan di dalam aplikasi",
+                  title: "Perbarui aplikasi langsung dari dalam aplikasi",
                   description:
-                    "Gunakan Periksa pembaruan untuk memeriksa rilis terbaru, lalu gunakan Pasang pembaruan bertanda tangan untuk memasangnya. Aplikasi menolak pembaruan yang tidak bertanda tangan resmi.",
+                    "Buka menu pembaruan lalu klik Periksa pembaruan. Jika ada versi baru, pemberitahuan akan muncul dan Anda tinggal mengklik tombol pasang untuk memperbarui aplikasi.",
                 },
                 {
-                  title: "Nyalakan notifikasi saat aplikasi terbuka",
+                  title: "Nyalakan notifikasi di komputer pemantau",
                   description:
-                    "Di meja yang menjadi layar pemantau pesanan, nyalakan Aktifkan notifikasi saat aplikasi terbuka. Aplikasi memindai antrean outlet aktif setiap 15 detik selama aplikasi terbuka.",
+                    "Pada komputer yang dipakai memantau pesanan masuk, nyalakan Aktifkan notifikasi saat aplikasi terbuka dan pastikan volume komputer menyala.",
                 },
               ],
             },
             {
               type: "comparison",
-              leftTitle: "Android",
-              rightTitle: "Windows Desktop",
-              leftBadge: "Push FCM",
-              rightBadge: "Polling 15 detik",
+              leftTitle: "Aplikasi Android",
+              rightTitle: "Aplikasi Desktop Windows",
+              leftBadge: "HP & Tablet",
+              rightBadge: "Komputer Kasir",
               rows: [
                 {
-                  topic: "Notifikasi pesanan",
-                  left: "Push per perangkat per outlet lewat FCM; bisa berbunyi saat aplikasi tertutup bila izin diberikan",
-                  right: "Memindai antrean outlet aktif setiap 15 detik hanya selama aplikasi terbuka, bukan push OS saat aplikasi ditutup",
+                  topic: "Bunyi notifikasi pesanan",
+                  left: "Tetap bisa berbunyi meski layar mati atau aplikasi ditutup, selama izin notifikasi dan volume HP menyala",
+                  right: "Berbunyi selama aplikasi tetap terbuka dan volume komputer menyala",
                 },
                 {
-                  topic: "Pembaruan",
-                  left: "Unduh dan pasang APK rilis bertanda tangan terbaru secara manual",
-                  right: "Periksa pembaruan lalu pasang pembaruan bertanda tangan Ed25519 di dalam aplikasi",
+                  topic: "Pembaruan aplikasi",
+                  left: "Unduh dan pasang versi baru dari tautan resmi bila tersedia",
+                  right: "Muncul otomatis di dalam aplikasi atau lewat Periksa pembaruan, lalu tinggal pasang",
                 },
                 {
-                  topic: "Kunci sesi",
-                  left: "Strong Biometric Lock: Buka dengan biometrik, Kunci sesi, Akhiri sesi di perangkat ini",
-                  right: "Sesi desktop biasa; kunci perangkat lewat sistem operasi bila perlu",
+                  topic: "Kunci layar cepat",
+                  left: "Bisa pakai kunci sidik jari atau wajah (Buka dengan biometrik) dan Kunci sesi",
+                  right: "Kunci layar komputer lewat Windows bila meninggalkan meja kasir",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Notifikasi desktop berhenti saat aplikasi ditutup",
-              body: "Desktop hanya memindai antrean setiap 15 detik selama aplikasi terbuka. Jika aplikasi ditutup atau perangkat mati, gunakan Android dengan FCM aktif atau buka tab Dapur dan Pesanan di web.",
+              title: "Biarkan aplikasi Windows tetap terbuka saat bertugas",
+              body: "Notifikasi di komputer Windows hanya berbunyi selama aplikasi POS terbuka. Jika komputer dimatikan atau aplikasi ditutup, gunakan HP Android dengan notifikasi aktif atau biarkan halaman POS tetap terbuka di browser.",
             },
           ],
         },
@@ -231,23 +231,23 @@ export const CASHIER_KITCHEN_PAGES: Record<
               items: [
                 {
                   label: "Sudah masuk ke outlet yang benar",
-                  detail: "Pemilih Bisnis, Layanan, Outlet hanya muncul bila ada lebih dari satu pilihan. Bila pemilih muncul, periksa outlet dengan teliti sebelum memilih.",
+                  detail: "Jika Anda punya akses ke lebih dari satu outlet, pastikan nama outlet di layar sudah sesuai dengan tempat Anda bertugas hari ini.",
                 },
                 {
-                  label: "Notifikasi menyala di perangkat pemantau",
-                  detail: "Android: nyalakan Aktifkan notifikasi pesanan di panel Perangkat dan pembaruan. Desktop: nyalakan Aktifkan notifikasi saat aplikasi terbuka dan biarkan aplikasi tetap terbuka.",
+                  label: "Notifikasi dan volume perangkat menyala",
+                  detail: "Android: nyalakan Aktifkan notifikasi pesanan dan cek volume HP. Desktop Windows: nyalakan Aktifkan notifikasi saat aplikasi terbuka dan biarkan aplikasi tetap terbuka.",
                 },
                 {
-                  label: "Biometrik aktif di perangkat pribadi",
-                  detail: "Nyalakan Buka dengan biometrik. Pelajari cara menggunakan Kunci sesi dan Akhiri sesi di perangkat ini sebelum perangkat berganti tangan.",
+                  label: "Kunci sidik jari/wajah aktif di HP pribadi",
+                  detail: "Nyalakan Buka dengan biometrik bila ingin masuk lebih cepat, dan ingat tombol Akhiri sesi di perangkat ini sebelum menyerahkan HP ke orang lain.",
                 },
                 {
-                  label: "Versi aplikasi sudah terbaru",
-                  detail: "Android: pasang APK bertanda tangan terbaru. Desktop: Periksa pembaruan hingga tidak ada pembaruan bertanda tangan yang tertunda.",
+                  label: "Aplikasi sudah memakai versi terbaru",
+                  detail: "Web selalu otomatis terbaru. Untuk Android dan Desktop Windows, pastikan tidak ada pembaruan yang terlewat.",
                 },
                 {
-                  label: "Siap membuka shift",
-                  detail: "Lanjut ke halaman berikutnya. Kas belum dapat diterima sebelum shift kasir dibuka.",
+                  label: "Siap membuka shift kasir",
+                  detail: "Lanjut ke panduan Buka Shift & Transaksi Kasir. Pembayaran tunai baru bisa diterima setelah shift dibuka.",
                 },
               ],
             },
@@ -261,129 +261,129 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Buka Shift & Transaksi Kasir",
       summary:
-        "Buka shift dengan modal awal kas dan catat transaksi kasir.",
+        "Buka shift dengan modal awal laci kas dan catat pesanan pelanggan di kasir.",
       readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-cashier",
       sections: [
         {
           id: "aturan-shift-dulu",
-          heading: "Shift harus dibuka sebelum menerima tunai",
+          heading: "Buka shift dulu sebelum menerima uang tunai",
           blocks: [
             {
               type: "paragraph",
-              text: "Pembayaran tunai terkunci sampai shift kasir dibuka. Perhitungan kas shift memakai Modal kas awal yang dicatat saat shift dibuka sebagai titik awal. Tanpa titik awal tersebut, kas akhir shift tidak memiliki dasar pembanding.",
+              text: "Pembayaran tunai belum bisa diterima sebelum shift kasir dibuka. Saat membuka shift, Anda mencatat Modal kas awal yang ada di laci sebagai patokan. Dengan begitu, saat tutup shift nanti, aplikasi bisa langsung menghitung berapa uang yang seharusnya ada di laci.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-cashier",
               title: "Bagian layar kasir",
               caption:
-                "Tab Kasir memuat pencarian menu, Keranjang Kasir, pilihan Takeaway atau meja, dan tombol Buat pesanan. Lencana shift di header menunjukkan apakah pembayaran tunai boleh diterima.",
+                "Tab Kasir memuat kolom pencarian menu, Keranjang Kasir, pilihan Takeaway atau meja, dan tombol Buat pesanan. Lencana shift di bagian atas layar menunjukkan apakah shift sudah terbuka.",
             },
             {
               type: "callout",
               tone: "warning",
               title: "Shift Belum Dibuka: pembayaran tunai tidak dapat diterima sebelum shift kasir dibuka.",
-              body: "Jika banner ini muncul, jangan terima uang tunai terlebih dahulu. Buka shift kasir lebih dulu mengikuti langkah di bawah.",
+              body: "Jika pemberitahuan ini muncul di layar, jangan terima uang tunai dulu. Buka shift kasir lebih dulu mengikuti langkah di bawah.",
             },
           ],
         },
         {
           id: "membuka-shift",
-          heading: "Membuka shift kasir",
+          heading: "Langkah membuka shift kasir",
           blocks: [
             {
               type: "steps",
-              title: "Langkah membuka shift",
+              title: "Cara membuka shift",
               steps: [
                 {
-                  title: "Hitung uang di laci",
+                  title: "Hitung uang di laci kas",
                   description:
-                    "Hitung uang di laci yang akan menjadi Modal kas awal, termasuk receh, uang kertas kecil, dan kembalian dari shift sebelumnya.",
+                    "Hitung seluruh uang modal di laci yang akan dipakai untuk kembalian, termasuk uang receh dan pecahan kecil dari shift sebelumnya.",
                 },
                 {
                   title: "Isi Modal kas awal",
                   description:
-                    "Ketik jumlah hasil hitungan Anda. Jumlah tersebut menjadi bagian dari Kas diharapkan saat tutup shift, bersama penerimaan tunai shift ini.",
+                    "Masukkan jumlah uang yang baru saja Anda hitung. Angka ini akan otomatis dijumlahkan dengan penerimaan tunai sepanjang shift saat tutup shift nanti.",
                 },
                 {
                   title: "Klik Buka Shift Kasir",
                   description:
-                    "Buka Shift Kasir hanya boleh diklik peran owner, admin, manager, atau cashier. Peran kitchen tidak membuka shift kas.",
+                    "Tombol Buka Shift Kasir dapat digunakan oleh Pemilik, Admin, Manajer, atau Kasir. Staf Dapur tidak perlu membuka shift kasir.",
                 },
                 {
-                  title: "Tunggu lencana header berubah",
+                  title: "Pastikan status berubah menjadi Shift: Terbuka",
                   description:
-                    "Lencana shift berubah menjadi Shift: Terbuka. Barulah pembayaran tunai boleh diterima dan penjualan kasir boleh dicatat sebagai tunai.",
+                    "Tunggu hingga lencana di bagian atas layar berubah menjadi Shift: Terbuka. Setelah itu, Anda sudah bisa menerima pembayaran tunai dan mencatat transaksi kasir.",
                 },
               ],
             },
             {
               type: "paragraph",
-              text: "Catat Modal kas awal yang sama di catatan shift outlet bila outlet Anda memakai buku catatan pendamping. Bila angka di layar dan angka di laci sudah berbeda sejak awal, hitung ulang sekarang. Perbedaan sejak awal akan terbaca sebagai Selisih saat tutup shift.",
+              text: "Jika outlet Anda juga mencatat modal awal di buku kas, pastikan angkanya sama persis dengan yang dimasukkan ke aplikasi. Bila hitungan di laci terasa ragu, hitung ulang sekarang agar tidak menimbulkan Selisih saat tutup shift.",
             },
           ],
         },
         {
           id: "transaksi-tab-kasir",
-          heading: "Transaksi di tab Kasir",
+          heading: "Mencatat pesanan di tab Kasir",
           blocks: [
             {
               type: "steps",
               title: "Langkah membuat pesanan kasir",
               steps: [
                 {
-                  title: "Cari dan ketuk menu",
+                  title: "Cari dan pilih menu",
                   description:
-                    "Gunakan Cari menu... untuk menemukan item, lalu ketuk untuk memasukkannya ke Keranjang Kasir. Periksa jumlah dan catatan item sebelum lanjut.",
+                    "Gunakan kolom Cari menu... untuk menemukan menu dengan cepat, lalu ketuk menu untuk memasukkannya ke Keranjang Kasir. Pastikan jumlah porsi dan catatan khusus (misalnya kurang gula atau tidak pedas) sudah sesuai.",
                 },
                 {
-                  title: "Pilih tujuan pesanan",
+                  title: "Pilih Takeaway atau nomor meja",
                   description:
-                    "Pilih Takeaway / Bawa Pulang atau meja yang tampil sebagai Meja {kode} ({area}). Pada perangkat dengan kamera, gunakan Pindai QR meja untuk memilih meja.",
+                    "Pilih Takeaway / Bawa Pulang atau pilih nomor meja yang tampil sebagai Meja {kode} ({area}). Jika perangkat memiliki kamera, Anda juga bisa menekan Pindai QR meja agar tidak salah pilih meja.",
                 },
                 {
                   title: "Isi Nama pelanggan (opsional)",
                   description:
-                    "Kosongkan kolom ini agar nama tampil sebagai Tamu Kasir. Nama yang diisi harus 2 sampai 60 karakter. Nama tersebut muncul pada tagihan sebagai {pelanggan} · {meja/Takeaway}.",
+                    "Anda boleh mengosongkannya jika pelanggan tidak menyebutkan nama; sistem akan menampilkannya sebagai Tamu Kasir. Bila diisi, gunakan nama sepanjang 2 sampai 60 karakter agar tampil rapi di tagihan sebagai {pelanggan} · {meja/Takeaway}.",
                 },
                 {
-                  title: "Klik Buat pesanan",
+                  title: "Klik Buat pesanan satu kali",
                   description:
-                    "Buat pesanan menjalankan rangkaian CREATE_QUOTE → SUBMIT_ORDER_REQUEST → ACCEPT_ORDER_REQUEST dalam satu proses atomik, lalu mencetak Struk {outlet}. Pesanan kasir langsung diterima dan masuk ke alur dapur, tanpa berhenti di status menunggu diterima. Klik satu kali, lalu tunggu struk tercetak.",
+                    "Tekan Buat pesanan satu kali saja. Pesanan akan langsung dibuat, tagihannya tercatat, masuk ke antrean dapur, dan Struk {outlet} akan tercetak. Tunggu proses selesai sebelum menekan tombol lagi agar pesanan tidak tercatat ganda.",
                 },
               ],
             },
             {
               type: "table",
-              caption: "Bagian tab Kasir dan fungsinya",
-              headers: ["Bagian layar", "Dipakai untuk", "Perhatian kasir"],
+              caption: "Bagian tab Kasir dan kegunaannya",
+              headers: ["Bagian layar", "Dipakai untuk", "Tips untuk Kasir"],
               rows: [
                 [
                   "Cari menu...",
-                  "Menemukan menu dengan cepat saat antrean panjang",
-                  "Ketik nama menu; periksa menu tidak tersedia sebelum menawarkannya",
+                  "Mencari nama menu dengan cepat saat antrean ramai",
+                  "Pastikan menu masih tersedia sebelum ditawarkan ke pelanggan",
                 ],
                 [
                   "Keranjang Kasir",
-                  "Menyusun item, jumlah, dan total sebelum diteruskan",
-                  "Samakan total di keranjang dengan yang disebutkan ke pelanggan",
+                  "Melihat daftar pesanan, jumlah porsi, dan total harga",
+                  "Ucapkan ulang total harga ke pelanggan sebelum membuat pesanan",
                 ],
                 [
                   "Takeaway / Bawa Pulang atau Meja {kode} ({area})",
-                  "Menentukan apakah pesanan diantar ke meja atau diambil pelanggan",
-                  "Meja yang salah = makanan tertukar; Pindai QR meja membantu bila ragu",
+                  "Menentukan pesanan dibawa pulang atau diantar ke meja",
+                  "Periksa ulang nomor meja agar makanan tidak salah antar; gunakan Pindai QR meja bila ragu",
                 ],
                 [
                   "Nama pelanggan (opsional)",
-                  "Label pelanggan pada tagihan. Default: Tamu Kasir. Panjang nama: 2 sampai 60 karakter",
-                  "Jangan isi nama staf atau nama panjang melebihi 60 karakter",
+                  "Menandai nama pelanggan di tagihan dan struk (bawaan: Tamu Kasir, panjang 2–60 karakter)",
+                  "Isi nama panggilan pelanggan agar mudah dipanggil saat pesanan siap",
                 ],
                 [
                   "Buat pesanan",
-                  "Membuat, mengirim, menerima pesanan sekaligus dan mencetak Struk {outlet}",
-                  "Satu klik, tunggu struk; klik ganda berisiko mencatat pekerjaan dua kali",
+                  "Menyimpan pesanan, meneruskannya ke dapur, dan mencetak Struk {outlet}",
+                  "Klik satu kali lalu tunggu struk tercetak agar tidak terjadi pesanan ganda",
                 ],
               ],
             },
@@ -391,51 +391,51 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "peran-dan-batasan-tab-kasir",
-          heading: "Siapa Boleh Apa di Kasir",
+          heading: "Pembagian tugas di tab Kasir",
           blocks: [
             {
               type: "comparison",
-              leftTitle: "Boleh membuka shift & memakai Kasir",
-              rightTitle: "Tidak untuk pembayaran tunai",
-              leftBadge: "owner · admin · manager · cashier",
-              rightBadge: "kitchen",
+              leftTitle: "Boleh buka shift & terima pembayaran",
+              rightTitle: "Fokus di layar dapur",
+              leftBadge: "Pemilik · Admin · Manajer · Kasir",
+              rightBadge: "Dapur",
               rows: [
                 {
                   topic: "Buka Shift Kasir",
-                  left: "owner, admin, manager, cashier mengisi Modal kas awal dan membuka shift",
-                  right: "kitchen tidak membuka shift. Pembayaran tunai tetap terkunci sampai kasir membuka shift",
+                  left: "Pemilik, Admin, Manajer, dan Kasir dapat memasukkan Modal kas awal dan membuka shift",
+                  right: "Staf Dapur tidak membuka shift kasir; pembayaran tunai tetap terkunci sampai shift dibuka",
                 },
                 {
                   topic: "Buat pesanan",
-                  left: "Kasir menyusun Keranjang Kasir dan mengklik Buat pesanan",
-                  right: "Pesanan dapur tetap berjalan lewat tab Dapur; statusnya mengikuti state machine",
+                  left: "Kasir menyusun Keranjang Kasir, menekan Buat pesanan, dan melayani pembayaran",
+                  right: "Staf Dapur menerima pesanan tersebut di tab Dapur dan memprosesnya hingga siap disajikan",
                 },
                 {
                   topic: "Pembatalan item",
-                  left: "Hanya owner, admin, dan manager. Penjelasannya ada di halaman Tagihan, Pembayaran & Pembatalan",
-                  right: "cashier dan kitchen tidak dapat membatalkan item untuk refund",
+                  left: "Hanya Pemilik, Admin, dan Manajer (lihat panduan Tagihan, Pembayaran & Pembatalan)",
+                  right: "Kasir dan Dapur tidak dapat membatalkan item atau memproses pengembalian dana",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Checklist kasir sebelum Buat pesanan",
+              title: "Checklist Kasir sebelum menekan Buat pesanan",
               items: [
                 {
-                  label: "Lencana menunjukkan Shift: Terbuka",
-                  detail: "Bila banner Shift Belum Dibuka masih tampil, pembayaran tunai belum boleh diterima sama sekali.",
+                  label: "Status di atas layar sudah Shift: Terbuka",
+                  detail: "Jika pemberitahuan Shift Belum Dibuka masih muncul, buka shift dulu sebelum menerima uang tunai.",
                 },
                 {
-                  label: "Tujuan sudah benar: Takeaway atau Meja {kode} ({area})",
-                  detail: "Pindai QR meja bila kode meja tidak yakin.",
+                  label: "Tujuan pesanan sudah tepat (Takeaway atau Meja)",
+                  detail: "Gunakan Pindai QR meja bila ragu dengan nomor atau area meja.",
                 },
                 {
-                  label: "Nama pelanggan sesuai aturan (2 sampai 60 karakter)",
-                  detail: "Kosongkan untuk Tamu Kasir bila pelanggan tidak menyebutkan nama.",
+                  label: "Nama pelanggan sudah sesuai",
+                  detail: "Kosongkan untuk Tamu Kasir, atau isi nama pelanggan 2–60 karakter.",
                 },
                 {
-                  label: "Total keranjang sudah dibacakan ke pelanggan",
-                  detail: "Cocokkan sebelum Buat pesanan mencetak Struk {outlet}.",
+                  label: "Total belanja sudah disebutkan ke pelanggan",
+                  detail: "Pastikan item dan total sudah cocok sebelum menekan Buat pesanan.",
                 },
               ],
             },
@@ -449,9 +449,9 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Alur Dapur & Status Pesanan",
       summary:
-        "Alur status pesanan dari masuk hingga selesai di layar dapur.",
+        "Panduan memproses pesanan dari masuk antrean hingga siap disajikan di layar dapur.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "cashier-kitchen-state-machine",
       sections: [
         {
@@ -460,124 +460,119 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Tab Dapur adalah layar kerja bersama untuk tim dapur dan kasir. Tab ini terlihat oleh owner, admin, manager, cashier, dan kitchen. Setiap kartu pesanan menunjukkan item, meja atau Takeaway, dan tombol berikutnya yang berlaku untuk status saat ini.",
+              text: "Tab Dapur adalah papan kerja bersama untuk tim Dapur, Barista, dan Kasir. Semua peran (Pemilik, Admin, Manajer, Kasir, dan Dapur) bisa melihat tab ini. Setiap kartu menampilkan daftar menu yang harus dibuat, nomor meja atau Takeaway, serta tombol langkah berikutnya.",
             },
             {
               type: "visual",
               visualId: "cashier-kitchen-state-machine",
-              title: "Status pesanan kasir dan dapur",
+              title: "Urutan status pesanan di kasir dan dapur",
               caption:
-                "HELD_FOR_PAYMENT hanya muncul untuk PREPAY. Urutan berikutnya adalah QUEUED → PREPARING → READY → DELIVERED atau PICKED_UP. CANCELLED adalah status akhir bila pesanan dibatalkan.",
+                "Untuk outlet dengan aturan Bayar di awal, pesanan sempat berstatus Menunggu pembayaran. Setelah itu urutannya adalah Dalam antrean → Sedang disiapkan → Siap disajikan / diambil → Selesai. Pesanan yang dibatalkan berstatus Dibatalkan.",
             },
             {
               type: "callout",
               tone: "info",
-              title: "Layar diperbarui setiap 15 detik",
-              body: "Snapshot tab Dapur diperbarui tiap 15 detik selama tab terlihat. Klik Muat Ulang kapan pun layar belum berubah sebelum menekan tombol status.",
+              title: "Layar dapur diperbarui otomatis secara berkala",
+              body: "Daftar pesanan di tab Dapur akan memperbarui dirinya sendiri selama tab terbuka. Jika layar terasa belum berubah saat jam sibuk, cukup tekan tombol Muat Ulang sebelum menekan tombol status apa pun.",
             },
           ],
         },
         {
           id: "state-machine-pesanan",
-          heading: "Urutan status pesanan",
+          heading: "Mengenal arti setiap status pesanan",
           blocks: [
             {
               type: "table",
-              caption: "Urutan status dan artinya di dapur",
-              headers: ["Status", "Artinya", "Tombol berikutnya"],
+              caption: "Daftar status pesanan dan tindakan di dapur",
+              headers: ["Status pesanan", "Artinya", "Tombol yang ditekan"],
               rows: [
                 [
-                  "HELD_FOR_PAYMENT",
-                  "Pesanan PREPAY ditahan menunggu pembayaran. Status ini hanya muncul bila kasir memakai PREPAY",
-                  "Menunggu pembayaran selesai; bukan antrean masak",
+                  "Menunggu pembayaran",
+                  "Pesanan dengan aturan Bayar di awal yang belum dibayar oleh pelanggan",
+                  "Tunggu sampai pembayaran selesai; jangan dimasak dulu",
                 ],
                 [
-                  "QUEUED",
-                  "Sudah diterima dan menunggu dimasak",
+                  "Dalam antrean",
+                  "Pesanan sudah diterima dan siap mulai dibuat",
                   "Siapkan",
                 ],
                 [
-                  "PREPARING",
-                  "Sedang dimasak oleh dapur",
+                  "Sedang disiapkan",
+                  "Pesanan sedang dimasak atau diracik oleh tim dapur/barista",
                   "Siap Saji",
                 ],
                 [
-                  "READY",
-                  "Selesai dimasak, menunggu diserahkan",
-                  "Diambil (takeaway) / Diantar (dine-in)",
+                  "Siap disajikan / diambil",
+                  "Semua menu pada kartu sudah matang dan siap diserahkan",
+                  "Diambil (untuk takeaway) atau Diantar (untuk makan di tempat)",
                 ],
                 [
-                  "DELIVERED",
-                  "Sudah diantar ke meja. Status akhir untuk dine-in",
                   "Selesai",
+                  "Pesanan sudah diantar ke meja atau sudah diambil pelanggan",
+                  "Tidak perlu tindakan lagi",
                 ],
                 [
-                  "PICKED_UP",
-                  "Sudah diambil pelanggan. Status akhir untuk takeaway",
-                  "Selesai",
-                ],
-                [
-                  "CANCELLED",
-                  "Dibatalkan. Status akhir, tidak dapat dimasak lagi",
+                  "Dibatalkan",
+                  "Pesanan dibatalkan dan tidak perlu dikerjakan lagi",
                   "Tidak ada",
                 ],
               ],
             },
             {
               type: "paragraph",
-              text: "READY berakhir sebagai DELIVERED untuk makan di tempat atau PICKED_UP untuk dibawa pulang. Tombol akhir yang salah membuat pesanan tampak selesai di tempat yang salah. Cocokkan jenis pesanan pada kartu sebelum menekan tombol penyerahan.",
+              text: "Saat pesanan sudah Siap disajikan / diambil, pastikan Anda menekan tombol akhir yang tepat: tekan Diambil untuk pesanan bawa pulang, atau tekan Diantar untuk pesanan makan di meja. Memilih tombol yang sesuai membantu tim memantau pesanan mana yang benar-benar sudah sampai ke tangan pelanggan.",
             },
           ],
         },
         {
           id: "langkah-dapur",
-          heading: "Tombol status di setiap kartu pesanan",
+          heading: "Langkah memproses satu kartu pesanan",
           blocks: [
             {
               type: "steps",
-              title: "Langkah pada satu kartu, dari QUEUED sampai selesai",
+              title: "Dari Dalam antrean sampai Selesai",
               steps: [
                 {
-                  title: "Tekan Siapkan pada kartu QUEUED",
+                  title: "Tekan Siapkan saat mulai memasak",
                   description:
-                    "Kartu berpindah ke PREPARING. Status tersebut memberi tahu kasir dan tim bahwa dapur sudah mulai memasak pesanan itu.",
+                    "Pada kartu berstatus Dalam antrean, tekan Siapkan saat dapur atau barista benar-benar mulai mengerjakannya. Status akan berubah menjadi Sedang disiapkan sehingga Kasir tahu pesanan sedang diproses.",
                 },
                 {
-                  title: "Masak, lalu tekan Siap Saji",
+                  title: "Tekan Siap Saji setelah semua item selesai",
                   description:
-                    "Setelah semua item di kartu selesai, tekan Siap Saji. Kartu berpindah ke READY dan menunggu penyerahan. Status READY belum berarti pesanan sudah sampai ke pelanggan.",
+                    "Setelah seluruh makanan dan minuman di kartu itu selesai dibuat, tekan Siap Saji. Status berubah menjadi Siap disajikan / diambil sebagai tanda pesanan siap diserahkan.",
                 },
                 {
-                  title: "Serahkan: Diambil atau Diantar",
+                  title: "Serahkan pesanan: tekan Diambil atau Diantar",
                   description:
-                    "Untuk Takeaway tekan Diambil sehingga status menjadi PICKED_UP. Untuk dine-in tekan Diantar sehingga status menjadi DELIVERED. Dua tombol ini tidak dapat dipertukarkan.",
+                    "Untuk pesanan Takeaway, tekan Diambil saat pelanggan sudah menerimanya. Untuk pesanan meja, tekan Diantar saat pesanan diantarkan ke meja. Setelah itu status pesanan menjadi Selesai.",
                 },
                 {
-                  title: "Bila kartu belum berubah, klik Muat Ulang",
+                  title: "Tekan Muat Ulang bila tampilan terasa tertinggal",
                   description:
-                    "Snapshot diperbarui tiap 15 detik saat tab terlihat. Bila tombol pada kartu tidak sesuai dengan tampilan terbaru, klik Muat Ulang dan baca kartu terbaru sebelum menekan tombol apa pun.",
+                    "Jika kartu belum berubah padahal rekan kerja sudah menekan tombol, klik Muat Ulang terlebih dahulu lalu cek status terbarunya sebelum menekan tombol lain.",
                 },
               ],
             },
             {
               type: "comparison",
               leftTitle: "Takeaway / Bawa Pulang",
-              rightTitle: "Dine-in (di meja)",
+              rightTitle: "Makan di tempat (Meja)",
               rows: [
                 {
-                  topic: "Akhir READY",
-                  left: "Tekan Diambil → PICKED_UP",
-                  right: "Tekan Diantar → DELIVERED",
+                  topic: "Tombol penyerahan",
+                  left: "Tekan Diambil → status menjadi Selesai",
+                  right: "Tekan Diantar → status menjadi Selesai",
                 },
                 {
-                  topic: "Yang menerima",
-                  left: "Pelanggan mengambil sendiri di meja kasir/serah terima",
-                  right: "Staf mengantar ke Meja {kode} ({area})",
+                  topic: "Cara penyerahan",
+                  left: "Pelanggan mengambil pesanan di meja kasir atau konter ambil",
+                  right: "Staf mengantarkan pesanan ke Meja {kode} ({area})",
                 },
                 {
-                  topic: "Risiko salah tombol",
-                  left: "Diantar membuat pesanan tampak terkirim padahal belum diambil",
-                  right: "Diambil membuat pesanan tampak selesai padahal belum sampai ke meja",
+                  topic: "Kenapa tidak boleh tertukar",
+                  left: "Menekan Diantar bisa membuat tim mengira pesanan sudah diantar ke meja",
+                  right: "Menekan Diambil bisa membuat tim mengira pesanan sudah diambil sendiri padahal belum sampai ke meja",
                 },
               ],
             },
@@ -585,39 +580,39 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "checklist-dapur",
-          heading: "Checklist kerja dapur",
+          heading: "Checklist kerja tim dapur & barista",
           blocks: [
             {
               type: "checklist",
-              title: "Setiap kartu, setiap kali",
+              title: "Kebiasaan baik di setiap kartu pesanan",
               items: [
                 {
-                  label: "Baca jenis pesanan sebelum menekan tombol akhir",
-                  detail: "Takeaway berakhir PICKED_UP; dine-in berakhir DELIVERED.",
+                  label: "Cek tujuan pesanan sebelum menekan tombol akhir",
+                  detail: "Pastikan apakah kartu itu Takeaway (tekan Diambil) atau Meja (tekan Diantar).",
                 },
                 {
-                  label: "Siapkan hanya saat benar-benar mulai memasak",
-                  detail: "Loncatan status memberi tahu kasir bahwa pekerjaan sedang berjalan.",
+                  label: "Tekan Siapkan saat benar-benar mulai mengerjakan",
+                  detail: "Membantu Kasir menjawab pelanggan dengan akurat jika ditanya status pesanannya.",
                 },
                 {
-                  label: "Siap Saji hanya setelah semua item di kartu selesai",
-                  detail: "READY berarti siap diserahkan, bukan siap sebagian.",
+                  label: "Tekan Siap Saji hanya jika semua item di kartu sudah siap",
+                  detail: "Jangan menekan Siap Saji jika masih ada menu di kartu yang belum selesai.",
                 },
                 {
-                  label: "Kartu HELD_FOR_PAYMENT bukan antrean masak",
-                  detail: "Status ini hanya untuk PREPAY yang menunggu pembayaran.",
+                  label: "Jangan memasak kartu Menunggu pembayaran",
+                  detail: "Untuk aturan Bayar di awal, tunggu sampai pembayaran selesai dan status berubah menjadi Dalam antrean.",
                 },
                 {
-                  label: "Ragu dengan layar? Klik Muat Ulang",
-                  detail: "Snapshot diperbarui tiap 15 detik selama tab Dapur terlihat.",
+                  label: "Ragu apakah layar sudah terbaru? Tekan Muat Ulang",
+                  detail: "Langkah paling aman saat jam ramai agar tidak salah menekan tombol.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Status CANCELLED tidak dapat diubah di tab Dapur",
-              body: "Kartu berstatus CANCELLED tidak dapat dimasak, diserahkan, atau diubah kembali dari tab Dapur. Bila pelanggan masih memerlukan pesanan yang sama, buat pesanan kasir baru lewat tab Kasir. Pastikan shift sudah dibuka dan pembayaran sudah benar sebelum membuat pesanan baru.",
+              title: "Pesanan berstatus Dibatalkan tidak bisa dilanjutkan di dapur",
+              body: "Kartu yang sudah Dibatalkan tidak bisa dimasak atau diubah lagi dari tab Dapur. Jika pelanggan berubah pikiran dan tetap ingin memesan, minta Kasir membuat pesanan baru di tab Kasir.",
             },
           ],
         },
@@ -629,31 +624,31 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Pesanan Masuk: Terima & Tolak",
       summary:
-        "Menerima atau menolak pesanan online serta permintaan bantuan meja.",
+        "Menerima atau menolak pesanan baru dari pelanggan serta menangani permintaan bantuan meja.",
       readingTimeMinutes: 5,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-orders",
       sections: [
         {
           id: "tab-pesanan-requested",
-          heading: "Menjawab pesanan di tab Pesanan ({n})",
+          heading: "Menjawab pesanan baru di tab Pesanan ({n})",
           blocks: [
             {
               type: "paragraph",
-              text: "Pesanan pelanggan dari katalog online tiba sebagai REQUESTED dan menunggu jawaban Anda di tab Pesanan ({n}). Angka dalam kurung menunjukkan jumlah pesanan yang belum dijawab. Angka tersebut bukan total penjualan dan bukan antrean dapur. Selama statusnya REQUESTED, dapur belum memasak pesanan tersebut.",
+              text: "Pesanan yang dikirim pelanggan dari menu online akan masuk dengan status Pesanan baru di tab Pesanan ({n}). Angka di dalam kurung menunjukkan jumlah pesanan baru yang masih menunggu jawaban Anda. Selama belum diterima, dapur belum mulai memasak pesanan tersebut.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-orders",
               title: "Bagian tab Pesanan",
               caption:
-                "Tab Pesanan menampilkan pesanan REQUESTED untuk diterima atau ditolak. Tab Staf di sebelahnya menampung Permintaan bantuan meja dari pelanggan yang sudah duduk.",
+                "Tab Pesanan menampilkan Pesanan baru yang perlu diterima atau ditolak. Di sebelahnya ada tab Staf untuk melihat Permintaan bantuan meja dari pelanggan yang sedang duduk.",
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Periksa kartu sebelum menjawab",
-              body: "Periksa item, jumlah, dan tujuan sebelum menekan Terima pesanan. Bila stok atau kapasitas tidak cukup, tekan Tolak pesanan sejak awal.",
+              title: "Cek stok dan isi pesanan sebelum menekan Terima",
+              body: "Baca daftar menu, jumlah porsi, dan tujuan meja atau takeaway sebelum menekan Terima pesanan. Jika bahan habis atau dapur sedang penuh, lebih baik tekan Tolak pesanan sejak awal agar pelanggan segera tahu.",
             },
           ],
         },
@@ -663,55 +658,55 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "steps",
-              title: "Menanggapi satu pesanan masuk",
+              title: "Langkah menanggapi satu pesanan masuk",
               steps: [
                 {
-                  title: "Buka tab Pesanan ({n}) dan baca kartunya",
+                  title: "Buka tab Pesanan ({n}) dan periksa kartunya",
                   description:
-                    "Periksa item, jumlah, dan tujuan meja atau takeaway. Membaca kartu REQUESTED secara terburu-buru sering menyebabkan kesalahan.",
+                    "Baca item yang dipesan, catatan pelanggan, serta pilihan meja atau Takeaway agar tidak ada yang terlewat.",
                 },
                 {
-                  title: "Bisa dimasak sekarang? Terima pesanan",
+                  title: "Jika bisa dikerjakan, tekan Terima pesanan",
                   description:
-                    "Tekan Terima pesanan bila stok dan kapasitas memungkinkan. Pesanan berpindah ke alur dapur dan tim memasak dari status berikutnya yang sah.",
+                    "Tekan Terima pesanan bila stok tersedia dan dapur siap memasak. Pesanan akan langsung masuk ke alur dapur (atau ke status Menunggu pembayaran bila outlet memakai aturan Bayar di awal).",
                 },
                 {
-                  title: "Tidak bisa? Tolak pesanan",
+                  title: "Jika tidak bisa dikerjakan, tekan Tolak pesanan",
                   description:
-                    "Tekan Tolak pesanan. Di Portal Produksi, isi Alasan penolakan (opsional) bila perlu. Konfirmasi dengan Ya, tolak pesanan, atau pilih Batal untuk membatalkan penolakan tanpa mengirim apa pun.",
+                    "Tekan Tolak pesanan, lalu tuliskan Alasan penolakan (opsional) yang singkat dan sopan (misalnya “Menu habis” atau “Dapur sedang penuh”). Tekan Ya, tolak pesanan untuk mengonfirmasi, atau tekan Batal jika tidak jadi menolak.",
                 },
               ],
             },
             {
               type: "callout",
-              tone: "demo",
-              title: "Catatan Demo/Starter vs Portal Produksi",
-              body: "Di aplikasi Demo/Starter, alasan penolakan wajib diisi, minimal 3 karakter. Di Portal Produksi, Alasan penolakan (opsional) boleh dikosongkan. Aturan alasan berbeda antara Demo/Starter dan Portal Produksi, jadi periksa permukaan yang sedang Anda pakai sebelum menolak pesanan.",
+              tone: "tip",
+              title: "Tuliskan alasan singkat saat menolak pesanan",
+              body: "Walaupun kolom Alasan penolakan (opsional) boleh dikosongkan, menulis alasan singkat sangat membantu pelanggan mengerti mengapa pesanannya ditolak dan mencegah kebingungan di meja.",
               items: [
-                "Demo/Starter: alasan penolakan minimal 3 karakter.",
-                "Portal Produksi: alasan penolakan bersifat opsional.",
-                "Konfirmasi tetap sama: Ya, tolak pesanan; Batal membatalkan tindakan.",
+                "Contoh alasan yang jelas: “Stok ayam habis”, “Es kopi sedang kosong”, atau “Pesanan tutup sementara”.",
+                "Tekan Ya, tolak pesanan hanya jika Anda sudah yakin menolak.",
+                "Tekan Batal untuk menutup jendela konfirmasi tanpa mengubah pesanan.",
               ],
             },
             {
               type: "table",
-              caption: "Dampak Terima pesanan dan Tolak pesanan",
-              headers: ["Keputusan", "Dampak ke pelanggan", "Dampak ke dapur & stok"],
+              caption: "Dampak tombol Terima pesanan dan Tolak pesanan",
+              headers: ["Tindakan", "Yang terjadi pada pelanggan", "Yang terjadi di dapur & stok"],
               rows: [
                 [
                   "Terima pesanan",
-                  "Pesanan terkonfirmasi dan masuk antrean pengerjaan",
-                  "Dapur memasak; stok menu yang dipakai berkurang sesuai item",
+                  "Pelanggan mendapat kepastian bahwa pesanan diterima",
+                  "Pesanan masuk ke antrean dapur dan siap dikerjakan",
                 ],
                 [
-                  "Tolak pesanan dengan Ya, tolak pesanan",
-                  "Pelanggan diberi tahu pesanan tidak dapat dipenuhi",
-                  "Tidak dimasak; jangan bakar stok untuk pesanan yang sudah ditolak",
+                  "Ya, tolak pesanan",
+                  "Pelanggan diberi tahu bahwa pesanan tidak dapat dipenuhi",
+                  "Pesanan tidak masuk ke dapur dan bahan tidak terpakai",
                 ],
                 [
                   "Batal pada dialog penolakan",
-                  "Tidak ada dampak. Pesanan tetap REQUESTED dan belum dijawab",
-                  "Tetap menunggu jawaban; jangan biarkan kartu terlupakan",
+                  "Belum ada jawaban terkirim; status tetap Pesanan baru",
+                  "Pesanan masih menunggu keputusan Anda di tab Pesanan",
                 ],
               ],
             },
@@ -723,7 +718,7 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Selain pesanan, pelanggan yang sudah duduk juga dapat mengirim Permintaan bantuan meja lewat tab Staf. Jenis permintaan terlihat dari tombol pada kartu permintaan. Setiap permintaan ditangani staf secara manual dan tidak tertutup otomatis.",
+              text: "Selain mengirim pesanan, pelanggan yang duduk di meja juga bisa mengirim Permintaan bantuan meja. Semua panggilan ini muncul di tab Staf agar tim bisa segera menghampiri meja yang membutuhkan bantuan.",
             },
             {
               type: "cards",
@@ -731,48 +726,48 @@ export const CASHIER_KITCHEN_PAGES: Record<
               items: [
                 {
                   title: "Panggil staf",
-                  description: "Pelanggan meminta staf datang ke meja. Datangi meja tersebut dan tanyakan keperluannya.",
+                  description: "Pelanggan meminta staf datang ke meja. Segera hampiri meja dan tanyakan keperluannya.",
                 },
                 {
                   title: "Minta tagihan",
-                  description: "Siapkan tagihan meja tersebut; lanjutkan pembayaran lewat tab Tagihan.",
+                  description: "Pelanggan siap membayar. Siapkan tagihan meja tersebut dan lanjutkan pembayaran di tab Tagihan.",
                 },
                 {
                   title: "Minta alat makan",
-                  description: "Antarkan alat makan yang diminta ke meja sebelum pelanggan perlu menunggu lama.",
+                  description: "Antarkan sendok, garpu, sumpit, atau tisu tambahan ke meja pelanggan.",
                 },
                 {
                   title: "Bungkus sisa makanan",
-                  description: "Siapkan kemasan takeaway untuk sisa makanan pelanggan di meja.",
+                  description: "Siapkan wadah atau kantong bawa pulang untuk sisa makanan pelanggan di meja.",
                 },
                 {
                   title: "Kendala pesanan",
-                  description: "Ada masalah pada pesanan di meja; dengarkan, catat, dan selesaikan atau eskalasikan ke manager.",
+                  description: "Ada keluhan atau masalah pada pesanan meja. Dengarkan dengan baik, bantu selesaikan, atau panggil Manajer bila perlu.",
                 },
                 {
                   title: "Tangani lalu Tandai selesai",
-                  description: "Tangani membuka penanganan permintaan; Tandai selesai menutupnya hanya setelah kebutuhan pelanggan benar-benar beres.",
+                  description: "Tekan Tangani agar rekan lain tahu Anda yang berangkat ke meja, lalu tekan Tandai selesai setelah kebutuhan pelanggan beres.",
                 },
               ],
             },
             {
               type: "steps",
-              title: "Menangani satu permintaan bantuan meja",
+              title: "Cara menangani permintaan bantuan meja",
               steps: [
                 {
-                  title: "Baca jenis permintaannya di tab Staf",
+                  title: "Cek jenis permintaan di tab Staf",
                   description:
-                    "Panggil staf, Minta tagihan, Minta alat makan, Bungkus sisa makanan, dan Kendala pesanan memerlukan respons yang berbeda. Tangani setiap jenis sesuai keperluannya.",
+                    "Lihat nomor meja dan jenis kebutuhannya (Panggil staf, Minta tagihan, Minta alat makan, Bungkus sisa makanan, atau Kendala pesanan).",
                 },
                 {
-                  title: "Tekan Tangani untuk mengambil alih",
+                  title: "Tekan Tangani sebelum menuju meja",
                   description:
-                    "Tangani menandai bahwa permintaan sudah diambil seseorang, sehingga tidak dikerjakan dua orang sekaligus.",
+                    "Menekan Tangani memberi tahu rekan satu tim bahwa permintaan itu sudah ada yang mengurus sehingga tidak ada dua staf datang bersamaan.",
                 },
                 {
-                  title: "Datang, bereskan, lalu Tandai selesai",
+                  title: "Selesaikan bantuan, lalu tekan Tandai selesai",
                   description:
-                    "Tekan Tandai selesai hanya setelah Anda membantu pelanggan. Membaca permintaan saja belum berarti permintaan sudah selesai.",
+                    "Tekan Tandai selesai hanya setelah Anda benar-benar selesai membantu pelanggan di meja.",
                 },
               ],
             },
@@ -780,35 +775,35 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "checklist-pesanan-masuk",
-          heading: "Checklist Menjawab Pesanan Masuk",
+          heading: "Checklist menjawab pesanan masuk",
           blocks: [
             {
               type: "checklist",
-              title: "Sebelum antrean makan siang",
+              title: "Kebiasaan baik sebelum jam ramai",
               items: [
                 {
-                  label: "Lencana Pesanan ({n}) terbaca dan terpelihara",
-                  detail: "Jawab setiap pesanan REQUESTED dengan Terima pesanan atau Tolak pesanan. Jangan biarkan pesanan tanpa jawaban.",
+                  label: "Pantau angka di tab Pesanan ({n})",
+                  detail: "Jawab setiap Pesanan baru dengan Terima pesanan atau Tolak pesanan agar pelanggan tidak menunggu lama.",
                 },
                 {
-                  label: "Alasan penolakan sesuai permukaan yang dipakai",
-                  detail: "Demo/Starter: minimal 3 karakter. Portal Produksi: Alasan penolakan (opsional) boleh kosong.",
+                  label: "Tulis alasan yang jelas bila menolak pesanan",
+                  detail: "Isi Alasan penolakan (opsional) dengan singkat agar pelanggan paham alasannya.",
                 },
                 {
-                  label: "Dialog penolakan dikonfirmasi sadar",
-                  detail: "Ya, tolak pesanan mengirim penolakan; Batal tidak mengirim apa pun.",
+                  label: "Pastikan pilihan saat konfirmasi penolakan",
+                  detail: "Ya, tolak pesanan akan menolak pesanan; Batal akan membatalkan dialog saja.",
                 },
                 {
-                  label: "Permintaan bantuan meja tidak menumpuk",
-                  detail: "Tangani, datang ke meja, lalu Tandai selesai untuk Panggil staf hingga Kendala pesanan.",
+                  label: "Jaga tab Staf tetap bersih",
+                  detail: "Tekan Tangani, bantu pelanggan di meja, lalu tekan Tandai selesai.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Pesanan REQUESTED yang tidak dijawab",
-              body: "Pesanan REQUESTED yang dibiarkan membuat pelanggan menunggu tanpa kepastian. Bila tab Pesanan ({n}) berhenti bertambah padahal katalog ramai, periksa toggle pesanan outlet. Halaman Troubleshooting Harian menjelaskan status ORDERING_PAUSED.",
+              title: "Jangan biarkan Pesanan baru menggantung",
+              body: "Pesanan baru yang terlalu lama tidak dijawab membuat pelanggan menunggu tanpa kepastian. Jika tiba-tiba tidak ada pesanan masuk sama sekali padahal outlet sedang ramai, cek apakah outlet sedang mengaktifkan Pesanan sementara dijeda (lihat panduan Troubleshooting Operasional Harian).",
             },
           ],
         },
@@ -820,9 +815,9 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Tagihan, Pembayaran & Pembatalan",
       summary:
-        "Tagihan terbuka, pembayaran tunai/non-tunai, dan prosedur pembatalan.",
+        "Mengecek tagihan terbuka, menerima pembayaran, dan prosedur pembatalan item.",
       readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-shift-close",
       sections: [
         {
@@ -831,39 +826,39 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Tab Tagihan menampilkan tagihan yang belum lunas. Tab ini boleh dibuka oleh owner, admin, manager, dan cashier. Setiap baris menunjukkan {pelanggan} · {meja/Takeaway} dan Sisa: Rp…, yaitu jumlah yang belum dibayar pada tagihan tersebut. Pakai angka Sisa: Rp… pada baris sebagai jumlah yang harus diterima, bukan total pesanan dari ingatan.",
+              text: "Tab Tagihan menampilkan semua tagihan pelanggan yang belum lunas (terutama pada outlet yang memakai aturan Bayar di akhir). Tab ini dapat dibuka oleh Pemilik, Admin, Manajer, dan Kasir. Setiap baris menampilkan {pelanggan} · {meja/Takeaway} beserta angka Sisa: Rp… yang harus dibayar. Selalu baca angka di layar dan jangan menagih dari ingatan.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-shift-close",
-              title: "Tagihan terbuka dan tutup shift",
+              title: "Tagihan terbuka dan hubungannya dengan tutup shift",
               caption:
-                "Tagihan yang masih terbuka pada akhir shift menjadi pekerjaan serah terima. Panel Shift Kasir pada Tutup Shift Kasir membaca penerimaan tunai shift ini. Penerimaan tunai tersebut berasal dari tagihan yang sudah lunas.",
+                "Tagihan yang belum lunas saat pergantian shift perlu diserahkan dengan jelas ke shift berikutnya. Semua pembayaran tunai dari tagihan yang lunas otomatis tercatat di panel Shift Kasir.",
             },
             {
               type: "table",
-              caption: "Membaca satu baris tagihan",
-              headers: ["Bagian baris", "Contoh bentuk", "Makna untuk kasir"],
+              caption: "Bagian pada satu baris tagihan",
+              headers: ["Bagian baris", "Contoh tampilan", "Artinya bagi Kasir"],
               rows: [
                 [
                   "{pelanggan}",
-                  "Nama pelanggan, atau Tamu Kasir untuk pesanan kasir tanpa nama",
-                  "Sebutan pelanggan pada tagihan dan struk",
+                  "Nama pelanggan, atau Tamu Kasir bila tanpa nama",
+                  "Nama yang tertera pada tagihan dan struk",
                 ],
                 [
                   "{meja/Takeaway}",
-                  "Kode meja dine-in, atau Takeaway / Bawa Pulang",
-                  "Pesanan ini milik meja mana, atau diambil pelanggan",
+                  "Nomor meja atau Takeaway / Bawa Pulang",
+                  "Asal pesanan agar tagihan antar-meja tidak tertukar",
                 ],
                 [
                   "Sisa: Rp…",
-                  "Sisa tagihan yang belum dibayar",
-                  "Jumlah yang harus diminta dan diterima sebelum tagihan dianggap lunas",
+                  "Jumlah tagihan yang masih harus dibayar",
+                  "Nominal pasti yang perlu disebutkan ke pelanggan sebelum menerima pembayaran",
                 ],
                 [
                   "Terima Tunai & Cetak Struk",
-                  "Tombol penerimaan tunai pada baris tagihan",
-                  "Menerima tunai sebesar sisa dan mencetak struk pembayaran",
+                  "Tombol pembayaran tunai pada baris tagihan",
+                  "Mencatat pembayaran tunai lunas dan langsung mencetak struk",
                 ],
               ],
             },
@@ -875,76 +870,76 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "steps",
-              title: "Menerima pembayaran tunai yang benar",
+              title: "Langkah menerima pembayaran tunai",
               steps: [
                 {
-                  title: "Pastikan shift terbuka",
+                  title: "Pastikan shift kasir sudah terbuka",
                   description:
-                    "Pembayaran tunai terkunci sampai shift kasir dibuka. Bila banner Shift Belum Dibuka tampil, buka shift dengan Modal kas awal terlebih dahulu. Jangan menerima tunai di luar shift.",
+                    "Pembayaran tunai hanya bisa diproses bila shift sudah terbuka. Jika pemberitahuan Shift Belum Dibuka masih tampil, buka shift dulu dengan memasukkan Modal kas awal.",
                 },
                 {
-                  title: "Buka baris tagihan dan bacakan Sisa: Rp…",
+                  title: "Buka tagihan dan sebutkan angka Sisa: Rp…",
                   description:
-                    "Samakan {pelanggan} · {meja/Takeaway} dan sisa tagihan dengan pelanggan sebelum uang berpindah tangan.",
+                    "Pastikan {pelanggan} · {meja/Takeaway} sesuai dengan pelanggan di depan Anda, lalu bacakan nominal Sisa: Rp… sebelum menerima uang.",
                 },
                 {
                   title: "Tekan Terima Tunai & Cetak Struk",
                   description:
-                    "Tombol ini menerima tunai untuk sisa tagihan dan mencetak struknya. Berikan struk kepada pelanggan dan hitung kembalian dari uang yang benar-benar diterima.",
+                    "Setelah uang diterima, tekan Terima Tunai & Cetak Struk untuk mencatat pelunasan dan mencetak struk. Serahkan struk beserta kembalian yang sudah dihitung dengan teliti.",
                 },
                 {
-                  title: "Periksa sisa berikutnya",
+                  title: "Cek sisa tagihan lainnya",
                   description:
-                    "Tagihan yang lunas keluar dari pekerjaan aktif. Tagihan dengan Sisa: Rp… lebih besar dari nol tetap menjadi Tagihan terbuka untuk serah terima shift.",
+                    "Tagihan yang sudah lunas akan keluar dari daftar tagihan aktif. Tagihan yang masih memiliki Sisa: Rp… tetap berada di daftar Tagihan terbuka hingga dibayar.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Jangan menerima tunai sebelum shift dibuka",
-              body: "Tunai yang diterima sebelum Buka Shift Kasir tidak masuk hitungan Kas diharapkan, sehingga menyulitkan rekonsiliasi saat tutup shift.",
+              title: "Jangan menerima uang tunai sebelum shift dibuka",
+              body: "Uang tunai yang diterima sebelum menekan Buka Shift Kasir tidak akan masuk ke perhitungan Kas diharapkan, sehingga dapat menyebabkan selisih saat tutup shift.",
             },
           ],
         },
         {
           id: "pembatalan-item-refund",
-          heading: "Batalkan Item: Khusus Owner, Admin, Manager",
+          heading: "Batalkan Item: Khusus Pemilik, Admin, dan Manajer",
           blocks: [
             {
               type: "paragraph",
-              text: "Pembatalan item dan refund mengubah jumlah tagihan dan penerimaan kas. Batalkan item hanya tersedia untuk owner, admin, dan manager. Cashier dan kitchen tidak dapat membatalkan item. Bila pelanggan meminta pembatalan, panggil manager dan jangan menjanjikan refund dari meja kasir.",
+              text: "Pembatalan item dan pengembalian dana mengubah total tagihan serta catatan kas outlet. Oleh karena itu, tombol Batalkan item hanya bisa digunakan oleh Pemilik, Admin, dan Manajer. Kasir dan Dapur tidak dapat membatalkan item sendiri. Jika pelanggan meminta pembatalan, panggil Manajer terlebih dahulu dan jangan menjanjikan pengembalian dana dari meja kasir.",
             },
             {
               type: "steps",
-              title: "Alur pembatalan item yang sah",
+              title: "Prosedur pembatalan item",
               steps: [
                 {
-                  title: "Panggil owner, admin, atau manager",
+                  title: "Panggil Pemilik, Admin, atau Manajer",
                   description:
-                    "Hanya tiga peran itu yang dapat membuka Batalkan item. Cashier dan kitchen berhenti di sini dan menyerahkan keputusan ke manager.",
+                    "Hanya ketiga peran ini yang memiliki akses untuk membuka tombol Batalkan item. Kasir dan Dapur cukup menjelaskan situasinya kepada Manajer.",
                 },
                 {
-                  title: "Tekan Batalkan item pada item yang salah",
+                  title: "Pilih item yang akan dibatalkan",
                   description:
-                    "Pilih item yang benar-benar dibatalkan pada tagihan; jangan membatalkan item yang sudah dimasak dan diserahkan tanpa verifikasi manager.",
+                    "Tekan Batalkan item pada menu yang benar-benar batal. Pastikan menu tersebut belum disajikan atau sudah diperiksa oleh Manajer.",
                 },
                 {
-                  title: "Isi Alasan pembatalan (wajib), lalu Ya, batalkan item",
+                  title: "Isi Alasan pembatalan (wajib), lalu konfirmasi",
                   description:
-                    "Alasan pembatalan wajib diisi. Tanpa alasan, pembatalan tidak dilanjutkan. Konfirmasi dengan Ya, batalkan item hanya bila item dan alasannya sudah benar.",
+                    "Tuliskan alasan yang jelas di kolom Alasan pembatalan (wajib), lalu tekan Ya, batalkan item. Pembatalan tidak dapat dilanjutkan jika alasan masih kosong.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "security",
-              title: "Nilai item dikreditkan kembali ke tagihan",
-              body: "Pembatalan yang terkonfirmasi mengkreditkan nilai item kembali ke tagihan. Sisa: Rp… berkurang sebesar nilai item tersebut. Pembatalan mengubah tagihan pelanggan dan penerimaan kas shift, jadi hanya owner, admin, dan manager yang boleh melakukan tindakan ini.",
+              title: "Nilai item otomatis mengurangi tagihan",
+              body: "Setelah pembatalan dikonfirmasi, harga item tersebut otomatis dikurangi dari tagihan pelanggan sehingga nominal Sisa: Rp… langsung menyesuaikan.",
               items: [
-                "owner / admin / manager: boleh Batalkan item dengan alasan wajib.",
-                "cashier / kitchen: tidak dapat membatalkan item atau memberi refund.",
-                "Setelah batal, bacakan ulang Sisa: Rp… kepada pelanggan sebelum menerima pembayaran.",
+                "Pemilik, Admin, dan Manajer: dapat membatalkan item dengan mengisi alasan wajib.",
+                "Kasir dan Dapur: tidak dapat membatalkan item atau memproses pengembalian dana.",
+                "Setelah dibatalkan, bacakan ulang angka Sisa: Rp… terbaru kepada pelanggan sebelum menerima pembayaran.",
               ],
             },
           ],
@@ -955,45 +950,45 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "comparison",
-              leftTitle: "Boleh dilakukan kasir",
-              rightTitle: "Harus kata manager",
+              leftTitle: "Bisa dilakukan Kasir",
+              rightTitle: "Perlu persetujuan Manajer",
               rows: [
                 {
-                  topic: "Melihat & menerima pembayaran",
-                  left: "Tab Tagihan untuk owner, admin, manager, cashier; Terima Tunai & Cetak Struk setelah shift terbuka",
-                  right: "Tidak ada",
+                  topic: "Melihat tagihan & menerima bayar",
+                  left: "Pemilik, Admin, Manajer, dan Kasir dapat membuka tab Tagihan dan menekan Terima Tunai & Cetak Struk saat shift terbuka",
+                  right: "Tidak perlu eskalasi",
                 },
                 {
-                  topic: "Batalkan item & refund",
-                  left: "Tidak boleh untuk cashier dan kitchen",
-                  right: "Hanya owner, admin, manager dengan Alasan pembatalan (wajib)",
+                  topic: "Batalkan item & pengembalian dana",
+                  left: "Tidak tersedia untuk Kasir dan Dapur",
+                  right: "Khusus Pemilik, Admin, dan Manajer dengan Alasan pembatalan (wajib)",
                 },
                 {
-                  topic: "Akibat ke tagihan",
-                  left: "Pembayaran mengurangi Sisa: Rp… sampai lunas",
-                  right: "Pembatalan mengkreditkan nilai item kembali; Sisa berkurang",
+                  topic: "Perubahan pada tagihan",
+                  left: "Pembayaran mengurangi Sisa: Rp… sampai tagihan lunas",
+                  right: "Pembatalan item mengurangi nominal Sisa: Rp… sesuai harga item yang dibatalkan",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Sebelum menyerahkan tagihan ke pelanggan",
+              title: "Sebelum menyelesaikan transaksi di meja kasir",
               items: [
                 {
-                  label: "Shift: Terbuka sudah tampil di header",
-                  detail: "Tanpa itu pembayaran tunai terkunci dan tidak boleh diterima.",
+                  label: "Status Shift: Terbuka tampil di bagian atas layar",
+                  detail: "Tanpa shift terbuka, pembayaran tunai belum boleh diterima.",
                 },
                 {
-                  label: "{pelanggan} · {meja/Takeaway} dan Sisa: Rp… sudah dicocokkan",
-                  detail: "Bacakan sisa tagihan; jangan menagih dari ingatan.",
+                  label: "Nama pelanggan, meja, dan Sisa: Rp… sudah cocok",
+                  detail: "Selalu sebutkan nominal dari layar, bukan dari ingatan.",
                 },
                 {
-                  label: "Pembatalan hanya oleh owner/admin/manager",
-                  detail: "Alasan pembatalan (wajib) terisi sebelum Ya, batalkan item.",
+                  label: "Pembatalan item hanya dilakukan Pemilik, Admin, atau Manajer",
+                  detail: "Pastikan Alasan pembatalan (wajib) sudah diisi sebelum menekan Ya, batalkan item.",
                 },
                 {
-                  label: "Struk diberikan setelah Terima Tunai & Cetak Struk",
-                  detail: "Hitung kembalian dari uang yang benar-benar diterima.",
+                  label: "Struk dan kembalian diserahkan dengan benar",
+                  detail: "Hitung ulang kembalian dari uang tunai yang benar-benar diterima.",
                 },
               ],
             },
@@ -1007,9 +1002,9 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Tutup Shift & Rekonsiliasi Kas",
       summary:
-        "Hitung kas fisik, periksa selisih, dan tutup shift kasir.",
+        "Hitung uang fisik di laci, periksa selisih, dan tutup shift kasir dengan rapi.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-rekap",
       sections: [
         {
@@ -1018,38 +1013,38 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Tutup Shift Kasir berada di panel Shift Kasir. Layar membandingkan Kas diharapkan dengan Uang tunai terhitung (Rp) yang Anda ketik dari hasil hitungan laci. Kas diharapkan berasal dari Modal kas awal ditambah Penerimaan tunai shift ini.",
+              text: "Menu Tutup Shift Kasir ada di dalam panel Shift Kasir. Aplikasi akan membandingkan Kas diharapkan dengan Uang tunai terhitung (Rp) yang Anda hitung langsung dari laci kas. Angka Kas diharapkan dihitung otomatis dari Modal kas awal ditambah Penerimaan tunai shift ini.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-shift-close",
               title: "Bagian layar tutup shift",
               caption:
-                "Kas diharapkan berasal dari Modal kas awal + Penerimaan tunai shift ini. Uang tunai terhitung adalah hasil hitungan fisik laci; selisih keduanya adalah Selisih.",
+                "Kas diharapkan berasal dari Modal kas awal ditambah Penerimaan tunai shift ini. Uang tunai terhitung adalah uang fisik di laci, dan perbedaan keduanya disebut Selisih.",
             },
             {
               type: "steps",
-              title: "Menutup shift langkah demi langkah",
+              title: "Langkah menutup shift kasir",
               steps: [
                 {
-                  title: "Selesaikan tagihan terbuka terakhir",
+                  title: "Cek daftar Tagihan terbuka",
                   description:
-                    "Periksa Tagihan terbuka dan selesaikan yang dapat diselesaikan sekarang, atau catat dengan jelas mana yang diserahkan ke shift berikutnya. Jangan menutup shift dengan tagihan menggantung tanpa catatan.",
+                    "Periksa apakah masih ada Tagihan terbuka. Selesaikan tagihan yang sudah siap dibayar, atau catat dengan jelas tagihan meja mana yang diserahkan ke shift berikutnya.",
                 },
                 {
-                  title: "Hitung kas fisik di laci",
+                  title: "Hitung uang fisik di laci kas",
                   description:
-                    "Hitung uang menurut denominasi, lalu jumlahkan. Jumlah hasil hitungan tersebut menjadi Uang tunai terhitung (Rp). Jangan memakai angka perkiraan.",
+                    "Pisahkan uang menurut pecahannya lalu jumlahkan semuanya. Angka hasil hitungan fisik inilah yang dimasukkan ke kolom Uang tunai terhitung (Rp). Jangan memakai angka kira-kira.",
                 },
                 {
-                  title: "Buka Tutup Shift Kasir dan ketik Uang tunai terhitung (Rp)",
+                  title: "Buka Tutup Shift Kasir dan masukkan hasil hitungan",
                   description:
-                    "Layar menampilkan Kas diharapkan (Modal kas awal + Penerimaan tunai shift ini) untuk dibandingkan dengan hitungan fisik Anda.",
+                    "Ketik jumlah uang fisik Anda di kolom Uang tunai terhitung (Rp). Layar akan langsung membandingkannya dengan Kas diharapkan.",
                 },
                 {
-                  title: "Baca Selisih sebelum menutup",
+                  title: "Periksa angka Selisih sebelum menekan tombol tutup",
                   description:
-                    "Selisih adalah Kas diharapkan dikurangi Uang tunai terhitung (Rp). Bila selisih nol, tutup shift dapat dilanjutkan. Bila selisih tidak nol, Anda wajib mengisi alasan. Penjelasan alasannya ada di bagian berikut.",
+                    "Jika Selisih bernilai nol, artinya kas cocok dan shift bisa langsung ditutup. Jika Selisih tidak nol, Anda wajib mengisi alasan penjelasannya sebelum menutup shift.",
                 },
               ],
             },
@@ -1057,48 +1052,48 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "selisih-wajib-alasan",
-          heading: "Bila Selisih Tidak Nol, Alasan Wajib",
+          heading: "Bila ada Selisih, wajib tulis catatan",
           blocks: [
             {
               type: "callout",
               tone: "warning",
               title: "Alasan selisih / catatan tutup shift wajib diisi bila Selisih ≠ 0",
-              body: "Bila Kas diharapkan tidak sama dengan Uang tunai terhitung (Rp), selisih dapat berasal dari kembalian yang keliru, pembayaran yang belum tercatat, pengambilan uang untuk keperluan outlet, atau kesalahan hitung. Tulis Alasan selisih / catatan tutup shift yang spesifik. Owner membaca alasan tersebut bersama angka selisih.",
+              body: "Jika Kas diharapkan berbeda dengan Uang tunai terhitung (Rp), penyebabnya biasanya adalah salah hitung, keliru memberi kembalian, pembayaran yang lupa dicatat, atau uang laci terpakai untuk kebutuhan darurat outlet. Tuliskan Alasan selisih / catatan tutup shift secara jelas agar Pemilik dan Manajer mudah menelusurinya.",
               items: [
-                "Hitung ulang sekali sebelum menulis alasan. Kesalahan hitung sering menjadi penyebab selisih.",
-                "Periksa Tagihan terbuka dan penerimaan tunai shift ini untuk pembayaran yang belum tercatat.",
-                "Tulis alasan spesifik, bukan sekadar “selisih kas”.",
+                "Hitung ulang uang di laci sekali lagi sebelum menulis alasan.",
+                "Periksa Tagihan terbuka dan riwayat pembayaran tunai jika ada transaksi yang belum tercatat.",
+                "Tulis keterangan yang jelas (misalnya “Beli es batu Rp15.000, nota di laci”), jangan hanya menulis “selisih kas”.",
               ],
             },
             {
               type: "table",
-              caption: "Membaca penutupan shift",
-              headers: ["Angka", "Sumbernya", "Cara membacanya"],
+              caption: "Arti angka-angka saat tutup shift",
+              headers: ["Istilah di layar", "Asalnya", "Cara membacanya"],
               rows: [
                 [
                   "Modal kas awal",
-                  "Dicatat saat Buka Shift Kasir",
-                  "Titik nol kas shift",
+                  "Uang modal yang dicatat saat Buka Shift Kasir",
+                  "Saldo awal di laci kas sebelum menerima transaksi",
                 ],
                 [
                   "Penerimaan tunai shift ini",
-                  "Total tunai diterima selama shift berjalan",
-                  "Ditambahkan ke modal awal",
+                  "Total pembayaran tunai yang masuk selama shift",
+                  "Penjualan tunai yang menambah isi laci",
                 ],
                 [
                   "Kas diharapkan",
                   "Modal kas awal + Penerimaan tunai shift ini",
-                  "Jumlah uang yang seharusnya ada di laci",
+                  "Total uang yang seharusnya ada di dalam laci",
                 ],
                 [
                   "Uang tunai terhitung (Rp)",
-                  "Hasil hitungan fisik Anda di akhir shift",
-                  "Jumlah yang benar-benar ada di laci",
+                  "Hasil hitungan fisik uang di laci saat akhir shift",
+                  "Jumlah uang nyata yang ada di tangan Anda",
                 ],
                 [
                   "Selisih",
-                  "Kas diharapkan dibandingkan Uang tunai terhitung (Rp)",
-                  "Nol = bersih. Tidak nol = Alasan selisih / catatan tutup shift wajib",
+                  "Perbandingan Kas diharapkan dengan Uang tunai terhitung (Rp)",
+                  "Nol berarti cocok; jika tidak nol, wajib mengisi catatan alasan",
                 ],
               ],
             },
@@ -1113,43 +1108,43 @@ export const CASHIER_KITCHEN_PAGES: Record<
               visualId: "pos-anatomy-rekap",
               title: "Bagian Rekap Shift dan Ringkasan Harian",
               caption:
-                "Setelah Tutup Shift Kasir, periksa Rekap Shift / Ringkasan Harian: penjualan, penerimaan tunai, tagihan terbuka yang diserahkan, dan selisih yang sudah dijelaskan.",
+                "Setelah menekan Tutup Shift Kasir, cek Rekap Shift dan Ringkasan Harian untuk memastikan penjualan, penerimaan tunai, tagihan terbuka, dan catatan selisih sudah tercatat rapi.",
             },
             {
               type: "paragraph",
-              text: "Setelah menekan Tutup Shift Kasir, periksa Rekap Shift dan Ringkasan Harian. Kedua tampilan tersebut menunjukkan penjualan, penerimaan tunai, tagihan terbuka yang diserahkan, dan selisih yang sudah dijelaskan. Serahkan angka pada rekap sebagai dasar serah terima, bukan ingatan Anda.",
+              text: "Setelah shift ditutup, buka Rekap Shift dan Ringkasan Harian. Gunakan angka pada layar rekap tersebut sebagai bahan serah terima kepada Kasir shift berikutnya, Manajer, atau Pemilik.",
             },
             {
               type: "checklist",
               title: "Checklist serah terima tutup shift",
               items: [
                 {
-                  label: "Tagihan terbuka sudah dibereskan atau diserahkan tertulis jumlahnya",
-                  detail: "Sebutkan {pelanggan} · {meja/Takeaway} dan Sisa: Rp… untuk setiap tagihan yang berpindah tangan.",
+                  label: "Tagihan terbuka sudah beres atau dicatat serah terimanya",
+                  detail: "Sebutkan {pelanggan} · {meja/Takeaway} dan nominal Sisa: Rp… untuk setiap tagihan yang diteruskan ke shift berikutnya.",
                 },
                 {
-                  label: "Uang tunai terhitung (Rp) adalah hasil hitungan fisik",
-                  detail: "Bukan angka Kas diharapkan yang disalin untuk terlihat cocok.",
+                  label: "Uang tunai terhitung (Rp) diisi sesuai hitungan asli",
+                  detail: "Masukkan hasil hitung laci yang sebenarnya, bukan menyalin angka Kas diharapkan.",
                 },
                 {
-                  label: "Selisih ≠ 0 disertai Alasan selisih / catatan tutup shift",
-                  detail: "Alasan wajib diisi dan harus spesifik. Tanpa alasan yang jelas, selisih tidak dapat ditelusuri pada serah terima.",
+                  label: "Catatan alasan terisi jelas jika Selisih ≠ 0",
+                  detail: "Tuliskan alasan spesifik di Alasan selisih / catatan tutup shift agar mudah diperiksa Pemilik atau Manajer.",
                 },
                 {
-                  label: "Rekap Shift / Ringkasan Harian sudah diperiksa",
-                  detail: "Cocokkan penjualan dan penerimaan tunai shift ini dengan catatan Anda.",
+                  label: "Rekap Shift dan Ringkasan Harian sudah dicek",
+                  detail: "Pastikan total penjualan dan penerimaan tunai sudah sesuai.",
                 },
                 {
-                  label: "Laci dan catatan diserahkan ke orang berikutnya",
-                  detail: "Shift berikutnya membuka dengan Modal kas awal dari serah terima yang jelas.",
+                  label: "Laci kas diserahkan dengan jumlah modal yang jelas",
+                  detail: "Kasir shift berikutnya dapat langsung membuka shift dengan Modal kas awal yang akurat.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Jangan menyalin Kas diharapkan untuk menutup selisih",
-              body: "Alasan yang spesifik memberi owner dasar untuk menindaklanjuti selisih, misalnya kembalian keliru, hasil hitung ulang, atau pembayaran tertunda. Jangan menyalin Kas diharapkan ke Uang tunai terhitung (Rp) agar terlihat cocok. Salinan tersebut menyembunyikan selisih dan membuat serah terima berikutnya tidak dapat ditelusuri.",
+              title: "Jangan menyalin angka Kas diharapkan agar terlihat cocok",
+              body: "Menulis angka yang jujur beserta alasan yang jelas jauh lebih membantu Pemilik dan Manajer daripada menyalin angka Kas diharapkan. Jika selisih disembunyikan, uang laci pada shift berikutnya akan tetap kurang atau lebih dan menjadi makin sulit dilacak.",
             },
           ],
         },
@@ -1161,53 +1156,53 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "id",
       title: "Troubleshooting Operasional Harian",
       summary:
-        "Solusi cepat untuk kas terkunci, pesanan berhenti, notifikasi, dan login.",
+        "Solusi cepat saat pembayaran tunai terkunci, pesanan berhenti masuk, notifikasi tidak berbunyi, atau gagal masuk.",
       readingTimeMinutes: 8,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "troubleshooting-decision-tree",
       sections: [
         {
           id: "pohon-keputusan",
-          heading: "Periksa masalah dari gejalanya",
+          heading: "Kenali kendala dari gejala di layar",
           blocks: [
             {
               type: "paragraph",
-              text: "Masalah harian di kasir dan dapur umumnya berasal dari lima sebab: shift belum dibuka, pesanan outlet dipause, notifikasi mati, sesi login terkunci, atau layar belum diperbarui. Mulai pemeriksaan dari gejala yang terlihat.",
+              text: "Kendala harian di meja kasir dan dapur hampir selalu berasal dari lima hal: shift kasir belum dibuka, outlet sedang mengaktifkan Pesanan sementara dijeda, notifikasi mati, sesi akun habis atau terkunci, atau layar belum diperbarui. Cek gejalanya dulu agar penanganannya cepat dan tepat.",
             },
             {
               type: "visual",
               visualId: "troubleshooting-decision-tree",
-              title: "Pohon keputusan troubleshooting harian",
+              title: "Panduan cepat memilih solusi",
               caption:
-                "Pembayaran tunai terkunci, pesanan berhenti, notifikasi diam, login terkunci, dan layar belum diperbarui. Setiap gejala bercabang ke pemeriksaan dan perbaikan yang berbeda.",
+                "Pembayaran tunai terkunci, pesanan berhenti masuk, notifikasi tidak berbunyi, gagal masuk akun, dan layar belum berubah. Setiap gejala memiliki langkah perbaikan masing-masing.",
             },
             {
               type: "cards",
               columns: 3,
               items: [
                 {
-                  title: "Tunai terkunci",
-                  description: "Banner Shift Belum Dibuka: pembayaran tunai tidak dapat diterima sebelum shift kasir dibuka.",
+                  title: "Pembayaran tunai terkunci",
+                  description: "Muncul pemberitahuan Shift Belum Dibuka: buka shift kasir dulu sebelum menerima uang tunai.",
                 },
                 {
-                  title: "Pesanan berhenti",
-                  description: "Toggle outlet ORDERING_PAUSED mematikan pesanan online meski katalog terlihat ramai.",
+                  title: "Pesanan online berhenti masuk",
+                  description: "Outlet kemungkinan sedang mengaktifkan Pesanan sementara dijeda sehingga pelanggan tidak bisa mengirim pesanan baru.",
                 },
                 {
-                  title: "Notifikasi diam",
-                  description: "Android tanpa izin/FCM aktif, atau aplikasi desktop Windows yang sudah ditutup.",
+                  title: "Notifikasi tidak berbunyi",
+                  description: "Izin notifikasi atau volume HP/komputer mati, atau aplikasi Desktop Windows sedang tertutup.",
                 },
                 {
-                  title: "Login biometrik terkunci",
-                  description: "Sesi kedaluwarsa atau Strong Biometric Lock menunggu dibuka; mulai ulang dari tampiloka://auth/start.",
+                  title: "Gagal masuk atau terkunci",
+                  description: "Sesi akun sudah habis atau kunci sidik jari/wajah gagal; ulangi masuk dari tombol Masuk.",
                 },
                 {
-                  title: "Layar belum berubah",
-                  description: "Snapshot belum diperbarui: klik Muat Ulang atau periksa koneksi sebelum menekan tombol apa pun.",
+                  title: "Pesanan baru belum muncul",
+                  description: "Layar belum diperbarui atau internet terputus; cek koneksi lalu tekan Muat Ulang.",
                 },
                 {
-                  title: "Masih buntu?",
-                  description: "Catat gejala, waktu, outlet, dan langkah yang sudah dicoba. Serahkan catatan tersebut ke owner atau manager sebagai bahan pemeriksaan.",
+                  title: "Masih terkendala?",
+                  description: "Catat gejala yang terlihat, jam kejadian, nama outlet, dan langkah yang sudah dicoba, lalu laporkan ke Pemilik atau Manajer.",
                 },
               ],
             },
@@ -1215,36 +1210,36 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "lima-insiden-harian",
-          heading: "Lima masalah harian dan perbaikannya",
+          heading: "Lima kendala harian dan cara mengatasinya",
           blocks: [
             {
               type: "steps",
-              title: "Diagnosis berurutan untuk lima insiden teratas",
+              title: "Langkah perbaikan cepat untuk lima kendala utama",
               steps: [
                 {
-                  title: "Pembayaran tunai terkunci",
+                  title: "Pembayaran tunai tidak bisa ditekan",
                   description:
-                    "Gejala: banner Shift Belum Dibuka tampil. Perbaikan: hitung laci, isi Modal kas awal, klik Buka Shift Kasir (owner, admin, manager, cashier), lalu pastikan lencana berubah menjadi Shift: Terbuka. Jangan menerima tunai sebelum lencana berubah.",
+                    "Gejala: muncul pemberitahuan Shift Belum Dibuka. Solusi: hitung uang di laci, masukkan Modal kas awal, lalu klik Buka Shift Kasir (oleh Pemilik, Admin, Manajer, atau Kasir). Tunggu hingga status berubah menjadi Shift: Terbuka sebelum menerima uang tunai.",
                 },
                 {
-                  title: "Pesanan berhenti datang",
+                  title: "Pesanan online berhenti masuk atau tombol pesanan tidak bisa ditekan",
                   description:
-                    "Gejala: katalog ramai, tetapi tab Pesanan ({n}) tidak bertambah. Periksa toggle pesanan outlet. Status ORDERING_PAUSED berarti pesanan online outlet dipause oleh owner atau manager. Minta owner atau manager memeriksa kendali outlet dan menyalakan kembali bila outlet ingin menerima pesanan. Jangan mencari sebab lain sebelum toggle diperiksa.",
+                    "Gejala: outlet sedang ramai tetapi tab Pesanan ({n}) tidak bertambah, atau pelanggan melapor tidak bisa memesan. Solusi: cek apakah outlet sedang dalam kondisi Pesanan sementara dijeda. Minta Pemilik atau Manajer mengecek pengaturan penerimaan pesanan outlet dan menyalakannya kembali bila outlet siap menerima pesanan.",
                 },
                 {
-                  title: "Notifikasi diam",
+                  title: "Notifikasi pesanan tidak berbunyi",
                   description:
-                    "Bedakan perangkatnya. Android: pastikan izin notifikasi diberikan dan Aktifkan notifikasi pesanan menyala di panel Perangkat dan pembaruan untuk outlet ini. Push FCM berjalan per perangkat per outlet. Windows: Aktifkan notifikasi saat aplikasi terbuka hanya memindai antrean outlet aktif setiap 15 detik selama aplikasi terbuka. Bila aplikasi tertutup, tidak ada bunyi pada desktop. Buka kembali aplikasi, atau andalkan perangkat Android dengan FCM aktif.",
+                    "Cek sesuai perangkat Anda. Di HP Android: pastikan izin notifikasi aplikasi aktif, volume HP tidak dalam mode senyap, dan tombol Aktifkan notifikasi pesanan di panel Perangkat dan pembaruan menyala untuk outlet ini. Di komputer Windows: pastikan volume komputer menyala, tombol Aktifkan notifikasi saat aplikasi terbuka menyala, dan aplikasi POS tetap terbuka (tidak ditutup).",
                 },
                 {
-                  title: "Biometrik terkunci atau login kedaluwarsa",
+                  title: "Gagal masuk atau kunci sidik jari/wajah ditolak",
                   description:
-                    "Gejala: Buka dengan biometrik menolak, atau sesi Android sudah habis. Kunci sesi tidak memperbarui sesi yang kedaluwarsa. Mulai ulang alur masuk dari tampiloka://auth/start, selesaikan masuk di browser sistem, lalu kembali lewat tampiloka://auth/callback. Bila perangkat hilang atau berganti tangan, gunakan Akhiri sesi di perangkat ini.",
+                    "Gejala: aplikasi meminta masuk ulang atau sidik jari/wajah tidak terbaca. Solusi: tekan tombol Masuk dan ulangi proses masuk dengan email dan kata sandi atau akun Google Anda. Jika HP akan dipinjam rekan lain atau hilang, gunakan Akhiri sesi di perangkat ini.",
                 },
                 {
-                  title: "Layar belum berubah",
+                  title: "Pesanan baru belum muncul atau layar belum berubah",
                   description:
-                    "Kartu tidak berubah padahal jam sibuk. Klik Muat Ulang pada tab Dapur atau Pesanan. Snapshot diperbarui tiap 15 detik saat tab terlihat. Tab yang tidak terlihat tidak diperbarui di belakang layar. Bila Muat Ulang tidak mengubah tampilan, periksa koneksi jaringan perangkat, lalu muat ulang lagi sebelum menekan Siapkan, Terima pesanan, atau tombol pembayaran.",
+                    "Gejala: kartu pesanan di tab Dapur atau Pesanan terasa tidak bergerak saat jam sibuk. Solusi: cek koneksi Wi-Fi atau internet perangkat, lalu klik Muat Ulang. Tunggu tampilan terbaru muncul sebelum menekan Siapkan, Terima pesanan, atau tombol pembayaran.",
                 },
               ],
             },
@@ -1252,82 +1247,82 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "bandingkan-gejala",
-          heading: "Bedakan Gejala yang Mirip",
+          heading: "Membedakan gejala yang mirip",
           blocks: [
             {
               type: "comparison",
-              leftTitle: "Masalah ini muncul bila…",
-              rightTitle: "Bukan masalah ini: periksa ini",
+              leftTitle: "Jika gejalanya seperti ini…",
+              rightTitle: "Jangan tertukar dengan hal ini",
               rows: [
                 {
                   topic: "Tunai tidak bisa diterima",
-                  left: "Banner Shift Belum Dibuka tampil dan lencana bukan Shift: Terbuka",
-                  right: "Layar Dapur belum berubah? Klik Muat Ulang. Sebab dan perbaikannya berbeda dari tunai terkunci",
+                  left: "Pemberitahuan Shift Belum Dibuka tampil dan status belum Shift: Terbuka",
+                  right: "Layar Dapur belum berubah? Itu cukup diatasi dengan klik Muat Ulang",
                 },
                 {
-                  topic: "Pesanan online sepi",
-                  left: "Tab Pesanan ({n}) tidak bertambah dan outlet berstatus ORDERING_PAUSED",
-                  right: "Tab Dapur belum berubah? Klik Muat Ulang terlebih dahulu",
+                  topic: "Pesanan online tiba-tiba sepi",
+                  left: "Tab Pesanan ({n}) tidak bertambah karena outlet mengaktifkan Pesanan sementara dijeda",
+                  right: "Layar tab Pesanan hanya belum diperbarui? Cek internet lalu klik Muat Ulang dulu",
                 },
                 {
-                  topic: "Tidak ada bunyi pesanan",
-                  left: "Android tanpa izin/FCM, atau desktop Windows sudah ditutup",
-                  right: "Pesanan sebenarnya masuk tetapi tidak terlihat? Muat Ulang tab Pesanan",
+                  topic: "Tidak ada bunyi saat pesanan masuk",
+                  left: "Izin notifikasi mati, HP/komputer mode senyap, atau aplikasi Windows tertutup",
+                  right: "Pesanan sebenarnya masuk tetapi tidak terlihat? Buka tab Pesanan lalu tekan Muat Ulang",
                 },
                 {
-                  topic: "Tidak bisa masuk kembali",
-                  left: "Biometrik menolak atau sesi kedaluwarsa. Mulai dari tampiloka://auth/start",
-                  right: "Selesaikan login terlebih dahulu. Jangan membuka shift tanpa login",
+                  topic: "Tidak bisa masuk ke POS",
+                  left: "Sesi habis atau sidik jari/wajah ditolak; ulangi dari tombol Masuk",
+                  right: "Selesaikan proses masuk akun terlebih dahulu sebelum membuka shift",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Jangan menekan tombol sebelum memeriksa gejala",
-              body: "ORDERING_PAUSED, layar yang belum diperbarui, dan notifikasi mati dapat terlihat sama dari meja kasir, yaitu tidak ada pesanan baru pada layar. Menekan Terima pesanan pada kartu lama, menerima tunai tanpa shift terbuka, atau memeriksa jaringan sebelum toggle pesanan dapat menambah masalah. Ikuti pemeriksaan sesuai gejala yang terlihat.",
+              title: "Cek gejalanya dulu sebelum menekan tombol berulang kali",
+              body: "Kondisi Pesanan sementara dijeda, layar yang belum dimuat ulang, dan notifikasi yang mati bisa terasa sama karena tidak ada pesanan baru yang terdengar. Menekan tombol berkali-kali pada kartu lama berisiko menimbulkan kesalahan. Ikuti langkah pengecekan di atas satu per satu.",
             },
           ],
         },
         {
           id: "checklist-eskalasi",
-          heading: "Checklist sebelum eskalasi",
+          heading: "Checklist sebelum melapor ke Pemilik atau Manajer",
           blocks: [
             {
               type: "checklist",
-              title: "Lima masalah harian: periksa sebelum jam sibuk berikutnya",
+              title: "Pengecekan cepat sebelum jam sibuk",
               items: [
                 {
-                  label: "Shift: Terbuka tampil di header",
-                  detail: "Tunai terkunci selalu berarti shift belum dibuka dengan Modal kas awal.",
+                  label: "Status Shift: Terbuka sudah tampil di atas layar",
+                  detail: "Jika pembayaran tunai terkunci, pastikan shift sudah dibuka dengan Modal kas awal.",
                 },
                 {
-                  label: "Toggle outlet bukan ORDERING_PAUSED bila ingin pesanan online",
-                  detail: "Minta owner/manager memeriksa kendali outlet bila Pesanan ({n}) berhenti bertambah.",
+                  label: "Outlet tidak sedang dalam status Pesanan sementara dijeda",
+                  detail: "Minta Pemilik atau Manajer mengecek pengaturan penerimaan pesanan jika pesanan online berhenti masuk.",
                 },
                 {
-                  label: "Perangkat pemantau berbunyi pada uji terakhir",
-                  detail: "Android: Aktifkan notifikasi pesanan per perangkat per outlet via FCM. Windows: aplikasi tetap terbuka, polling tiap 15 detik.",
+                  label: "Notifikasi dan volume perangkat sudah dicek",
+                  detail: "Android: izin notifikasi & Aktifkan notifikasi pesanan menyala. Windows: aplikasi tetap terbuka dan volume aktif.",
                 },
                 {
-                  label: "Login Android dapat dibuka kembali",
-                  detail: "Biometrik berfungsi; bila kedaluwarsa, mulai dari tampiloka://auth/start dan kembali via tampiloka://auth/callback.",
+                  label: "Akun bisa masuk kembali dengan normal",
+                  detail: "Jika gagal masuk atau sesi habis, ulangi masuk lewat tombol Masuk dengan email atau Google.",
                 },
                 {
-                  label: "Muat Ulang sudah diklik pada tab Dapur dan Pesanan",
-                  detail: "Snapshot diperbarui tiap 15 detik saat tab terlihat. Periksa koneksi bila Muat Ulang tidak membantu.",
+                  label: "Koneksi internet lancar dan Muat Ulang sudah ditekan",
+                  detail: "Coba Muat Ulang di tab Dapur dan tab Pesanan sebelum melaporkan layar macet.",
                 },
                 {
-                  label: "Catatan eskalasi siap diserahkan",
-                  detail: "Tulis gejala, waktu kejadian, outlet, dan langkah yang sudah dicoba. Jangan menulis tebakan penyebab.",
+                  label: "Catatan kendala siap disampaikan",
+                  detail: "Sertakan gejala yang muncul, jam kejadian, nama outlet, dan langkah yang sudah dicoba.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Satu gejala, satu sebab pertama yang diperiksa",
-              body: "Tunai terkunci: periksa shift. Pesanan berhenti: periksa ORDERING_PAUSED. Bunyi hilang: periksa izin atau FCM Android dan status aplikasi desktop. Login menolak: mulai dari tampiloka://auth/start. Kartu tidak berubah: klik Muat Ulang dan periksa koneksi. Periksa gejala tersebut secara berurutan sebelum jam sibuk dimulai.",
+              title: "Ringkasan cepat satu gejala, satu cek pertama",
+              body: "Tunai terkunci: cek shift kasir. Pesanan berhenti masuk: cek apakah Pesanan sementara dijeda aktif. Tidak ada bunyi: cek izin notifikasi, volume, dan pastikan aplikasi Windows terbuka. Gagal masuk: ulangi dari tombol Masuk. Layar belum berubah: cek internet lalu tekan Muat Ulang.",
             },
           ],
         },
@@ -1339,11 +1334,11 @@ export const CASHIER_KITCHEN_PAGES: Record<
       slug: "install-and-sign-in",
       track: "cashier-kitchen",
       locale: "en",
-      title: "Install & Sign In (Web, APK, Desktop)",
+      title: "Install & Sign In (Web, Android, Desktop)",
       summary:
-        "Open POS via web, Android APK, or Windows desktop.",
+        "Open the POS via web browser, Android app, or Windows desktop app.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "install-channels",
       sections: [
         {
@@ -1352,37 +1347,37 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka POS runs on web, Android, and Windows desktop using the same account, Bisnis, Layanan, and Outlet. Pick one option per device and do not install all three on the same machine.",
+              text: "Tampiloka POS works on Web (Browser), the Android App, and the Windows Desktop App using the same account, Bisnis, Layanan, and Outlet. Pick the option that best fits your cashier counter or kitchen device.",
             },
             {
               type: "visual",
               visualId: "install-channels",
               title: "Three ways to open the POS",
               caption:
-                "The web version opens in a browser. Android installs from a signed release APK. Windows desktop installs from a signed NSIS installer, and updates are offered inside the app.",
+                "Open the web version directly in a browser, or install the Android or Windows Desktop app from the official link shared by the Tampiloka team or outlet Owner.",
             },
             {
               type: "table",
-              caption: "Compare the three paths before you choose",
-              headers: ["Path", "How to install / open", "How to sign in", "Updates"],
+              caption: "Compare the three ways to open the POS",
+              headers: ["Option", "How to install / open", "How to sign in", "Updates"],
               rows: [
                 [
-                  "Web",
-                  "Open https://app.tampiloka.site in a browser",
-                  "OAuth PKCE S256 via auth.tampiloka.site, with email and password or Google",
-                  "Nothing to install. The browser opens the latest server version.",
+                  "Web (Browser)",
+                  "Open https://app.tampiloka.site directly in your browser",
+                  "Click Masuk, then sign in with email and password or Google",
+                  "Always up to date automatically every time you open the page",
                 ],
                 [
-                  "Android (direct APK)",
-                  "Install the signed release APK from site.tampiloka.app, verify SHA256SUMS",
-                  "Sign-in opens the system browser and returns via tampiloka://auth/callback",
-                  "Manually download the newest signed APK release",
+                  "Android App",
+                  "Download and install from the official link shared by the Tampiloka team or outlet Owner",
+                  "Tap Masuk in the app, then sign in with email and password or Google",
+                  "Download and install the latest version from the official link when an update is announced",
                 ],
                 [
-                  "Windows Desktop (Tauri)",
-                  "Install the signed NSIS installer",
-                  "Desktop session after sign-in; updates are offered in-app",
-                  "Check for updates (\"Periksa pembaruan\"), then install the Ed25519-signed update",
+                  "Windows Desktop App",
+                  "Download and run the official installer shared by the Tampiloka team or outlet Owner",
+                  "Sign in with email and password or Google, then select your outlet",
+                  "Updates appear inside the app and can be installed with a click",
                 ],
               ],
             },
@@ -1390,157 +1385,157 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "sign-in-on-web",
-          heading: "Signing In on the Web",
+          heading: "Signing In on the Web (Browser)",
           blocks: [
             {
               type: "paragraph",
-              text: "The web option suits shared devices and gets you to your shift quickly. You don't install any files. The browser always opens the latest version from the server, so no old app version is left on the device.",
+              text: "The web option is the fastest choice for shared cashier computers. Nothing needs to be installed, and the browser always loads the newest version automatically.",
             },
             {
               type: "steps",
               title: "Web sign-in steps",
               steps: [
                 {
-                  title: "Open the Tampiloka workspace",
+                  title: "Open the Tampiloka POS page",
                   description:
-                    "Go to https://app.tampiloka.site or start from tampiloka.site/auth/sign-in. Both addresses open the same sign-in flow.",
+                    "Go to https://app.tampiloka.site in your computer or tablet browser.",
                 },
                 {
                   title: "Click Masuk",
                   description:
-                    "Choose \"Masuk\". You'll go to auth.tampiloka.site with OAuth PKCE S256. That sign-in flow doesn't store your password on the POS page.",
+                    "Select \"Masuk\" to open the Tampiloka sign-in page.",
                 },
                 {
-                  title: "Sign in with email and password, or Google",
+                  title: "Sign in with email or Google",
                   description:
-                    "Sign in with your Tampiloka account email and password, or continue with Google if your account is connected to Google.",
+                    "Enter your Tampiloka email and password, or continue with Google if your account is linked to Google.",
                 },
                 {
-                  title: "Pick a context when offered",
+                  title: "Choose your outlet",
                   description:
-                    "The Bisnis, Layanan, and Outlet context selector only appears when you have more than one workspace option. Make sure you are in the correct outlet before opening a shift.",
+                    "If you work at more than one outlet, the screen will ask you to pick Bisnis, Layanan, and Outlet. Double-check the outlet before opening your shift.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "For a shared device, use the web",
-              body: "On a shared cashier computer, use the web option so no install files are left behind between shifts. Sign in, work your shift, then end the session on that device. You don't need to uninstall anything.",
+              title: "Use the web on shared cashier computers",
+              body: "When several cashiers share one computer across shifts, using the browser keeps handovers quick. Sign out when your shift ends so the next cashier can sign in with their own account.",
             },
           ],
         },
         {
           id: "sign-in-on-android-apk",
-          heading: "Android: install the APK, set up biometric lock, and turn on notifications",
+          heading: "Android App: install, fingerprint/face lock, and notifications",
           blocks: [
             {
               type: "paragraph",
-              text: "The Android app is available as a signed release APK from site.tampiloka.app. Check the file against the SHA256SUMS published with that release before you install it. If the file fingerprint doesn't match, don't install that APK. Sign-in opens the system browser and returns to the app via tampiloka://auth/callback, so you never type your credentials into the Android app.",
+              text: "The Android app is ideal for phones or tablets used to accept orders or watch the kitchen queue. Always download the app from the official link shared by the Tampiloka team or your outlet Owner.",
             },
             {
               type: "steps",
               title: "Install and sign in on Android",
               steps: [
                 {
-                  title: "Download and verify the APK",
+                  title: "Download and install from the official link",
                   description:
-                    "Download the signed release APK from site.tampiloka.app. Match the file hash against SHA256SUMS from the same release before installing.",
+                    "Open the official link shared by the Tampiloka team or outlet Owner, download the app file, and follow the on-screen installation prompts on your phone.",
                 },
                 {
-                  title: "Sign in through the system browser",
+                  title: "Sign in with email or Google",
                   description:
-                    "Start sign-in in the app. The system browser opens for authentication, then you return to the app automatically via tampiloka://auth/callback.",
+                    "Open the app, tap \"Masuk\", and complete sign-in using your email and password or Google account. Once done, you will return to the app automatically.",
                 },
                 {
-                  title: "Turn on Strong Biometric Lock",
+                  title: "Turn on fingerprint or face lock (optional)",
                   description:
-                    "Turn on \"Buka dengan biometrik\" to lock the device session. Use \"Kunci sesi\" to lock the session at any time. Use \"Akhiri sesi di perangkat ini\" to end the session on that device. If a device is lost, end that device's session first.",
+                    "If you want faster unlock without retyping your password, turn on \"Buka dengan biometrik\". Use \"Kunci sesi\" when stepping away briefly, and use \"Akhiri sesi di perangkat ini\" before handing the phone to someone else or if the phone is lost.",
                 },
                 {
-                  title: "Enable order notifications on this device",
+                  title: "Allow order notifications",
                   description:
-                    "In the \"Perangkat dan pembaruan\" panel, turn on \"Aktifkan notifikasi pesanan\". Permission applies per device and per outlet via FCM. Turn it on only for outlets this device monitors.",
+                    "Open the \"Perangkat dan pembaruan\" panel, turn on \"Aktifkan notifikasi pesanan\", and allow notifications on your phone so an alert sounds whenever a new order arrives. Enable it only for the outlet you are monitoring.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Direct APK updates must be installed manually",
-              body: "A direct APK doesn't update itself inside the app. Download the newest signed APK release and install it to update the app. The in-app store link only applies when Play Store publishing is enabled for that device.",
+              title: "Updating the Android app",
+              body: "When the Tampiloka team or outlet Owner shares a newer version, download and install it from the official link. Installing an update will not erase your outlet data.",
               items: [
-                "Check SHA256SUMS on every new release before installing.",
-                "Never install an APK from any source other than site.tampiloka.app.",
-                "Tell the owner/manager when a device version lags far behind the latest release.",
+                "Only download from the official link provided by the Tampiloka team or outlet Owner.",
+                "Never install app files from unknown sources.",
+                "Let the Owner or Manager know if a device is running an older version.",
               ],
             },
             {
               type: "callout",
               tone: "security",
-              title: "Biometric lock doesn't open a shift",
-              body: "Strong Biometric Lock protects the session on one device and gives touch feedback through haptics. The biometric lock doesn't open a shift, take a payment, or replace role permissions. The cashier still opens the shift at the start of work and closes it at the end of work.",
+              title: "Fingerprint/face lock only protects the device screen",
+              body: "Fingerprint or face lock keeps others from casually opening the POS on your phone. It does not open a cashier shift or change staff permissions. Cashiers still open their shift at the start of work and close it when finished.",
             },
           ],
         },
         {
           id: "sign-in-on-windows-desktop",
-          heading: "Windows desktop: NSIS installer and signed updates",
+          heading: "Windows Desktop App: install and easy updates",
           blocks: [
             {
               type: "paragraph",
-              text: "The Windows desktop app is built with Tauri. Install the app with the signed NSIS installer. In-app updates are signed with Ed25519, so the app can install official updates only. Desktop suits a cashier desk that stays on all day.",
+              text: "The Windows Desktop App is built for cashier counter computers that stay on all day. Once installed, simply open the Tampiloka icon on your desktop each shift.",
             },
             {
               type: "steps",
-              title: "Install, sign in, and update on desktop",
+              title: "Install, sign in, and update on Windows",
               steps: [
                 {
-                  title: "Install the signed NSIS installer",
+                  title: "Install from the official installer",
                   description:
-                    "Run the official installer, then sign in with your Tampiloka account and choose the correct outlet when the context selector appears.",
+                    "Run the official installer shared by the Tampiloka team or outlet Owner. Open the app, sign in with your Tampiloka account, and choose your outlet.",
                 },
                 {
-                  title: "Check for updates in-app",
+                  title: "Update directly inside the app",
                   description:
-                    "Use \"Periksa pembaruan\" to check for a newer release. Then use \"Pasang pembaruan bertanda tangan\" to install it. The app rejects updates that aren't officially signed.",
+                    "Open the update menu and click \"Periksa pembaruan\". When a new version is available, a prompt appears and you can install it right away.",
                 },
                 {
-                  title: "Turn on notifications while the app is open",
+                  title: "Turn on order notifications at the counter",
                   description:
-                    "At a desk that monitors orders, turn on \"Aktifkan notifikasi saat aplikasi terbuka\". The app polls the active outlet queue every 15 seconds while it's open.",
+                    "On computers used to watch incoming orders, turn on \"Aktifkan notifikasi saat aplikasi terbuka\" and make sure the computer volume is turned up.",
                 },
               ],
             },
             {
               type: "comparison",
-              leftTitle: "Android",
-              rightTitle: "Windows Desktop",
-              leftBadge: "FCM push",
-              rightBadge: "15-second polling",
+              leftTitle: "Android App",
+              rightTitle: "Windows Desktop App",
+              leftBadge: "Phones & Tablets",
+              rightBadge: "Cashier PC",
               rows: [
                 {
-                  topic: "Order notifications",
-                  left: "Per-device, per-outlet push via FCM; can sound while the app is closed if permission is granted",
-                  right: "Polls the active outlet queue every 15 seconds only while the app is open, not OS push when the app is closed",
+                  topic: "Order alert sounds",
+                  left: "Can still ring even when the screen is off or the app is closed, as long as notification permission and phone volume are on",
+                  right: "Rings while the POS app stays open and computer volume is turned on",
                 },
                 {
-                  topic: "Updates",
-                  left: "Manually download and install the newest signed APK release",
-                  right: "Check for updates (\"Periksa pembaruan\"), then install the Ed25519-signed update in-app",
+                  topic: "App updates",
+                  left: "Download and install the newest version from the official link when available",
+                  right: "Appears inside the app or via \"Periksa pembaruan\", ready to install",
                 },
                 {
-                  topic: "Session lock",
-                  left: "Strong Biometric Lock: Buka dengan biometrik, Kunci sesi, Akhiri sesi di perangkat ini",
-                  right: "A normal desktop session; lock the device through the operating system when needed",
+                  topic: "Quick screen lock",
+                  left: "Supports fingerprint or face lock (\"Buka dengan biometrik\") and \"Kunci sesi\"",
+                  right: "Lock the computer via Windows when stepping away from the counter",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Desktop notifications stop when the app is closed",
-              body: "Desktop polls the queue every 15 seconds only while the app is open. If it is closed or the computer is off, rely on an Android device with FCM enabled or keep the web Dapur and Pesanan tabs open.",
+              title: "Keep the Windows app open during service",
+              body: "Desktop notifications only sound while the POS app is open. If the computer is turned off or the app is closed, rely on an Android phone with notifications enabled or keep the POS open in a web browser.",
             },
           ],
         },
@@ -1553,24 +1548,24 @@ export const CASHIER_KITCHEN_PAGES: Record<
               title: "Before you take the first order",
               items: [
                 {
-                  label: "Signed in to the correct outlet",
-                  detail: "The Bisnis, Layanan, and Outlet selector appears only when you have more than one option. When the selector appears, check the outlet carefully before you choose.",
+                  label: "Signed in to the right outlet",
+                  detail: "If you have access to more than one outlet, confirm the outlet name on screen matches where you are working today.",
                 },
                 {
-                  label: "Notifications on at the monitoring device",
-                  detail: "Android: enable toggle \"Aktifkan notifikasi pesanan\" (Enable order notifications) in the \"Perangkat dan pembaruan\" panel. Desktop: enable \"Aktifkan notifikasi saat aplikasi terbuka\" (Enable notifications while the app is open) and leave the app open.",
+                  label: "Notifications and device volume are on",
+                  detail: "Android: enable \"Aktifkan notifikasi pesanan\" and check phone volume. Windows Desktop: enable \"Aktifkan notifikasi saat aplikasi terbuka\" and keep the app open.",
                 },
                 {
-                  label: "Biometrics on for a personal device",
-                  detail: "Enable Buka dengan biometrik and understand Kunci sesi and Akhiri sesi di perangkat ini before the device changes hands.",
+                  label: "Fingerprint/face lock enabled on personal phones",
+                  detail: "Turn on \"Buka dengan biometrik\" for quick access, and use \"Akhiri sesi di perangkat ini\" before handing the phone to someone else.",
                 },
                 {
-                  label: "App versions are current",
-                  detail: "Android: install the newest signed APK. Desktop: run Periksa pembaruan until no signed update is pending.",
+                  label: "Running the latest app version",
+                  detail: "Web is always up to date. On Android and Windows Desktop, make sure no pending updates are missed.",
                 },
                 {
                   label: "Ready to open the shift",
-                  detail: "Continue to the next page: cash cannot be taken before the cashier shift is opened.",
+                  detail: "Continue to Open Shift & Cashier Transactions. Cash payments can only be accepted after the shift is open.",
                 },
               ],
             },
@@ -1584,31 +1579,31 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Open Shift & Cashier Transactions",
       summary:
-        "Open a shift with starting cash float and record cashier transactions.",
+        "Open a shift with starting drawer cash and record customer orders at the cashier.",
       readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-cashier",
       sections: [
         {
           id: "shift-first-rule",
-          heading: "Open the shift before you take cash",
+          heading: "Open the shift before taking cash",
           blocks: [
             {
               type: "paragraph",
-              text: "Cash payment stays locked until you open the cashier shift. The shift cash calculation starts from the starting float you record when the shift opens. Without that starting point, you can't check the cash at the end of the day against a recorded opening amount.",
+              text: "Cash payments stay locked until the cashier shift is open. When you open a shift, you record the starting cash in the drawer (\"Modal kas awal\"). That starting figure lets the app automatically calculate how much cash should be in the drawer when you close the shift.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-cashier",
               title: "Parts of the cashier screen",
               caption:
-                "The Kasir tab holds menu search, Keranjang Kasir, the Takeaway or table choice, and Buat pesanan. The header shift badge shows whether cash payment may be taken.",
+                "The Kasir tab holds menu search, Keranjang Kasir, the Takeaway or table choice, and Buat pesanan. The shift badge at the top shows whether the shift is open.",
             },
             {
               type: "callout",
               tone: "warning",
               title: "Shift Belum Dibuka: pembayaran tunai tidak dapat diterima sebelum shift kasir dibuka.",
-              body: "If this banner appears, do not take cash yet. Open the cashier shift first using the steps below.",
+              body: "If this banner appears, do not accept cash yet. Open the cashier shift first by following the steps below.",
             },
           ],
         },
@@ -1623,90 +1618,90 @@ export const CASHIER_KITCHEN_PAGES: Record<
                 {
                   title: "Count the cash in the drawer",
                   description:
-                    "Count the cash in the drawer that will become Modal kas awal, including coins, small notes, and change from the previous shift.",
+                    "Count all starting cash in the drawer used for change, including coins and small bills from the previous shift.",
                 },
                 {
                   title: "Enter Modal kas awal",
                   description:
-                    "Type the amount you counted. That amount becomes part of Kas diharapkan at close, together with this shift's cash takings.",
+                    "Type the exact amount you counted. At shift close, this amount is added to your cash sales to calculate expected drawer cash.",
                 },
                 {
                   title: "Click Buka Shift Kasir",
                   description:
-                    "Buka Shift Kasir may only be clicked by owner, admin, manager, or cashier roles. The kitchen role does not open a cash shift.",
+                    "\"Buka Shift Kasir\" can be clicked by an Owner, Admin, Manager, or Cashier. Kitchen staff do not need to open a cash shift.",
                 },
                 {
-                  title: "Wait for the header badge to change",
+                  title: "Confirm the badge changes to Shift: Terbuka",
                   description:
-                    "The shift badge switches to Shift: Terbuka. Only now may cash be taken and cashier sales recorded as cash.",
+                    "Wait until the header badge switches to \"Shift: Terbuka\". You are now ready to accept cash payments and record cashier sales.",
                 },
               ],
             },
             {
               type: "paragraph",
-              text: "Record the same Modal kas awal in the outlet shift notes if your outlet keeps a companion notebook. If the on-screen figure and the drawer figure already differ at the start, recount now. The difference at the start will show as Selisih at close.",
+              text: "If your outlet also writes the opening float in a shift notebook, make sure both numbers match. If the drawer count feels uncertain, recount now so it does not show up as a variance (\"Selisih\") at close.",
             },
           ],
         },
         {
           id: "cashier-tab-transactions",
-          heading: "Transactions on the Kasir Tab",
+          heading: "Taking Orders on the Kasir Tab",
           blocks: [
             {
               type: "steps",
               title: "Steps to create a cashier order",
               steps: [
                 {
-                  title: "Search and tap the menu",
+                  title: "Search and tap menu items",
                   description:
-                    "Use Cari menu... to find an item, then tap it into Keranjang Kasir. Check quantities and item notes before continuing.",
+                    "Use \"Cari menu...\" to find items quickly and tap them into \"Keranjang Kasir\". Double-check quantities and special notes (such as less sugar or no spice).",
                 },
                 {
-                  title: "Choose the order destination",
+                  title: "Choose Takeaway or a table",
                   description:
-                    "Choose \"Takeaway / Bawa Pulang\" or a table shown as \"Meja {kode} ({area})\". On a device with a camera, use \"Pindai QR meja\" to pick the table.",
+                    "Select \"Takeaway / Bawa Pulang\" or a table listed as \"Meja {kode} ({area})\". On a device with a camera, you can also tap \"Pindai QR meja\" to scan the table QR code.",
                 },
                 {
-                  title: "Fill Nama pelanggan (opsional)",
+                  title: "Enter Nama pelanggan (opsional)",
                   description:
-                    "Leave the field empty so the name shows as Tamu Kasir. A filled name must be 2 to 60 characters. The name you enter appears on the bill as {pelanggan} · {meja/Takeaway}.",
+                    "Leave it blank if the customer does not give a name—it will appear as \"Tamu Kasir\". If entered, use 2 to 60 characters so it prints cleanly on the bill as \"{pelanggan} · {meja/Takeaway}\".",
                 },
                 {
-                  title: "Click Buat pesanan",
+                  title: "Click Buat pesanan once",
                   description:
-                    "\"Buat pesanan\" runs CREATE_QUOTE → SUBMIT_ORDER_REQUEST → ACCEPT_ORDER_REQUEST in one atomic process, then prints Struk {outlet}. The cashier order is accepted right away and goes into the kitchen flow, with no stop at an awaiting acceptance status. Click once, then wait for the receipt to print.",
+                    "Press \"Buat pesanan\" once. The order is created, the bill is recorded, it goes straight to the kitchen queue, and \"Struk {outlet}\" prints. Wait for the receipt before clicking again to avoid duplicate orders.",
                 },
               ],
             },
             {
               type: "table",
-              caption: "Parts of the Kasir tab and what they are for",
-              headers: ["Screen part", "Used for", "Cashier caution"],
+              caption: "Parts of the Kasir tab and what they do",
+              headers: ["Screen part", "Used for", "Cashier tip"],
               rows: [
                 [
                   "Cari menu...",
-                  "Finding menu items quickly while a queue waits",
-                  "Type the menu name; do not offer an unavailable menu item",
+                  "Finding menu items quickly when there is a line",
+                  "Check that an item is available before offering it to a customer",
                 ],
                 [
                   "Keranjang Kasir",
-                  "Building items, quantities, and the total before submitting",
-                  "Match the cart total to what you told the customer",
+                  "Reviewing items, quantities, and the total price",
+                  "Read the total back to the customer before submitting",
                 ],
                 [
                   "Takeaway / Bawa Pulang or Meja {kode} ({area})",
-                  "Deciding whether the order goes to a table or is picked up",
-                  "The wrong table means swapped food; Pindai QR meja helps when unsure",
+                  "Choosing whether the order is takeaway or served to a table",
+                  "Confirm the table number so food is not swapped; use \"Pindai QR meja\" if unsure",
                 ],
                 [
                   "Nama pelanggan (opsional)",
-                  "Customer label on the bill. Default: Tamu Kasir. Name length: 2 to 60 characters",
-                  "Do not enter staff names or anything longer than 60 characters",
+                  "Customer name on the bill and receipt (default: Tamu Kasir, 2–60 characters)",
+                  "Enter the customer's name so it is easy to call out when ready",
                 ],
                 [
                   "Buat pesanan",
-                  "Creating, submitting, and accepting the order at once and printing Struk {outlet}",
-                  "One click, wait for the receipt; a double-click risks recording work twice",
+                  "Saving the order, sending it to the kitchen, and printing Struk {outlet}",
+                  "Click once and wait for the receipt so you do not create a duplicate",
                 ],
               ],
             },
@@ -1718,47 +1713,47 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "comparison",
-              leftTitle: "May open shift & use Kasir",
-              rightTitle: "Not for cash payment",
-              leftBadge: "owner · admin · manager · cashier",
-              rightBadge: "kitchen",
+              leftTitle: "May open shift & take payments",
+              rightTitle: "Focused on the kitchen screen",
+              leftBadge: "Owner · Admin · Manager · Cashier",
+              rightBadge: "Kitchen",
               rows: [
                 {
                   topic: "Buka Shift Kasir",
-                  left: "owner, admin, manager, cashier enter Modal kas awal and open the shift",
-                  right: "The kitchen role doesn't open a shift. Cash payment stays locked until a cashier opens it",
+                  left: "Owner, Admin, Manager, and Cashier enter Modal kas awal and open the shift",
+                  right: "Kitchen staff do not open a cash shift; cash payment stays locked until opened",
                 },
                 {
                   topic: "Buat pesanan",
-                  left: "The cashier builds Keranjang Kasir and clicks Buat pesanan",
-                  right: "Kitchen orders still run through the Dapur tab; their status follows the state machine",
+                  left: "The Cashier builds Keranjang Kasir, clicks Buat pesanan, and handles payment",
+                  right: "Kitchen staff see the order in the Dapur tab and prepare it until ready",
                 },
                 {
                   topic: "Item cancellation",
-                  left: "Owner, admin, and manager only. See the Bills, Payments & Cancellations page",
-                  right: "cashier and kitchen cannot cancel an item for a refund",
+                  left: "Owner, Admin, and Manager only (see Bills, Payments & Cancellations)",
+                  right: "Cashier and Kitchen staff cannot cancel items or issue refunds",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Cashier checklist before Buat pesanan",
+              title: "Cashier checklist before pressing Buat pesanan",
               items: [
                 {
-                  label: "Badge shows Shift: Terbuka",
-                  detail: "While the Shift Belum Dibuka banner is showing, cash payment may not be taken at all.",
+                  label: "Header badge shows Shift: Terbuka",
+                  detail: "If the \"Shift Belum Dibuka\" banner is still visible, open the shift before accepting cash.",
                 },
                 {
-                  label: "Destination is correct: Takeaway or Meja {kode} ({area})",
-                  detail: "Use Pindai QR meja when the table code is uncertain.",
+                  label: "Order destination is right (Takeaway or Table)",
+                  detail: "Use \"Pindai QR meja\" if you are unsure of the table number.",
                 },
                 {
-                  label: "Customer name follows the rule (2 to 60 characters)",
-                  detail: "Leave it empty for Tamu Kasir when the customer gives no name.",
+                  label: "Customer name is accurate",
+                  detail: "Leave blank for \"Tamu Kasir\", or enter 2–60 characters.",
                 },
                 {
-                  label: "Cart total has been read back to the customer",
-                  detail: "Match it before Buat pesanan prints Struk {outlet}.",
+                  label: "Total has been confirmed with the customer",
+                  detail: "Match items and total before pressing \"Buat pesanan\".",
                 },
               ],
             },
@@ -1772,9 +1767,9 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Kitchen Workflow & Order Statuses",
       summary:
-        "Order status flow from incoming to completed on the kitchen screen.",
+        "Guide to moving orders from the queue to ready and completed on the kitchen screen.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "cashier-kitchen-state-machine",
       sections: [
         {
@@ -1783,102 +1778,97 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "The Dapur tab is the shared work screen for the kitchen and cashier team. Owner, admin, manager, cashier, and kitchen roles can see the tab. Each order card shows one job: the items, the table or Takeaway destination, and the next button that applies to the current status.",
+              text: "The Dapur tab is the shared work board for the Kitchen, Barista, and Cashier teams. All roles (Owner, Admin, Manager, Cashier, and Kitchen) can view it. Each card shows the items to make, the table or Takeaway label, and the next action button.",
             },
             {
               type: "visual",
               visualId: "cashier-kitchen-state-machine",
               title: "Cashier and kitchen order statuses",
               caption:
-                "HELD_FOR_PAYMENT only appears for PREPAY, then QUEUED → PREPARING → READY → DELIVERED or PICKED_UP. CANCELLED is the terminal status when an order is cancelled.",
+                "For Pay upfront outlets, an order may briefly show Awaiting payment. After that, the flow is Queued → Preparing → Ready → Completed. Cancelled orders show as Cancelled.",
             },
             {
               type: "callout",
               tone: "info",
-              title: "The screen updates every 15 seconds",
-              body: "The Dapur tab snapshot updates every 15 seconds while visible. Click \"Muat Ulang\" whenever the screen looks stale before pressing any status button.",
+              title: "The kitchen screen refreshes automatically",
+              body: "The order list on the Dapur tab updates on its own while the tab stays open. If the screen looks behind during a rush, tap \"Muat Ulang\" before pressing any status button.",
             },
           ],
         },
         {
           id: "order-state-machine",
-          heading: "Order status sequence",
+          heading: "Understanding each order status",
           blocks: [
             {
               type: "table",
-              caption: "Status sequence and what it means in the kitchen",
-              headers: ["Status", "Meaning", "Next button"],
+              caption: "Order statuses and what the kitchen should do",
+              headers: ["Order status", "Meaning", "Button to press"],
               rows: [
                 [
-                  "HELD_FOR_PAYMENT",
-                  "A PREPAY order held while payment is pending. The status appears only when the cashier uses PREPAY",
-                  "Waiting for payment to complete; not a cooking queue",
+                  "Awaiting payment",
+                  "A Pay upfront order that the customer has not paid for yet",
+                  "Wait until payment is complete; do not start cooking yet",
                 ],
                 [
-                  "QUEUED",
-                  "Accepted and waiting to be cooked",
+                  "Queued",
+                  "Accepted and ready for the kitchen or barista to start",
                   "Siapkan",
                 ],
                 [
-                  "PREPARING",
-                  "Being cooked by the kitchen",
+                  "Preparing",
+                  "Currently being cooked or prepared by the team",
                   "Siap Saji",
                 ],
                 [
-                  "READY",
-                  "Cooking finished, waiting to be handed over",
-                  "Diambil (takeaway) / Diantar (dine-in)",
+                  "Ready",
+                  "All items on the card are finished and ready to hand over",
+                  "Diambil (takeaway) or Diantar (dine-in)",
                 ],
                 [
-                  "DELIVERED",
-                  "Delivered to the table. Final status for dine-in",
-                  "Done",
+                  "Completed",
+                  "Delivered to the table or picked up by the customer",
+                  "No further action needed",
                 ],
                 [
-                  "PICKED_UP",
-                  "Picked up by the customer. Final status for takeaway",
-                  "Done",
-                ],
-                [
-                  "CANCELLED",
-                  "Cancelled. Final status: the order can't be cooked",
+                  "Cancelled",
+                  "Order was cancelled and should not be prepared",
                   "None",
                 ],
               ],
             },
             {
               type: "paragraph",
-              text: "READY ends as DELIVERED for dine-in or PICKED_UP for takeaway. The wrong final button makes the order look finished in the wrong place. Match the order type on the card before you press the handover button.",
+              text: "When an order is Ready, press the matching handover button: \"Diambil\" for takeaway orders or \"Diantar\" for dine-in tables. Choosing the right button helps the whole team see which orders have actually reached the customer.",
             },
           ],
         },
         {
           id: "kitchen-steps",
-          heading: "Status buttons on each order card",
+          heading: "Step-by-step on each order card",
           blocks: [
             {
               type: "steps",
-              title: "Steps on one card, from QUEUED to finished",
+              title: "From Queued to Completed",
               steps: [
                 {
-                  title: "Press Siapkan on a QUEUED card",
+                  title: "Press Siapkan when you start cooking",
                   description:
-                    "The card moves to PREPARING. The status change tells the cashier and the team that the kitchen has started cooking this order.",
+                    "On a Queued card, press \"Siapkan\" once the kitchen or barista actually starts working on it. The status changes to Preparing so the Cashier knows it is underway.",
                 },
                 {
-                  title: "Cook, then press Siap Saji",
+                  title: "Press Siap Saji when every item is done",
                   description:
-                    "Once every item on the card is finished, press \"Siap Saji\". The card moves to READY and waits for handover. READY doesn't mean the order has reached the customer yet.",
+                    "Once all food and drinks on the card are finished, press \"Siap Saji\". The status changes to Ready to signal it is ready for handover.",
                 },
                 {
-                  title: "Hand over: Diambil or Diantar",
+                  title: "Hand it over: press Diambil or Diantar",
                   description:
-                    "For Takeaway, press \"Diambil\" so the status becomes PICKED_UP. For dine-in, press \"Diantar\" so the status becomes DELIVERED. Don't swap those two buttons.",
+                    "For Takeaway, press \"Diambil\" when the customer collects it. For dine-in, press \"Diantar\" when staff bring it to the table. The order status then becomes Completed.",
                 },
                 {
-                  title: "If a card hasn't changed, reload it",
+                  title: "Press Muat Ulang if the screen looks stale",
                   description:
-                    "The snapshot refreshes every 15 seconds while the tab is visible. If a card's button does not match your memory, click Muat Ulang and re-read the newest card before pressing anything.",
+                    "If a card has not updated after a teammate tapped it, click \"Muat Ulang\" first and check the latest status before tapping anything else.",
                 },
               ],
             },
@@ -1888,19 +1878,19 @@ export const CASHIER_KITCHEN_PAGES: Record<
               rightTitle: "Dine-in (at a table)",
               rows: [
                 {
-                  topic: "READY ending",
-                  left: "Press Diambil → PICKED_UP",
-                  right: "Press Diantar → DELIVERED",
+                  topic: "Handover button",
+                  left: "Press Diambil → status becomes Completed",
+                  right: "Press Diantar → status becomes Completed",
                 },
                 {
-                  topic: "Who receives it",
-                  left: "The customer collects it at the cashier/handover point",
+                  topic: "How it is handed over",
+                  left: "The customer picks it up at the counter",
                   right: "Staff deliver it to Meja {kode} ({area})",
                 },
                 {
-                  topic: "Wrong-button risk",
-                  left: "Diantar makes the order look delivered when nobody picked it up",
-                  right: "Diambil makes the order look finished when it never reached the table",
+                  topic: "Why not to swap them",
+                  left: "Pressing Diantar can make the team think it was delivered to a table",
+                  right: "Pressing Diambil can make the team think the customer collected it when it never reached the table",
                 },
               ],
             },
@@ -1908,39 +1898,39 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "kitchen-checklist",
-          heading: "Kitchen work checklist",
+          heading: "Kitchen & barista work checklist",
           blocks: [
             {
               type: "checklist",
-              title: "Every card, every time",
+              title: "Good habits for every order card",
               items: [
                 {
-                  label: "Read the order type before the final button",
-                  detail: "Takeaway ends PICKED_UP; dine-in ends DELIVERED.",
+                  label: "Check the order type before the final button",
+                  detail: "Confirm whether the card is Takeaway (press Diambil) or Dine-in (press Diantar).",
                 },
                 {
-                  label: "Siapkan only when cooking really starts",
-                  detail: "A status jump tells the cashier work is genuinely under way.",
+                  label: "Press Siapkan only when cooking really starts",
+                  detail: "Helps the Cashier give accurate updates when customers ask.",
                 },
                 {
-                  label: "Siap Saji only after every item on the card is done",
-                  detail: "READY means ready to hand over, not partly ready.",
+                  label: "Press Siap Saji only after every item on the card is done",
+                  detail: "Wait until all dishes and drinks on the ticket are finished.",
                 },
                 {
-                  label: "A HELD_FOR_PAYMENT card is not a cooking queue",
-                  detail: "The status applies only to PREPAY orders awaiting payment.",
+                  label: "Do not cook Awaiting payment cards",
+                  detail: "For Pay upfront outlets, wait until payment is completed and the card moves to Queued.",
                 },
                 {
-                  label: "Unsure about the screen? Click Muat Ulang",
-                  detail: "The snapshot updates every 15 seconds while the Dapur tab is visible.",
+                  label: "Unsure if the screen is fresh? Click Muat Ulang",
+                  detail: "The safest habit during peak hours so you never tap the wrong button.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "CANCELLED cards can't be changed in the Dapur tab",
-              body: "You can't cook, hand over, or change a CANCELLED card back from the Dapur tab. If the customer still needs the same order, create a new cashier order in the Kasir tab. Check that the shift is open and the payment basis is correct before you create the new order.",
+              title: "Cancelled orders cannot be resumed in the Dapur tab",
+              body: "Once a card shows Cancelled, it cannot be cooked or changed back from the Dapur tab. If the customer changes their mind and still wants the items, ask the Cashier to create a new order in the Kasir tab.",
             },
           ],
         },
@@ -1952,89 +1942,89 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Incoming Orders: Accept & Reject",
       summary:
-        "Accept or reject online orders and handle table-help requests.",
+        "Accept or reject new online orders and respond to table-help requests.",
       readingTimeMinutes: 5,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-orders",
       sections: [
         {
           id: "orders-tab-requested",
-          heading: "Answer orders in the Pesanan ({n}) tab",
+          heading: "Answering new orders in the Pesanan ({n}) tab",
           blocks: [
             {
               type: "paragraph",
-              text: "Customer orders from the online catalog arrive as REQUESTED and wait for your answer in the Pesanan ({n}) tab. The number in the tab name shows how many orders still need an answer. The count isn't sales and it isn't the kitchen queue. While an order stays REQUESTED, the kitchen hasn't started cooking it.",
+              text: "Orders placed by customers from the online menu arrive as New order in the Pesanan ({n}) tab. The number in parentheses shows how many new orders are still waiting for your response. Until you accept an order, the kitchen will not start preparing it.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-orders",
               title: "Parts of the Pesanan tab",
               caption:
-                "The Pesanan tab shows REQUESTED orders to accept or reject. The neighbouring Staf tab holds table-help requests from customers already seated.",
+                "The Pesanan tab lists New order cards to accept or reject. Next to it, the Staf tab shows table-help requests from seated customers.",
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Check the card before you answer",
-              body: "Verify items, quantities, and destination before pressing \"Terima pesanan\". If stock or capacity is short, press \"Tolak pesanan\" upfront.",
+              title: "Check stock and order details before accepting",
+              body: "Review the items, quantities, and table or takeaway destination before pressing \"Terima pesanan\". If an ingredient is out or the kitchen is at capacity, press \"Tolak pesanan\" right away so the customer knows immediately.",
             },
           ],
         },
         {
           id: "accept-or-reject",
-          heading: "Accept the Order or Reject It",
+          heading: "Accept or Reject an Incoming Order",
           blocks: [
             {
               type: "steps",
-              title: "Responding to one incoming order",
+              title: "How to respond to an incoming order",
               steps: [
                 {
                   title: "Open Pesanan ({n}) and read the card",
                   description:
-                    "Check the items, quantities, and destination (table or takeaway). Rushing through a REQUESTED card often leads to mistakes.",
+                    "Check the ordered items, customer notes, and whether it is for a table or Takeaway.",
                 },
                 {
-                  title: "Cookable now? Terima pesanan",
+                  title: "If you can make it, press Terima pesanan",
                   description:
-                    "Press Terima pesanan when stock and capacity allow. The order moves into the kitchen flow and the team cooks it from the next valid status.",
+                    "Press \"Terima pesanan\" when stock and kitchen capacity allow. The order moves into the kitchen queue (or to Awaiting payment if your outlet uses Pay upfront).",
                 },
                 {
-                  title: "Cannot cook it? Tolak pesanan",
+                  title: "If you cannot make it, press Tolak pesanan",
                   description:
-                    "Press \"Tolak pesanan\". In the Production Portal, fill \"Alasan penolakan (opsional)\" if needed. Confirm with \"Ya, tolak pesanan\", or choose \"Batal\" to cancel the rejection without sending anything.",
+                    "Press \"Tolak pesanan\", add a short, polite note in \"Alasan penolakan (opsional)\" if helpful (such as \"Sold out\" or \"Kitchen full\"), then confirm with \"Ya, tolak pesanan\"—or press \"Batal\" to go back without rejecting.",
                 },
               ],
             },
             {
               type: "callout",
-              tone: "demo",
-              title: "Demo/Starter note vs the Production Portal",
-              body: "In the Demo/Starter app, you must enter a rejection reason of at least 3 characters. In the Production Portal, Alasan penolakan (opsional) can stay empty. The reason rule differs between Demo/Starter and the Production Portal, so check which surface you're using before you reject an order.",
+              tone: "tip",
+              title: "Add a short reason when rejecting an order",
+              body: "Even though \"Alasan penolakan (opsional)\" can be left blank, writing a quick reason helps customers understand why their order could not be fulfilled.",
               items: [
-                "Demo/Starter: rejection reason minimum 3 characters.",
-                "Production Portal: the rejection reason is optional.",
-                "Confirmation is the same: Ya, tolak pesanan; Batal cancels the action.",
+                "Clear examples: \"Chicken sold out\", \"Iced coffee unavailable\", or \"Kitchen temporarily full\".",
+                "Press \"Ya, tolak pesanan\" only when you are sure you want to decline.",
+                "Press \"Batal\" to close the dialog without changing the order.",
               ],
             },
             {
               type: "table",
-              caption: "Impact of Terima pesanan and Tolak pesanan",
-              headers: ["Decision", "Impact on the customer", "Impact on kitchen & stock"],
+              caption: "What happens when you accept or reject",
+              headers: ["Action", "What the customer sees", "Effect on kitchen & stock"],
               rows: [
                 [
                   "Terima pesanan",
-                  "The order is confirmed and enters the work queue",
-                  "The kitchen cooks it; menu stock is used according to its items",
+                  "The customer gets confirmation that their order is accepted",
+                  "The order enters the kitchen queue to be prepared",
                 ],
                 [
-                  "Reject with Ya, tolak pesanan",
-                  "The customer is told the order cannot be fulfilled",
-                  "Nothing is cooked; do not burn stock for a rejected order",
+                  "Ya, tolak pesanan",
+                  "The customer is notified that the order could not be fulfilled",
+                  "Nothing is sent to the kitchen and no stock is used",
                 ],
                 [
                   "Batal in the rejection dialog",
-                  "No impact. The order stays REQUESTED and unanswered",
-                  "Still waiting for an answer; do not let the card be forgotten",
+                  "No response is sent; status stays New order",
+                  "The card stays in the Pesanan tab waiting for your decision",
                 ],
               ],
             },
@@ -2046,7 +2036,7 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "Customers send more than orders. From the Staf tab, seated customers can send a Permintaan bantuan meja (table help request). The button on each card shows the request type. Staff handle each request manually, and requests don't close on their own.",
+              text: "Seated customers can also send table-help requests (\"Permintaan bantuan meja\"). These appear in the Staf tab so your team can head straight to the table that needs help.",
             },
             {
               type: "cards",
@@ -2054,48 +2044,48 @@ export const CASHIER_KITCHEN_PAGES: Record<
               items: [
                 {
                   title: "Panggil staf",
-                  description: "The customer asks a staff member to come to the table. Go to the table and ask what they need.",
+                  description: "The customer would like a staff member at the table. Head over and ask how you can help.",
                 },
                 {
                   title: "Minta tagihan",
-                  description: "Prepare that table's bill; continue payment via the Tagihan tab.",
+                  description: "The customer is ready to pay. Prepare the table's bill and settle it in the Tagihan tab.",
                 },
                 {
                   title: "Minta alat makan",
-                  description: "Take the requested cutlery to the table before the customer waits long.",
+                  description: "Bring extra cutlery, chopsticks, or napkins to the table.",
                 },
                 {
                   title: "Bungkus sisa makanan",
-                  description: "Prepare takeaway packaging for the customer's leftovers at the table.",
+                  description: "Bring takeaway containers or a bag to pack the customer's leftovers.",
                 },
                 {
                   title: "Kendala pesanan",
-                  description: "Something is wrong with the table's order; listen, note it, and resolve it or escalate to a manager.",
+                  description: "There is an issue with the table's order. Listen carefully, resolve it, or call a Manager if needed.",
                 },
                 {
                   title: "Tangani, then Tandai selesai",
-                  description: "Tangani takes ownership of the request; Tandai selesai closes it only once the customer's need is truly resolved.",
+                  description: "Tap Tangani so teammates know you are heading over, then tap Tandai selesai once the request is taken care of.",
                 },
               ],
             },
             {
               type: "steps",
-              title: "Handling one table-help request",
+              title: "Handling a table-help request",
               steps: [
                 {
-                  title: "Read the request type on the Staf tab",
+                  title: "Check the request type in the Staf tab",
                   description:
-                    "Panggil staf, Minta tagihan, Minta alat makan, Bungkus sisa makanan, and Kendala pesanan each need a different response. Handle each type according to what the customer asked for.",
+                    "Note the table number and what they asked for (Panggil staf, Minta tagihan, Minta alat makan, Bungkus sisa makanan, or Kendala pesanan).",
                 },
                 {
-                  title: "Press Tangani to take ownership",
+                  title: "Press Tangani before heading to the table",
                   description:
-                    "Tangani marks that someone has picked up the request, so it is not worked on by two people at once.",
+                    "Pressing \"Tangani\" lets teammates know someone is already handling it so two people do not walk over at once.",
                 },
                 {
-                  title: "Go, resolve it, then Tandai selesai",
+                  title: "Help the customer, then press Tandai selesai",
                   description:
-                    "Press \"Tandai selesai\" only after you've helped the customer. Reading the request doesn't finish it.",
+                    "Press \"Tandai selesai\" only after the customer's request has actually been resolved.",
                 },
               ],
             },
@@ -2107,31 +2097,31 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "checklist",
-              title: "Before the lunch rush",
+              title: "Good habits before the rush",
               items: [
                 {
-                  label: "The Pesanan ({n}) badge is read and maintained",
-                  detail: "Answer each REQUESTED order with Terima pesanan or Tolak pesanan. Don't leave an order without an answer.",
+                  label: "Keep an eye on the Pesanan ({n}) count",
+                  detail: "Answer every New order with \"Terima pesanan\" or \"Tolak pesanan\" so customers are not left waiting.",
                 },
                 {
-                  label: "Rejection reason matches the surface in use",
-                  detail: "Demo/Starter: minimum 3 characters. Production Portal: Alasan penolakan (opsional) may be empty.",
+                  label: "Write a clear reason when declining",
+                  detail: "Fill in \"Alasan penolakan (opsional)\" briefly so the customer knows why.",
                 },
                 {
-                  label: "The rejection dialog is confirmed deliberately",
-                  detail: "Ya, tolak pesanan sends the rejection; Batal sends nothing.",
+                  label: "Confirm your choice in the rejection dialog",
+                  detail: "\"Ya, tolak pesanan\" declines the order; \"Batal\" simply closes the popup.",
                 },
                 {
-                  label: "Table-help requests do not pile up",
-                  detail: "Tangani, go to the table, then Tandai selesai for Panggil staf through Kendala pesanan.",
+                  label: "Keep the Staf tab clear",
+                  detail: "Tap \"Tangani\", assist the table, then tap \"Tandai selesai\".",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "REQUESTED orders need an answer",
-              body: "A REQUESTED order with no answer leaves the customer waiting without confirmation. If the Pesanan ({n}) tab stops growing while the catalog is busy, check the outlet ordering toggle. The Daily Troubleshooting page explains the ORDERING_PAUSED status.",
+              title: "Do not leave New order cards unanswered",
+              body: "Unanswered orders keep customers waiting without confirmation. If new orders suddenly stop arriving even though the outlet is busy, check whether Orders temporarily paused is turned on (see Daily Operations Troubleshooting).",
             },
           ],
         },
@@ -2143,9 +2133,9 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Bills, Payments & Cancellations",
       summary:
-        "Open bills, cash/cashless payments, and item cancellation rules.",
+        "Check open bills, accept payments, and follow item cancellation rules.",
       readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-shift-close",
       sections: [
         {
@@ -2154,39 +2144,39 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "paragraph",
-              text: "The Tagihan tab lists bills that aren't settled yet. Owner, admin, manager, and cashier roles can open the tab. Each row shows {pelanggan} · {meja/Takeaway} and Sisa: Rp…, the amount still unpaid on that bill. Use the Sisa: Rp… figure on the row as the amount to take, not a remembered order total.",
+              text: "The Tagihan tab lists all unpaid customer bills (especially in Pay later outlets). Owner, Admin, Manager, and Cashier roles can open this tab. Each row shows \"{pelanggan} · {meja/Takeaway}\" along with \"Sisa: Rp…\", the remaining balance due. Always read the amount from the screen rather than from memory.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-shift-close",
               title: "Open bills and shift close",
               caption:
-                "Bills that are still open at the end of a shift become handover work. The Shift Kasir panel in Tutup Shift Kasir reads this shift's cash takings. Settled bills are what fill that amount.",
+                "Any bills still unpaid at handover should be noted clearly for the next shift. All settled cash payments are automatically totaled in the Shift Kasir panel.",
             },
             {
               type: "table",
-              caption: "Reading one bill row",
-              headers: ["Row part", "Shape", "Meaning for the cashier"],
+              caption: "Reading a bill row",
+              headers: ["Row part", "Example", "What it means for the Cashier"],
               rows: [
                 [
                   "{pelanggan}",
-                  "The customer name, or Tamu Kasir for an unnamed cashier order",
-                  "The customer's label on the bill and receipt",
+                  "Customer name, or Tamu Kasir for an unnamed order",
+                  "The name printed on the bill and receipt",
                 ],
                 [
                   "{meja/Takeaway}",
-                  "A dine-in table code, or Takeaway / Bawa Pulang",
-                  "Which table this order belongs to, or that the customer picks it up",
+                  "Table number or Takeaway / Bawa Pulang",
+                  "Which table the order belongs to so bills are never mixed up",
                 ],
                 [
                   "Sisa: Rp…",
-                  "The bill balance still unpaid",
-                  "The amount that must be asked for and received before the bill counts as settled",
+                  "Remaining unpaid balance",
+                  "The exact amount to read to the customer before taking payment",
                 ],
                 [
                   "Terima Tunai & Cetak Struk",
-                  "The cash-taking button on the bill row",
-                  "Takes cash for the remainder and prints the payment receipt",
+                  "Cash payment button on the bill row",
+                  "Marks the cash payment as paid and prints the receipt",
                 ],
               ],
             },
@@ -2198,125 +2188,125 @@ export const CASHIER_KITCHEN_PAGES: Record<
           blocks: [
             {
               type: "steps",
-              title: "Taking a cash payment correctly",
+              title: "Steps to accept a cash payment",
               steps: [
                 {
-                  title: "Make sure the shift is open",
+                  title: "Make sure the cashier shift is open",
                   description:
-                    "Cash payment stays locked until you open the cashier shift. If the Shift Belum Dibuka banner shows, open the shift with Modal kas awal first. Don't take cash outside a shift.",
+                    "Cash payments can only be recorded once a shift is open. If the \"Shift Belum Dibuka\" banner appears, open the shift with \"Modal kas awal\" first.",
                 },
                 {
-                  title: "Open the bill row and read Sisa: Rp… aloud",
+                  title: "Open the bill and read Sisa: Rp… aloud",
                   description:
-                    "Match {pelanggan} · {meja/Takeaway} and the remainder with the customer before any money changes hands.",
+                    "Confirm \"{pelanggan} · {meja/Takeaway}\" with the customer and state the \"Sisa: Rp…\" amount before collecting cash.",
                 },
                 {
                   title: "Press Terima Tunai & Cetak Struk",
                   description:
-                    "The button takes cash for the bill remainder and prints its receipt. Hand the receipt to the customer and count change from the money actually received.",
+                    "Once you receive the cash, tap \"Terima Tunai & Cetak Struk\" to record the payment and print the receipt. Hand over the receipt and count the change carefully.",
                 },
                 {
-                  title: "Check the next remainder",
+                  title: "Review remaining open bills",
                   description:
-                    "A settled bill leaves the active work. A bill with Sisa: Rp… above zero remains a Tagihan terbuka item for shift handover.",
+                    "Settled bills clear from the active list. Any bill with a remaining balance stays under \"Tagihan terbuka\" until paid.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Don't take cash before you open the shift",
-              body: "Cash taken before \"Buka Shift Kasir\" is excluded from Kas diharapkan, making end-of-day variance hard to trace.",
+              title: "Never accept cash before opening the shift",
+              body: "Cash collected before pressing \"Buka Shift Kasir\" is not counted in \"Kas diharapkan\", which causes cash variance when closing the shift.",
             },
           ],
         },
         {
           id: "item-cancellation-refund",
-          heading: "Batalkan Item: Owner, Admin, Managers Only",
+          heading: "Batalkan Item: Owner, Admin, and Manager Only",
           blocks: [
             {
               type: "paragraph",
-              text: "Item cancellations and refunds change the bill amount and the shift cash takings. Batalkan item is available only to owner, admin, and manager roles. Cashier and kitchen roles can't cancel an item. If a customer asks for a cancellation, call a manager and don't promise a refund from the cashier desk.",
+              text: "Cancelling items and issuing refunds changes the bill total and the outlet's cash records. Because of that, \"Batalkan item\" is only available to the Owner, Admin, and Manager. Cashier and Kitchen staff cannot cancel items themselves. If a customer asks to cancel an item, call a Manager first and do not promise a refund at the counter.",
             },
             {
               type: "steps",
-              title: "The valid item-cancellation flow",
+              title: "How item cancellation works",
               steps: [
                 {
-                  title: "Call an owner, admin, or manager",
+                  title: "Call an Owner, Admin, or Manager",
                   description:
-                    "Only those three roles may open Batalkan item. Cashier and kitchen stop here and hand the decision to a manager.",
+                    "Only these three roles can access \"Batalkan item\". Cashiers and Kitchen staff simply explain the situation to the Manager.",
                 },
                 {
-                  title: "Press Batalkan item on the wrong item",
+                  title: "Select the item to cancel",
                   description:
-                    "Pick the item genuinely being cancelled on the bill; do not cancel an item already cooked and served without manager verification.",
+                    "Tap \"Batalkan item\" on the exact menu item being cancelled. Make sure it has not already been served without Manager approval.",
                 },
                 {
-                  title: "Fill Alasan pembatalan (wajib), then Ya, batalkan item",
+                  title: "Enter Alasan pembatalan (wajib) and confirm",
                   description:
-                    "The cancellation reason is mandatory. Without a reason, the cancellation won't continue. Confirm with \"Ya, batalkan item\" only when the item and the reason are both correct.",
+                    "Type a clear reason in \"Alasan pembatalan (wajib)\", then press \"Ya, batalkan item\". Cancellation cannot proceed without a reason.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "security",
-              title: "The item value is credited back to the bill",
-              body: "A confirmed cancellation credits the item value back to the bill. Sisa: Rp… drops by that item's value. Cancellation changes both the customer's bill and the shift's cash takings, so only owner, admin, and manager roles can do it.",
+              title: "The cancelled item value is deducted automatically",
+              body: "Once confirmed, the cancelled item's price is credited back to the bill so \"Sisa: Rp…\" updates right away.",
               items: [
-                "owner / admin / manager: may Batalkan item with a mandatory reason.",
-                "cashier / kitchen: cannot cancel an item or issue a refund.",
-                "After cancelling, read Sisa: Rp… back to the customer before taking payment.",
+                "Owner, Admin, and Manager: may cancel items with a mandatory reason.",
+                "Cashier and Kitchen: cannot cancel items or issue refunds.",
+                "After cancelling, read the updated \"Sisa: Rp…\" back to the customer before taking payment.",
               ],
             },
           ],
         },
         {
           id: "bills-checklist",
-          heading: "Checklist before you take payment",
+          heading: "Checklist before taking payment",
           blocks: [
             {
               type: "comparison",
-              leftTitle: "The cashier may do this",
-              rightTitle: "Manager's word required",
+              leftTitle: "Cashier can handle",
+              rightTitle: "Requires Manager approval",
               rows: [
                 {
-                  topic: "Viewing & taking payment",
-                  left: "Tagihan tab for owner, admin, manager, cashier; Terima Tunai & Cetak Struk after the shift opens",
-                  right: "None",
+                  topic: "Viewing bills & taking payment",
+                  left: "Owner, Admin, Manager, and Cashier can open the Tagihan tab and tap Terima Tunai & Cetak Struk while the shift is open",
+                  right: "No escalation needed",
                 },
                 {
-                  topic: "Batalkan item & refund",
-                  left: "Not allowed for cashier and kitchen",
-                  right: "owner, admin, manager only, with Alasan pembatalan (wajib)",
+                  topic: "Batalkan item & refunds",
+                  left: "Not available for Cashier and Kitchen staff",
+                  right: "Owner, Admin, and Manager only, with Alasan pembatalan (wajib)",
                 },
                 {
                   topic: "Effect on the bill",
-                  left: "Payment reduces Sisa: Rp… until settled",
-                  right: "Cancellation credits the item value back; Sisa falls",
+                  left: "Payment reduces Sisa: Rp… until the bill is settled",
+                  right: "Item cancellation deducts the item's price from Sisa: Rp…",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Before handing the bill to the customer",
+              title: "Before finishing a payment at the counter",
               items: [
                 {
-                  label: "Shift: Terbuka is showing in the header",
-                  detail: "Without it, cash payment is locked and must not be taken.",
+                  label: "Shift: Terbuka is showing at the top",
+                  detail: "Cash cannot be accepted unless the shift is open.",
                 },
                 {
-                  label: "{pelanggan} · {meja/Takeaway} and Sisa: Rp… are matched",
-                  detail: "Read the remainder aloud; never bill from memory.",
+                  label: "Customer name, table, and Sisa: Rp… match",
+                  detail: "Always read the remaining balance from the screen, not memory.",
                 },
                 {
-                  label: "Cancellation only by owner/admin/manager",
-                  detail: "Alasan pembatalan (wajib) is filled before Ya, batalkan item.",
+                  label: "Item cancellations are handled by Owner, Admin, or Manager",
+                  detail: "Make sure \"Alasan pembatalan (wajib)\" is filled before tapping \"Ya, batalkan item\".",
                 },
                 {
-                  label: "Receipt handed over after Terima Tunai & Cetak Struk",
-                  detail: "Count change from the money actually received.",
+                  label: "Receipt and change handed over accurately",
+                  detail: "Double-check change from the cash actually received.",
                 },
               ],
             },
@@ -2330,49 +2320,49 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Close Shift & Cash Reconciliation",
       summary:
-        "Count physical cash, check variance, and close the cashier shift.",
+        "Count physical cash in the drawer, check any difference, and close the shift cleanly.",
       readingTimeMinutes: 6,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "pos-anatomy-rekap",
       sections: [
         {
           id: "close-shift-panel",
-          heading: "Close a shift in the Shift Kasir panel",
+          heading: "Closing a shift in the Shift Kasir panel",
           blocks: [
             {
               type: "paragraph",
-              text: "You'll find Tutup Shift Kasir in the Shift Kasir panel. The screen compares Kas diharapkan with the Uang tunai terhitung (Rp) you type from your drawer count. Kas diharapkan comes from Modal kas awal plus Penerimaan tunai shift ini (this shift's cash takings).",
+              text: "You will find \"Tutup Shift Kasir\" inside the \"Shift Kasir\" panel. The screen compares \"Kas diharapkan\" (expected cash) with \"Uang tunai terhitung (Rp)\" (the physical cash you count in the drawer). Expected cash is calculated automatically from \"Modal kas awal\" plus \"Penerimaan tunai shift ini\".",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-shift-close",
               title: "Parts of the shift-close screen",
               caption:
-                "Kas diharapkan comes from Modal kas awal + Penerimaan tunai shift ini. Uang tunai terhitung (Rp) is your physical drawer count. The difference between the two figures is Selisih.",
+                "Kas diharapkan equals Modal kas awal plus Penerimaan tunai shift ini. Uang tunai terhitung is your physical drawer count, and any difference between them is shown as Selisih.",
             },
             {
               type: "steps",
               title: "Closing the shift step by step",
               steps: [
                 {
-                  title: "Clear the last open bills",
+                  title: "Review Tagihan terbuka",
                   description:
-                    "Check Tagihan terbuka and settle what can be settled now, or clearly record what passes to the next shift. Never close a shift with bills hanging and no note.",
+                    "Check for any unpaid bills. Settle the ones ready to pay, or clearly note which table bills are being handed over to the next shift.",
                 },
                 {
                   title: "Count the physical cash in the drawer",
                   description:
-                    "Count the cash by denomination, then total it. The total you counted becomes Uang tunai terhitung (Rp). Don't enter an estimated figure.",
+                    "Sort bills and coins by denomination and add them up. Enter this real count into \"Uang tunai terhitung (Rp)\"—never guess.",
                 },
                 {
-                  title: "Open Tutup Shift Kasir and type Uang tunai terhitung (Rp)",
+                  title: "Open Tutup Shift Kasir and enter your count",
                   description:
-                    "The screen shows Kas diharapkan (Modal kas awal + Penerimaan tunai shift ini) for comparison with your physical count.",
+                    "Type your counted total into \"Uang tunai terhitung (Rp)\". The screen compares it directly against \"Kas diharapkan\".",
                 },
                 {
-                  title: "Read Selisih before closing",
+                  title: "Check Selisih before closing",
                   description:
-                    "Selisih is Kas diharapkan minus Uang tunai terhitung (Rp). If Selisih is zero, you can continue the close. If Selisih isn't zero, you must enter a reason. The next section explains the reason.",
+                    "If \"Selisih\" is zero, your drawer matches and you can close the shift right away. If \"Selisih\" is not zero, you must enter an explanation note before closing.",
                 },
               ],
             },
@@ -2380,48 +2370,48 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "variance-reason-mandatory",
-          heading: "When Selisih Is Not Zero, a Reason Is Mandatory",
+          heading: "When Selisih is not zero, a note is required",
           blocks: [
             {
               type: "callout",
               tone: "warning",
-              title: "Alasan selisih / catatan tutup shift is mandatory when Selisih ≠ 0",
-              body: "If Kas diharapkan doesn't match Uang tunai terhitung (Rp), the difference can come from wrong change, an unrecorded payment, money taken for outlet needs, or a counting error. Write a specific Alasan selisih / catatan tutup shift. The owner reads the reason together with the Selisih figure.",
+              title: "Alasan selisih / catatan tutup shift is required when Selisih ≠ 0",
+              body: "When expected cash does not match your physical count, it is usually due to a counting mistake, incorrect change, an unrecorded payment, or petty cash taken for urgent outlet needs. Write a clear note in \"Alasan selisih / catatan tutup shift\" so the Owner and Manager can review it easily.",
               items: [
-                "Recount once before you write the reason. A counting error is a common cause.",
-                "Check Tagihan terbuka and this shift's cash takings for unrecorded payments.",
-                "Write a specific reason, never just “selisih kas”.",
+                "Recount the drawer once before writing your note.",
+                "Check \"Tagihan terbuka\" and recent cash payments for any missed entry.",
+                "Write a specific note (for example, \"Bought ice Rp15,000, receipt in drawer\"), not just \"cash difference\".",
               ],
             },
             {
               type: "table",
-              caption: "Reading the shift close",
-              headers: ["Figure", "Source", "How to read it"],
+              caption: "What each shift-close figure means",
+              headers: ["Screen label", "Where it comes from", "How to read it"],
               rows: [
                 [
                   "Modal kas awal",
-                  "Recorded at Buka Shift Kasir",
-                  "The shift cash starting point",
+                  "Opening cash entered at Buka Shift Kasir",
+                  "Starting drawer balance before any sales",
                 ],
                 [
                   "Penerimaan tunai shift ini",
-                  "Total cash taken during this shift",
-                  "Added to the starting float",
+                  "Total cash payments collected during the shift",
+                  "Cash sales added to the drawer",
                 ],
                 [
                   "Kas diharapkan",
                   "Modal kas awal + Penerimaan tunai shift ini",
-                  "The amount that should be in the drawer",
+                  "Total cash that should be in the drawer",
                 ],
                 [
                   "Uang tunai terhitung (Rp)",
-                  "Your physical count at shift's end",
-                  "The amount actually in the drawer",
+                  "Your physical drawer count at shift end",
+                  "Actual cash physically on hand",
                 ],
                 [
                   "Selisih",
-                  "Kas diharapkan versus Uang tunai terhitung (Rp)",
-                  "Zero = clean. Non-zero = Alasan selisih / catatan tutup shift mandatory",
+                  "Comparison of Kas diharapkan vs Uang tunai terhitung (Rp)",
+                  "Zero means balanced; non-zero requires a clear reason note",
                 ],
               ],
             },
@@ -2436,43 +2426,43 @@ export const CASHIER_KITCHEN_PAGES: Record<
               visualId: "pos-anatomy-rekap",
               title: "Parts of Rekap Shift and Ringkasan Harian",
               caption:
-                "After Tutup Shift Kasir, check Rekap Shift / Ringkasan Harian: sales, cash takings, handed-over open bills, and the explained difference.",
+                "After closing the shift, review Rekap Shift and Ringkasan Harian to verify sales, cash collected, open bills handed over, and any variance notes.",
             },
             {
               type: "paragraph",
-              text: "After you press Tutup Shift Kasir, check Rekap Shift and Ringkasan Harian. The two views show sales, cash takings, open bills you've handed over, and any explained difference. Hand over the figures from the recap as the basis for handover, not your memory.",
+              text: "Once you press \"Tutup Shift Kasir\", open \"Rekap Shift\" and \"Ringkasan Harian\". Use the figures shown on screen as your handover summary for the next Cashier, Manager, or Owner.",
             },
             {
               type: "checklist",
               title: "Close-shift handover checklist",
               items: [
                 {
-                  label: "Tagihan terbuka settled or handed over in writing",
-                  detail: "State {pelanggan} · {meja/Takeaway} and Sisa: Rp… for every bill changing hands.",
+                  label: "Open bills are settled or clearly handed over",
+                  detail: "List \"{pelanggan} · {meja/Takeaway}\" and \"Sisa: Rp…\" for every bill passed to the next shift.",
                 },
                 {
-                  label: "Uang tunai terhitung (Rp) is a physical count",
-                  detail: "Not Kas diharapkan copied in to look matching.",
+                  label: "Uang tunai terhitung (Rp) is the real physical count",
+                  detail: "Enter what you actually counted, never copy \"Kas diharapkan\".",
                 },
                 {
-                  label: "Selisih ≠ 0 carries Alasan selisih / catatan tutup shift",
-                  detail: "The reason is mandatory and must be specific. Without a clear reason, the next shift can't trace the difference at handover.",
+                  label: "Clear note written if Selisih ≠ 0",
+                  detail: "Fill in \"Alasan selisih / catatan tutup shift\" with specific details for the Owner or Manager.",
                 },
                 {
-                  label: "Rekap Shift / Ringkasan Harian checked",
-                  detail: "Match sales and this shift's cash takings against your notes.",
+                  label: "Rekap Shift and Ringkasan Harian reviewed",
+                  detail: "Confirm total sales and cash collected look right.",
                 },
                 {
-                  label: "Drawer and notes handed to the next person",
-                  detail: "The next shift opens with Modal kas awal from a clear handover.",
+                  label: "Drawer handed over with a clear opening float",
+                  detail: "The next Cashier can open their shift with an accurate \"Modal kas awal\".",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Don't copy Kas diharapkan to hide a difference",
-              body: "A specific reason gives the owner a basis to follow up, for example wrong change, a recount result, or a pending payment. Don't copy Kas diharapkan into Uang tunai terhitung (Rp) to make the figures match. A copied zero hides the difference and leaves the next handover hard to trace.",
+              title: "Never copy Kas diharapkan to hide a difference",
+              body: "Recording the honest count with a clear note helps the Owner and Manager resolve issues quickly. Copying the expected number hides the difference and makes the next shift's drawer harder to reconcile.",
             },
           ],
         },
@@ -2484,53 +2474,53 @@ export const CASHIER_KITCHEN_PAGES: Record<
       locale: "en",
       title: "Daily Operations Troubleshooting",
       summary:
-        "Quick fixes for locked cash, paused orders, notifications, and sign-in.",
+        "Quick fixes for locked cash payments, paused orders, silent notifications, and sign-in issues.",
       readingTimeMinutes: 8,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "troubleshooting-decision-tree",
       sections: [
         {
           id: "decision-tree",
-          heading: "Check the problem from its symptom",
+          heading: "Identify the issue from what you see",
           blocks: [
             {
               type: "paragraph",
-              text: "Daily cashier and kitchen issues usually trace to five causes: an unopened shift, paused outlet ordering, disabled notifications, a locked sign-in session, or a stale screen. Start from the symptom you see.",
+              text: "Most daily cashier and kitchen hiccups come from five common causes: an unopened shift, Orders temporarily paused on the outlet, muted notifications, an expired or locked sign-in, or a screen that needs a refresh. Start with the symptom in front of you.",
             },
             {
               type: "visual",
               visualId: "troubleshooting-decision-tree",
-              title: "Daily troubleshooting decision tree",
+              title: "Quick troubleshooting guide",
               caption:
-                "Locked cash payment, stopped orders, silent notifications, a locked sign-in, and a screen that hasn't updated. Each symptom leads to a different check and fix.",
+                "Locked cash payment, stopped online orders, silent notifications, sign-in trouble, and a screen that hasn't refreshed. Each symptom has a quick fix.",
             },
             {
               type: "cards",
               columns: 3,
               items: [
                 {
-                  title: "Cash locked",
-                  description: "The Shift Belum Dibuka banner: cash payment cannot be taken before the cashier shift is opened.",
+                  title: "Cash payment locked",
+                  description: "The \"Shift Belum Dibuka\" banner is showing: open the cashier shift before accepting cash.",
                 },
                 {
-                  title: "Orders stopped",
-                  description: "The outlet ORDERING_PAUSED toggle stops online orders even while the catalog looks busy.",
+                  title: "Online orders stopped",
+                  description: "The outlet may have Orders temporarily paused turned on, preventing customers from placing new orders.",
                 },
                 {
-                  title: "Silent notifications",
-                  description: "Android without permission/FCM on, or the Windows desktop app already closed.",
+                  title: "Notifications silent",
+                  description: "Notification permission or device volume is off, or the Windows Desktop app is closed.",
                 },
                 {
-                  title: "Biometric sign-in locked",
-                  description: "An expired session or Strong Biometric Lock waiting to open; restart from tampiloka://auth/start.",
+                  title: "Unable to sign in",
+                  description: "Your session expired or fingerprint/face unlock failed; sign in again from the Masuk button.",
                 },
                 {
-                  title: "Screen hasn't changed",
-                  description: "The snapshot hasn't updated: click \"Muat Ulang\" or check the connection before you press anything.",
+                  title: "New orders not showing",
+                  description: "The screen needs a refresh or internet dropped; check your connection and tap Muat Ulang.",
                 },
                 {
-                  title: "Still stuck?",
-                  description: "Write down the symptom, time, outlet, and steps you've already tried. Hand those notes to the owner or manager.",
+                  title: "Still need help?",
+                  description: "Note the symptom, time, outlet name, and steps you already tried, then let the Owner or Manager know.",
                 },
               ],
             },
@@ -2538,36 +2528,36 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "five-daily-incidents",
-          heading: "Five daily problems and their fixes",
+          heading: "Five common issues and quick fixes",
           blocks: [
             {
               type: "steps",
-              title: "Ordered diagnosis for the top five incidents",
+              title: "Step-by-step fixes for the top five daily issues",
               steps: [
                 {
-                  title: "Cash payment locked",
+                  title: "Cash payment button is locked",
                   description:
-                    "Symptom: the \"Shift Belum Dibuka\" banner shows. Fix: count the drawer, enter Modal kas awal, and click \"Buka Shift Kasir\" (owner, admin, manager, cashier roles). Then confirm the badge changes to Shift: Terbuka. Don't take cash until the badge changes.",
+                    "Symptom: the \"Shift Belum Dibuka\" banner appears. Fix: count the drawer, enter \"Modal kas awal\", and click \"Buka Shift Kasir\" (Owner, Admin, Manager, or Cashier). Wait for the badge to switch to \"Shift: Terbuka\" before taking cash.",
                 },
                 {
-                  title: "Orders stopped arriving",
+                  title: "Online orders stopped or order buttons cannot be pressed",
                   description:
-                    "Symptom: the catalog is busy, but the Pesanan ({n}) tab isn't growing. Check the outlet ordering toggle. ORDERING_PAUSED means the owner or manager paused online ordering for the outlet. Ask the owner or manager to check the outlet controls and turn ordering back on if the outlet wants orders. Don't look for another cause before you've checked the toggle.",
+                    "Symptom: the outlet is busy but \"Pesanan ({n})\" is not growing, or customers say they cannot place orders. Fix: check whether the outlet currently has Orders temporarily paused enabled. Ask the Owner or Manager to check the outlet ordering switch and turn it back on when ready.",
                 },
                 {
-                  title: "Notifications silent",
+                  title: "Order notifications are not ringing",
                   description:
-                    "Tell the devices apart. Android: check that notification permission is granted and \"Aktifkan notifikasi pesanan\" is on in the \"Perangkat dan pembaruan\" panel for this outlet. FCM push runs per device and per outlet. Windows: \"Aktifkan notifikasi saat aplikasi terbuka\" polls the active outlet queue every 15 seconds only while the app is open. If the app is closed, desktop makes no sound. Reopen the app, or rely on an Android device with FCM turned on.",
+                    "Check based on your device. On Android: make sure app notification permission is allowed, phone volume is not muted, and \"Aktifkan notifikasi pesanan\" is turned on in \"Perangkat dan pembaruan\" for this outlet. On Windows Desktop: make sure computer volume is up, \"Aktifkan notifikasi saat aplikasi terbuka\" is turned on, and the POS app stays open.",
                 },
                 {
-                  title: "Biometric locked or sign-in expired",
+                  title: "Cannot sign in or fingerprint/face unlock fails",
                   description:
-                    "Symptom: \"Buka dengan biometrik\" refuses, or the Android session has expired. \"Kunci sesi\" doesn't refresh an expired session. Restart sign-in from tampiloka://auth/start, finish sign-in in the system browser, then return via tampiloka://auth/callback. If a device is lost or changing hands, use \"Akhiri sesi di perangkat ini\".",
+                    "Symptom: the app asks you to sign in again or biometric unlock does not work. Fix: tap the \"Masuk\" button and sign in again with your email and password or Google account. If a phone is changing hands or lost, tap \"Akhiri sesi di perangkat ini\".",
                 },
                 {
-                  title: "Screen hasn't changed",
+                  title: "New orders are not appearing or the screen looks stuck",
                   description:
-                    "Cards don't change in the middle of a rush. Click \"Muat Ulang\" on the Dapur or Pesanan tab. The snapshot updates every 15 seconds while the tab is visible. A tab you're not viewing doesn't update in the background. If \"Muat Ulang\" doesn't change the screen, check the device network connection and reload again before you press \"Siapkan\", \"Terima pesanan\", or any payment button.",
+                    "Symptom: order cards on the Dapur or Pesanan tab are not updating during a rush. Fix: check your Wi-Fi or mobile data connection, then click \"Muat Ulang\". Wait for the updated list before pressing \"Siapkan\", \"Terima pesanan\", or any payment button.",
                 },
               ],
             },
@@ -2575,82 +2565,82 @@ export const CASHIER_KITCHEN_PAGES: Record<
         },
         {
           id: "look-alike-symptoms",
-          heading: "Telling Look-Alike Symptoms Apart",
+          heading: "Telling similar symptoms apart",
           blocks: [
             {
               type: "comparison",
-              leftTitle: "If you see this symptom…",
-              rightTitle: "Not this problem: check this",
+              leftTitle: "If you see this…",
+              rightTitle: "Do not confuse it with this",
               rows: [
                 {
-                  topic: "Cash cannot be taken",
-                  left: "The Shift Belum Dibuka banner shows and the badge is not Shift: Terbuka",
-                  right: "The Dapur screen hasn't changed? Click \"Muat Ulang\". The cause and fix differ from locked cash",
+                  topic: "Cannot accept cash",
+                  left: "The \"Shift Belum Dibuka\" banner is showing and the badge is not \"Shift: Terbuka\"",
+                  right: "Dapur screen looks outdated? That just needs \"Muat Ulang\"",
                 },
                 {
-                  topic: "Online orders are quiet",
-                  left: "Pesanan ({n}) is not growing and the outlet is ORDERING_PAUSED",
-                  right: "The Dapur tab hasn't updated? Click \"Muat Ulang\" first",
+                  topic: "Online orders went quiet",
+                  left: "\"Pesanan ({n})\" stopped growing because Orders temporarily paused is active",
+                  right: "Screen just needs refreshing? Check internet and click \"Muat Ulang\" first",
                 },
                 {
-                  topic: "No order sound",
-                  left: "Android lacks permission/FCM, or the Windows desktop app is closed",
-                  right: "Orders actually arrived but are unseen? Reload the Pesanan tab",
+                  topic: "No alert sound for orders",
+                  left: "Notifications are off, device is muted, or the Windows app was closed",
+                  right: "Orders arrived silently? Open the Pesanan tab and press \"Muat Ulang\"",
                 },
                 {
-                  topic: "Cannot sign back in",
-                  left: "Biometrics refuse or the session expired. Start from tampiloka://auth/start",
-                  right: "Don't open a shift without signing in. Finish sign-in first",
+                  topic: "Locked out of the POS",
+                  left: "Session expired or biometric failed; sign in again from the \"Masuk\" button",
+                  right: "Finish signing in first before trying to open a shift",
                 },
               ],
             },
             {
               type: "callout",
               tone: "warning",
-              title: "Don't press buttons before you check the symptom",
-              body: "ORDERING_PAUSED, a screen that hasn't updated, and silent notifications can look the same from the cashier desk: no new orders on screen. Pressing \"Terima pesanan\" on an old card, taking cash with no open shift, or checking the network before the ordering toggle can add another problem. Follow the checks for the symptom you can see.",
+              title: "Check the symptom before tapping buttons repeatedly",
+              body: "Orders temporarily paused, a screen that hasn't refreshed, and muted notifications can all feel the same—no new orders ringing at the counter. Tapping old cards repeatedly can cause mistakes. Run through the quick checks above one by one.",
             },
           ],
         },
         {
           id: "escalation-checklist",
-          heading: "Checklist before you escalate",
+          heading: "Checklist before reporting to the Owner or Manager",
           blocks: [
             {
               type: "checklist",
-              title: "Five daily problems: check before the next rush",
+              title: "Quick check before the next rush",
               items: [
                 {
-                  label: "Shift: Terbuka shows in the header",
-                  detail: "Locked cash always means the shift was never opened with Modal kas awal.",
+                  label: "Shift: Terbuka is visible at the top",
+                  detail: "If cash is locked, make sure the shift was opened with \"Modal kas awal\".",
                 },
                 {
-                  label: "Outlet toggle is not ORDERING_PAUSED when online orders are wanted",
-                  detail: "Ask the owner/manager to check outlet controls when Pesanan ({n}) stops growing.",
+                  label: "Orders temporarily paused is not left on",
+                  detail: "Ask the Owner or Manager to check the outlet ordering setting if online orders stopped.",
                 },
                 {
-                  label: "The monitoring device sounded at the last test",
-                  detail: "Android: Aktifkan notifikasi pesanan per device per outlet via FCM. Windows: app stays open, polling every 15 seconds.",
+                  label: "Notification settings and volume are checked",
+                  detail: "Android: notification permission & \"Aktifkan notifikasi pesanan\" are on. Windows: app stays open and volume is up.",
                 },
                 {
-                  label: "Android sign-in can be resumed",
-                  detail: "Biometrics work; if expired, start from tampiloka://auth/start and return via tampiloka://auth/callback.",
+                  label: "Account sign-in works normally",
+                  detail: "If signed out or unlock fails, sign in again via the \"Masuk\" button with email or Google.",
                 },
                 {
-                  label: "\"Muat Ulang\" has been clicked on the Dapur and Pesanan tabs",
-                  detail: "The snapshot updates every 15 seconds while the tab is visible. Check the connection if reloading doesn't help.",
+                  label: "Internet is connected and Muat Ulang was clicked",
+                  detail: "Try \"Muat Ulang\" on both the Dapur and Pesanan tabs before reporting a frozen screen.",
                 },
                 {
-                  label: "Escalation note ready to hand over",
-                  detail: "Write the symptom, time, outlet, and steps you've already tried. Don't write a guessed cause.",
+                  label: "Clear notes ready to share",
+                  detail: "Write down the symptom, time, outlet name, and what you already tried.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "One symptom, one first cause to check",
-              body: "Cash locked: check the shift. Orders stopped: check ORDERING_PAUSED. Sound gone: check Android permission or FCM and whether the desktop app is closed. Sign-in refused: start from tampiloka://auth/start. Cards unchanged: click Muat Ulang and check the connection. Work through those checks in order before the rush starts.",
+              title: "Quick summary: one symptom, one first check",
+              body: "Cash locked: open the shift. Orders stopped: check if Orders temporarily paused is on. No sound: check notification permission, volume, and keep the Windows app open. Sign-in failed: retry from the Masuk button. Screen not updating: check internet and tap Muat Ulang.",
             },
           ],
         },

@@ -22,94 +22,99 @@ import {
 
 export function SystemArchitecture({ locale }: { locale: DocsLocale }) {
   const t = (id: string, en: string) => pick(locale, { id, en });
-  const clientDomain = "<client>.clients.tampiloka.site";
   return (
     <div>
       <SvgDiagram
-        viewBox="0 0 1000 500"
+        viewBox="0 0 1000 440"
         label={t(
-          "Diagram arsitektur Tampiloka: pelanggan memindai QR ke client landing, terhubung lewat CafeBackend privat ke Turso dan R2 per outlet, dilayani Portal universal dan Identity.",
-          "Tampiloka architecture diagram: customers scan a QR to the client landing page, connected via private CafeBackend to per-outlet Turso and R2, served by the universal Portal and Identity.",
+          "Peta alur penggunaan Tampiloka: pelanggan memindai QR untuk melihat menu dan memesan, tim outlet bekerja lewat Web, Android, atau Windows di Portal & Kasir Tampiloka, dan data setiap cabang tersimpan terpisah.",
+          "Tampiloka usage flow map: customers scan a QR to browse the menu and order, the outlet team works via Web, Android, or Windows in the Tampiloka Portal & POS, and each branch's data is stored separately.",
         )}
       >
         <MarkerDefs idPrefix="arch" />
-        {/* Zones */}
-        <rect x={16} y={16} width={968} height={250} rx={18} fill="#f0fdf4" stroke="#bbf7d0" strokeWidth={1.6} />
-        <rect x={16} y={280} width={968} height={204} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.6} />
-        <SvgLabel x={36} y={40} text={t("JALUR PELANGGAN & DATA OUTLET", "CUSTOMER PATH & OUTLET DATA")} size={11} weight={800} anchor="start" fill="#15803d" letterSpacing={1.4} />
-        <SvgLabel x={36} y={304} text={t("PORTAL UNIVERSAL & IDENTITY BERSAMA", "UNIVERSAL PORTAL & SHARED IDENTITY")} size={11} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.4} />
 
-        {/* Customer path */}
+        {/* Left column: Users */}
+        <rect x={16} y={16} width={276} height={408} rx={18} fill="#f8fafc" stroke="#e2e8f0" strokeWidth={1.6} />
+        <SvgLabel x={36} y={42} text={t("SIAPA YANG MEMAKAI", "WHO USES TAMPILOKA")} size={11} weight={800} anchor="start" fill="#475569" letterSpacing={1.3} />
+
         <SvgNode
-          x={32} y={64} w={164} h={92}
-          title={t("Pelanggan", "Customer")}
-          lines={[t("Pindai QR di meja", "Scans the table QR"), t("tanpa aplikasi", "no app needed")]}
-          fill="#ffffff" stroke="#22c55e" titleSize={16}
-        />
-        <SvgNode
-          x={244} y={64} w={236} h={92}
-          title={t("Client Landing", "Client Landing")}
-          lines={[clientDomain, t("Katalog & menu outlet ini", "This outlet's catalog & menu")]}
-          fill="#ffffff" stroke="#3b82f6" titleSize={15} lineSize={11} monoLines
-        />
-        <SvgNode
-          x={526} y={64} w={194} h={92}
-          title="CafeBackend"
-          lines={[t("Private Service Binding", "Private Service Binding"), t("bukan layanan publik", "not a public service")]}
-          fill="#fffbeb" stroke="#f59e0b" titleSize={16} dashed
+          x={32} y={66} w={244} h={134}
+          title={t("Pelanggan", "Customers")}
+          lines={[
+            t("Pindai QR di meja", "Scan the table QR"),
+            t("Lihat menu & langsung pesan", "Browse menu & order directly"),
+            t("Tanpa perlu pasang aplikasi", "No app install required"),
+          ]}
+          fill="#f0fdf4" stroke="#22c55e" titleSize={16} lineSize={12}
         />
 
-        {/* Per-outlet data cell */}
-        <rect x={784} y={50} width={184} height={190} rx={14} fill="#ffffff" fillOpacity={0.65} stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="6 5" />
         <SvgNode
-          x={798} y={64} w={156} h={62}
-          title="Turso DB" lines={[t("per outlet", "per outlet")]}
-          fill="#f0fdf4" stroke="#22c55e" titleSize={15} lineSize={11}
+          x={32} y={248} w={244} h={148}
+          title={t("Tim Outlet", "Outlet Team")}
+          lines={[
+            t("Web · Android · Windows", "Web · Android · Windows"),
+            t("Kasir, dapur, manajer & pemilik", "Cashier, kitchen, manager & owner"),
+            t("Kelola pesanan, menu & shift", "Manage orders, menu & shifts"),
+          ]}
+          fill="#eff6ff" stroke="#3b82f6" titleSize={16} lineSize={12}
         />
-        <SvgNode
-          x={798} y={142} w={156} h={62}
-          title="Private R2" lines={[t("foto per outlet", "per-outlet photos")]}
-          fill="#f0fdf4" stroke="#22c55e" titleSize={15} lineSize={11}
-        />
-        <SvgLabel x={876} y={228} text={t("1 sel data / outlet", "1 data cell / outlet")} size={11} weight={700} fill="#15803d" />
 
-        {/* Arrows: customer path */}
-        <SvgArrow idPrefix="arch" d="M 196 110 L 238 110" color="green" />
-        <SvgLabel x={217} y={98} text="QR" size={11} weight={800} fill="#15803d" mono />
-        <SvgArrow idPrefix="arch" d="M 480 110 L 520 110" color="blue" />
-        <SvgArrow idPrefix="arch" d="M 720 95 L 792 95" color="slate" />
-        <SvgArrow idPrefix="arch" d="M 720 132 Q 752 132 760 154 Q 768 173 792 173" color="slate" />
-        <SvgLabel x={754} y={84} text={t("data", "data")} size={10.5} weight={700} anchor="middle" fill="#475569" />
+        {/* Center column: Portal & Cashier */}
+        <rect x={346} y={16} width={300} height={408} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.6} />
+        <SvgLabel x={366} y={42} text={t("PUSAT KENDALI OUTLET", "OUTLET CONTROL HUB")} size={11} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.3} />
 
-        {/* Universal portal + identity */}
         <SvgNode
-          x={136} y={332} w={356} h={108}
-          title={t("Universal Portal", "Universal Portal")}
-          lines={["app.tampiloka.site", t("Android APK · Windows Tauri", "Android APK · Windows Tauri")]}
-          fill="#ffffff" stroke="#3b82f6" titleSize={17} lineSize={12} monoLines
+          x={366} y={120} w={260} h={196}
+          title={t("Portal & Kasir Tampiloka", "Tampiloka Portal & POS")}
+          lines={[
+            t("Satu akun untuk semua cabang", "One account for every branch"),
+            t("Masuk aman & pindah cabang cepat", "Secure sign-in & fast branch switching"),
+            t("Pesanan masuk langsung ke kasir", "Orders flow straight to cashier"),
+            "app.tampiloka.site",
+          ]}
+          fill="#ffffff" stroke="#3b82f6" titleSize={16.5} lineSize={12}
+        />
+
+        {/* Right column: Per-branch isolated data */}
+        <rect x={700} y={16} width={284} height={408} rx={18} fill="#f0fdf4" stroke="#86efac" strokeWidth={1.6} strokeDasharray="7 5" />
+        <SvgLabel x={720} y={42} text={t("DATA TIAP CABANG TERPISAH", "SEPARATE DATA PER BRANCH")} size={11} weight={800} anchor="start" fill="#15803d" letterSpacing={1.2} />
+
+        <SvgNode
+          x={720} y={68} w={244} h={84}
+          title={t("Menu & Harga", "Menu & Pricing")}
+          lines={[t("Daftar menu khusus cabang ini", "This branch's own menu & prices")]}
+          fill="#ffffff" stroke="#22c55e" titleSize={15} lineSize={11.5}
         />
         <SvgNode
-          x={600} y={332} w={304} h={108}
-          title="Identity"
-          lines={["auth.tampiloka.site", t("PKCE · sesi staf", "PKCE · staff sessions")]}
-          fill="#ffffff" stroke="#22c55e" titleSize={17} lineSize={12} monoLines
+          x={720} y={176} w={244} h={84}
+          title={t("Pesanan & Laporan", "Orders & Reports")}
+          lines={[t("Riwayat transaksi & rekap shift", "Sales history & shift summaries")]}
+          fill="#ffffff" stroke="#22c55e" titleSize={15} lineSize={11.5}
         />
-        <SvgArrow idPrefix="arch" d="M 492 366 L 592 366" color="green" />
-        <SvgLabel x={542} y={356} text="PKCE" size={11} weight={800} mono fill="#15803d" />
-        <SvgArrow idPrefix="arch" d="M 592 406 L 500 406" color="blue" />
-        <SvgLabel x={542} y={424} text={t("sesi", "session")} size={11} weight={700} fill="#2563eb" />
-        {/* Portal -> CafeBackend (up from Portal, clear of zone title, then horizontally into CafeBackend) */}
-        <SvgArrow idPrefix="arch" d="M 372 332 L 372 202 Q 372 192 382 192 L 613 192 Q 623 192 623 182 L 623 160" color="blue" />
-        <SvgLabel x={384} y={252} text={t("API per outlet", "Per-outlet API")} size={11} weight={700} fill="#2563eb" anchor="start" />
-        {/* Identity -> Per-outlet data cell (straight up along right side, zero crossings) */}
-        <SvgArrow idPrefix="arch" d="M 876 332 L 876 246" color="green" opacity={0.85} />
-        <SvgLabel x={864} y={306} text={t("provisioning", "provisioning")} size={10.5} weight={700} fill="#15803d" anchor="end" />
+        <SvgNode
+          x={720} y={284} w={244} h={84}
+          title={t("Foto Produk", "Product Photos")}
+          lines={[t("Galeri foto menu tiap cabang", "Menu photo gallery per branch")]}
+          fill="#ffffff" stroke="#22c55e" titleSize={15} lineSize={11.5}
+        />
+        <SvgLabel x={842} y={400} text={t("1 ruang data aman / cabang", "1 dedicated data space / branch")} size={11.5} weight={700} fill="#15803d" />
+
+        {/* Arrows */}
+        <SvgArrow idPrefix="arch" d="M 276 133 Q 318 133 324 170 Q 330 192 360 192" color="green" width={2.4} />
+        <SvgLabel x={318} y={122} text={t("Menu & pesan", "Menu & order")} size={10.5} weight={700} fill="#15803d" />
+
+        <SvgArrow idPrefix="arch" d="M 276 322 Q 318 322 324 282 Q 330 258 360 258" color="blue" width={2.4} />
+        <SvgLabel x={318} y={342} text={t("Kelola", "Manage")} size={10.5} weight={700} fill="#2563eb" />
+
+        <SvgArrow idPrefix="arch" d="M 626 218 L 712 218" color="green" width={2.6} />
+        <SvgArrow idPrefix="arch" d="M 626 184 Q 670 184 676 138 Q 682 110 712 110" color="green" width={2} opacity={0.85} />
+        <SvgArrow idPrefix="arch" d="M 626 252 Q 670 252 676 298 Q 682 326 712 326" color="green" width={2} opacity={0.85} />
+        <SvgLabel x={672} y={206} text={t("Tersimpan", "Saved")} size={10.5} weight={700} fill="#15803d" />
       </SvgDiagram>
       <div className="mt-3 flex flex-wrap gap-1.5">
-        <LegendChip swatch="#bfdbfe" label={t("Publik (browser pelanggan)", "Public (customer browser)")} />
-        <LegendChip swatch="#f59e0b" dashed label={t("Privat (hanya lewat Binding)", "Private (Binding only)")} />
-        <LegendChip swatch="#22c55e" label={t("Data terisolasi per outlet", "Per-outlet isolated data")} />
-        <LegendChip swatch="#3b82f6" label={t("Dibagikan semua outlet", "Shared by every outlet")} />
+        <LegendChip swatch="#22c55e" label={t("Jalur pelanggan (tanpa pasang aplikasi)", "Customer path (no app install)")} />
+        <LegendChip swatch="#3b82f6" label={t("Portal & aplikasi kasir untuk tim", "Portal & cashier apps for the team")} />
+        <LegendChip swatch="#86efac" dashed label={t("Data tersimpan terpisah per cabang", "Data stored separately per branch")} />
       </div>
     </div>
   );
@@ -124,61 +129,88 @@ export function MultiTenantIsolation({ locale }: { locale: DocsLocale }) {
       <SvgDiagram
         viewBox="0 0 960 470"
         label={t(
-          "Perbandingan shared control plane satu Identity dan satu Portal dengan sel tenant terisolasi per outlet, dipisahkan firewall merah dari demo publik.",
-          "Comparing one shared Identity and Portal control plane with strictly isolated per-outlet tenant cells, separated by a red firewall from the public demo.",
+          "Ilustrasi pemisahan data cabang: satu akun pemilik dapat berpindah antar cabang dari Portal, sementara menu, pesanan, laporan, dan foto Cabang A terpisah penuh dari Cabang B dan halaman demo.",
+          "Branch data separation illustration: one owner account can switch between branches from the Portal, while Branch A's menu, orders, reports, and photos stay completely separate from Branch B and the public demo.",
         )}
       >
         <MarkerDefs idPrefix="mt" />
-        {/* Shared control plane */}
-        <rect x={16} y={36} width={360} height={336} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.8} />
-        <SvgLabel x={36} y={64} text={t("SHARED CONTROL PLANE", "SHARED CONTROL PLANE")} size={12} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.2} />
-        <SvgLabel x={36} y={82} text={t("1× untuk semua outlet", "1× for every outlet")} size={11} weight={600} anchor="start" fill="#2563eb" />
-        <SvgNode x={48} y={100} w={296} h={92} title="Identity · 1×" lines={["auth.tampiloka.site", t("akun & sesi staf", "staff accounts & sessions")]} fill="#ffffff" stroke="#22c55e" lineSize={11} monoLines />
-        <SvgNode x={48} y={216} w={296} h={92} title="Portal · 1×" lines={["app.tampiloka.site", t("POS kasir, dapur, laporan", "cashier POS, kitchen, reports")]} fill="#ffffff" stroke="#3b82f6" lineSize={11} monoLines />
-        <SvgLabel x={196} y={340} text={t("tanpa data penjualan outlet", "holds no outlet sales data")} size={11} weight={600} fill="#2563eb" />
-        <SvgLabel x={196} y={358} text={t("di dalamnya", "inside it")} size={11} weight={600} fill="#2563eb" />
+        {/* Owner & team single account */}
+        <rect x={16} y={36} width={320} height={336} rx={18} fill="#eff6ff" stroke="#bfdbfe" strokeWidth={1.8} />
+        <SvgLabel x={36} y={64} text={t("SATU AKUN UNTUK SEMUA CABANG", "ONE ACCOUNT FOR EVERY BRANCH")} size={11.5} weight={800} anchor="start" fill="#1d4ed8" letterSpacing={1.1} />
+        <SvgLabel x={36} y={82} text={t("Pemilik & tim cukup masuk sekali", "Owners & staff only sign in once")} size={11} weight={600} anchor="start" fill="#2563eb" />
+        <SvgNode
+          x={40} y={102} w={272} h={92}
+          title={t("Akun Tampiloka", "Tampiloka Account")}
+          lines={[t("Masuk aman dengan email", "Secure sign-in with email"), t("Hak akses diatur sesuai peran", "Access tailored to each role")]}
+          fill="#ffffff" stroke="#22c55e" lineSize={11.5}
+        />
+        <SvgNode
+          x={40} y={216} w={272} h={92}
+          title={t("Portal Kasir & Dapur", "Cashier & Kitchen Portal")}
+          lines={["app.tampiloka.site", t("Pindah cabang kapan saja", "Switch branches anytime")]}
+          fill="#ffffff" stroke="#3b82f6" lineSize={11.5}
+        />
+        <SvgLabel x={176} y={340} text={t("Cukup satu pintu masuk", "One convenient entry point")} size={11} weight={600} fill="#2563eb" />
+        <SvgLabel x={176} y={358} text={t("untuk pantau semua cabang", "to monitor every branch")} size={11} weight={600} fill="#2563eb" />
 
-        {/* Tenant cells */}
+        {/* Separate branch spaces */}
         {[
-          { y: 36, name: t("Outlet A", "Outlet A"), db: "Turso A", r2: "R2 A", note: t("kredensial & bucket sendiri", "own credentials & bucket") },
-          { y: 216, name: t("Outlet B", "Outlet B"), db: "Turso B", r2: "R2 B", note: t("kredensial & bucket sendiri", "own credentials & bucket") },
-        ].map((cell, i) => (
-          <g key={cell.name}>
-            <rect x={424} y={cell.y} width={268} height={156} rx={16} fill={i === 0 ? "#f0fdf4" : "#ffffff"} stroke="#22c55e" strokeWidth={1.8} />
-            <SvgLabel x={444} y={cell.y + 26} text={cell.name} size={14} weight={800} anchor="start" fill="#15803d" />
-            <SvgNode x={444} y={cell.y + 38} w={228} h={42} title={cell.db} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
-            <SvgNode x={444} y={cell.y + 88} w={228} h={42} title={cell.r2} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={13} />
-            <SvgLabel x={558} y={cell.y + 147} text={cell.note} size={10.5} weight={600} fill="#475569" />
+          {
+            y: 36,
+            name: t("Cabang A", "Branch A"),
+            first: t("Menu, Pesanan & Laporan A", "Branch A Menu, Orders & Reports"),
+            second: t("Foto Produk Cabang A", "Branch A Product Photos"),
+            note: t("Ruang data khusus Cabang A", "Dedicated space for Branch A"),
+          },
+          {
+            y: 216,
+            name: t("Cabang B", "Branch B"),
+            first: t("Menu, Pesanan & Laporan B", "Branch B Menu, Orders & Reports"),
+            second: t("Foto Produk Cabang B", "Branch B Product Photos"),
+            note: t("Ruang data khusus Cabang B", "Dedicated space for Branch B"),
+          },
+        ].map((branch, i) => (
+          <g key={branch.name}>
+            <rect x={392} y={branch.y} width={300} height={156} rx={16} fill={i === 0 ? "#f0fdf4" : "#ffffff"} stroke="#22c55e" strokeWidth={1.8} />
+            <SvgLabel x={412} y={branch.y + 26} text={branch.name} size={14} weight={800} anchor="start" fill="#15803d" />
+            <SvgNode x={412} y={branch.y + 38} w={260} h={42} title={branch.first} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={12.5} />
+            <SvgNode x={412} y={branch.y + 88} w={260} h={42} title={branch.second} lines={[]} fill="#ffffff" stroke="#94a3b8" titleSize={12.5} />
+            <SvgLabel x={542} y={branch.y + 147} text={branch.note} size={10.5} weight={600} fill="#475569" />
           </g>
         ))}
 
-        {/* Public demo behind firewall */}
-        <rect x={736} y={36} width={208} height={336} rx={18} fill="#fef2f2" stroke="#ef4444" strokeWidth={2} strokeDasharray="8 6" />
-        <SvgLabel x={840} y={68} text={t("DEMO PUBLIK", "PUBLIC DEMO")} size={13} weight={800} fill="#b91c1c" letterSpacing={1} />
-        <SvgLabel x={840} y={92} text="cafe.tampiloka.site" size={11} weight={700} mono fill="#dc2626" />
-        <circle cx={840} cy={142} r={26} fill="#fee2e2" stroke="#ef4444" strokeWidth={2} />
-        <path d="M 828 142 L 852 142 M 840 128 L 840 156" stroke="#dc2626" strokeWidth={5} strokeLinecap="round" />
-        <SvgLabel x={840} y={196} text={t("data contoh", "sample data")} size={12} weight={700} fill="#991b1b" />
-        <SvgLabel x={840} y={216} text={t("terpisah total", "fully separate")} size={12} weight={700} fill="#991b1b" />
-        <SvgLabel x={840} y={252} text={t("tidak menyentuh", "never touches")} size={11} weight={600} fill="#7f1d1d" />
-        <SvgLabel x={840} y={269} text={t("data produksi outlet", "production outlet data")} size={11} weight={600} fill="#7f1d1d" />
-        <SvgLabel x={840} y={312} text={t("firewall", "firewall")} size={11} weight={800} mono fill="#be123c" />
-        <SvgLabel x={840} y={332} text={t("tanpa jalur data", "no data path")} size={11} weight={600} mono fill="#be123c" />
+        {/* Public demo */}
+        <rect x={740} y={36} width={204} height={336} rx={18} fill="#fef2f2" stroke="#ef4444" strokeWidth={2} strokeDasharray="8 6" />
+        <SvgLabel x={842} y={68} text={t("HALAMAN DEMO", "PUBLIC DEMO")} size={13} weight={800} fill="#b91c1c" letterSpacing={1} />
+        <SvgLabel x={842} y={92} text="cafe.tampiloka.site" size={11} weight={700} fill="#dc2626" />
+        <circle cx={842} cy={142} r={26} fill="#fee2e2" stroke="#ef4444" strokeWidth={2} />
+        <path d="M 830 130 L 854 154 M 854 130 L 830 154" stroke="#dc2626" strokeWidth={4.5} strokeLinecap="round" />
+        <SvgLabel x={842} y={196} text={t("Data contoh saja", "Sample data only")} size={12} weight={700} fill="#991b1b" />
+        <SvgLabel x={842} y={216} text={t("terpisah penuh", "completely separate")} size={12} weight={700} fill="#991b1b" />
+        <SvgLabel x={842} y={252} text={t("Tidak pernah menyentuh", "Never touches")} size={11} weight={600} fill="#7f1d1d" />
+        <SvgLabel x={842} y={269} text={t("data asli cabang Anda", "your real branch data")} size={11} weight={600} fill="#7f1d1d" />
+        <SvgLabel x={842} y={316} text={t("Aman untuk latihan tim", "Safe for team practice")} size={11} weight={700} fill="#be123c" />
 
-        {/* Arrows control plane → cells; blocked demo path */}
-        <SvgArrow idPrefix="mt" d="M 376 140 Q 400 116 418 112" color="green" />
-        <SvgArrow idPrefix="mt" d="M 376 256 Q 400 286 418 290" color="green" />
-        <SvgArrow idPrefix="mt" d="M 692 114 L 728 114" color="red" dashed width={2} />
-        <path d="M 704 104 L 714 124 M 714 104 L 704 124" fill="none" stroke="#dc2626" strokeWidth={3} strokeLinecap="round" />
-        <SvgLabel x={714} y={142} text={t("putus", "cut")} size={10.5} weight={800} fill="#b91c1c" />
+        {/* Arrows account → branches; blocked demo path */}
+        <SvgArrow idPrefix="mt" d="M 336 140 Q 364 116 386 112" color="green" />
+        <SvgArrow idPrefix="mt" d="M 336 256 Q 364 286 386 290" color="green" />
+        <SvgArrow idPrefix="mt" d="M 692 114 L 732 114" color="red" dashed width={2} />
+        <path d="M 706 104 L 716 124 M 716 104 L 706 124" fill="none" stroke="#dc2626" strokeWidth={3} strokeLinecap="round" />
+        <SvgLabel x={716} y={142} text={t("terpisah", "separate")} size={10.5} weight={800} fill="#b91c1c" />
 
         {/* Bottom takeaway */}
-        <rect x={16} y={400} width={928} height={48} rx={12} fill="#0f172a" />
-        <text x={480} y={421} textAnchor="middle" fill="#ffffff" fontSize={14.5} fontWeight={700}>
-          {t("Gangguan di satu outlet tidak memengaruhi outlet lain karena kredensialnya terpisah.", "An issue in one outlet won't affect others because each uses separate credentials.")}
+        <rect x={16} y={400} width={928} height={52} rx={12} fill="#0f172a" />
+        <text x={480} y={422} textAnchor="middle" fill="#ffffff" fontSize={14} fontWeight={700}>
+          {t(
+            "Setiap cabang punya ruang data sendiri — data Cabang A tidak pernah bercampur dengan Cabang B.",
+            "Every branch has its own data space — Branch A's data never mixes with Branch B.",
+          )}
         </text>
-        <text x={480} y={440} textAnchor="middle" fill="#94a3b8" fontSize={11.5} fontWeight={600}>
-          {t("Ganti kredensial satu sel tanpa menyentuh sel lain.", "Rotate one cell's credentials without touching the others.")}
+        <text x={480} y={442} textAnchor="middle" fill="#94a3b8" fontSize={11.5} fontWeight={600}>
+          {t(
+            "Pemilik tetap bisa memantau dan berpindah cabang dengan mudah dari satu akun yang sama.",
+            "Owners can still monitor and switch between branches easily from one account.",
+          )}
         </text>
       </SvgDiagram>
     </div>
@@ -187,42 +219,47 @@ export function MultiTenantIsolation({ locale }: { locale: DocsLocale }) {
 
 /* ── install-channels ──────────────────────────────────────────────────── */
 
-const PORTAL_ANNOTATIONS: ScreenshotAnnotation[] = [
-  {
-    n: 1,
-    tone: "emerald",
-    title: { id: "Ruang kerja Tampiloka", en: "Tampiloka workspace" },
-    body: {
-      id: "Judul ini menandakan Anda berada di Portal produksi, bukan halaman demo.",
-      en: "This heading confirms you're on the production Portal, not the demo page.",
+function getPortalAnnotations(locale: DocsLocale): ScreenshotAnnotation[] {
+  return [
+    {
+      n: 1,
+      tone: "emerald",
+      title: { id: "Ruang kerja Tampiloka", en: "Tampiloka workspace" },
+      body: {
+        id: "Judul ini menandakan Anda berada di Portal resmi outlet Anda, bukan halaman demo.",
+        en: "This heading confirms you're on your outlet's official Portal, not the demo page.",
+      },
+      box: { x: 29, y: 29, w: 31, h: 9 },
+      pin: { x: 24, y: 25 },
     },
-    box: { x: 29, y: 29, w: 31, h: 9 },
-    pin: { x: 24, y: 25 },
-  },
-  {
-    n: 2,
-    tone: "blue",
-    title: { id: "Kartu masuk", en: "Sign-in card" },
-    body: {
-      id: "Satu kartu masuk untuk semua outlet, tanpa formulir email atau kata sandi. Proses masuk memakai OAuth.",
-      en: "One sign-in card for all outlets, with no email or password form. Sign-in uses OAuth.",
+    {
+      n: 2,
+      tone: "blue",
+      title: { id: "Kartu masuk", en: "Sign-in card" },
+      body: {
+        id: "Satu kartu masuk untuk semua cabang. Masuk aman lewat Akun Tampiloka tanpa perlu membuat kata sandi baru.",
+        en: "One sign-in card for every branch. Sign in securely with your Tampiloka Account without creating a new password.",
+      },
+      box: { x: 30, y: 46, w: 40, h: 26 },
+      pin: { x: 75, y: 58 },
     },
-    box: { x: 30, y: 46, w: 40, h: 26 },
-    pin: { x: 75, y: 58 },
-  },
-  {
-    n: 3,
-    tone: "amber",
-    title: { id: "Tombol Masuk", en: "Sign-in button" },
-    body: {
-      id: "Ketuk Masuk. Jika email belum terdaftar, minta undangan ke pemilik dan jangan daftar mandiri.",
-      en: "Tap Sign in. If your email isn't registered yet, ask the owner for an invite instead of self-registering.",
+    {
+      n: 3,
+      tone: "amber",
+      title: { id: "Tombol Masuk", en: "Sign-in button" },
+      body: {
+        id: "Ketuk Masuk. Jika email belum terdaftar, minta undangan ke pemilik dan jangan daftar mandiri.",
+        en: "Tap Sign in. If your email isn't registered yet, ask the owner for an invite instead of self-registering.",
+      },
+      box: { x: 30, y: 75, w: 40, h: 10 },
+      pin: { x: 24, y: 80 },
+      detail: pick(locale, {
+        id: "Masuk aman lewat Akun Tampiloka",
+        en: "Secure sign-in via Tampiloka Account",
+      }),
     },
-    box: { x: 30, y: 75, w: 40, h: 10 },
-    pin: { x: 24, y: 80 },
-    detail: "PKCE · auth.tampiloka.site",
-  },
-];
+  ];
+}
 
 export function InstallChannels({ locale }: { locale: DocsLocale }) {
   const t = (v: L) => pick(locale, v);
@@ -230,31 +267,34 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
     {
       icon: Globe,
       accent: "bg-blue-100 text-blue-700",
-      title: t({ id: "Web (PKCE)", en: "Web (PKCE)" }),
+      title: t({ id: "Web (Browser)", en: "Web (Browser)" }),
       lines: [
-        t({ id: "Buka app.tampiloka.site di browser kasir", en: "Open app.tampiloka.site in the cashier browser" }),
-        t({ id: "Masuk dengan alur PKCE yang aman", en: "Sign in with the secure PKCE flow" }),
-        t({ id: "Pasang sebagai PWA agar cepat dibuka", en: "Install it as a PWA for quick launches" }),
+        t({ id: "Buka app.tampiloka.site dari browser kasir", en: "Open app.tampiloka.site from the cashier browser" }),
+        t({ id: "Masuk aman dengan email atau akun Google", en: "Sign in securely with email or a Google account" }),
+        t({
+          id: "Selalu otomatis memakai versi terbaru tanpa perlu pasang aplikasi",
+          en: "Always uses the latest version automatically with no app install needed",
+        }),
       ],
     },
     {
       icon: Smartphone,
       accent: "bg-emerald-100 text-emerald-700",
-      title: t({ id: "Android (Direct APK)", en: "Android (Direct APK)" }),
+      title: t({ id: "Android", en: "Android" }),
       lines: [
-        t({ id: "APK langsung dari Tampiloka, verifikasi SHA256SUMS", en: "Direct APK from Tampiloka, verify SHA256SUMS" }),
-        t({ id: "Notifikasi FCM untuk pesanan baru", en: "FCM notifications for new orders" }),
-        t({ id: "Kunci biometrik untuk buka aplikasi", en: "Biometric lock to open the app" }),
+        t({ id: "Aplikasi kasir khusus HP & tablet Android", en: "Dedicated cashier app for Android phones & tablets" }),
+        t({ id: "Notifikasi suara & layar saat pesanan baru masuk", en: "Sound & screen alerts when new orders arrive" }),
+        t({ id: "Kunci sidik jari atau wajah untuk buka aplikasi cepat", en: "Fingerprint or face unlock to open the app quickly" }),
       ],
     },
     {
       icon: MonitorDown,
       accent: "bg-slate-200 text-slate-800",
-      title: t({ id: "Windows (Tauri NSIS)", en: "Windows (Tauri NSIS)" }),
+      title: t({ id: "Windows", en: "Windows" }),
       lines: [
-        t({ id: "Installer NSIS untuk kasir desktop/depot", en: "NSIS installer for desktop cashier stations" }),
-        t({ id: "Auto-updater bertanda tangan Ed25519", en: "Ed25519-signed auto-updater" }),
-        t({ id: "Polling pesanan tiap 15 detik", en: "Order polling every 15 seconds" }),
+        t({ id: "Aplikasi desktop khusus komputer kasir", en: "Dedicated desktop app for cashier computers" }),
+        t({ id: "Pembaruan aplikasi mudah langsung dari dalam aplikasi", en: "Easy app updates right from inside the app" }),
+        t({ id: "Antrean pesanan diperbarui otomatis secara berkala", en: "Order queue updates automatically on a regular schedule" }),
       ],
     },
   ];
@@ -264,10 +304,10 @@ export function InstallChannels({ locale }: { locale: DocsLocale }) {
         <AnnotatedScreenshot
           locale={locale}
           url="app.tampiloka.site"
-          envLabel={t({ id: "Produksi Portal", en: "Production Portal" })}
+          envLabel={t({ id: "Portal Resmi", en: "Official Portal" })}
           envTone="production"
           liveKey="portal-signin"
-          annotations={PORTAL_ANNOTATIONS}
+          annotations={getPortalAnnotations(locale)}
           ariaLabel={t({
             id: "Tangkapan layar halaman masuk Portal dengan penunjuk ke judul dan tombol Masuk",
             en: "Screenshot of the Portal sign-in page with pointers to the heading and the Sign in button",
@@ -319,72 +359,85 @@ export function MediaUploadFlow({ locale }: { locale: DocsLocale }) {
   const t = (id: string, en: string) => pick(locale, { id, en });
   const steps = [
     {
-      n: 1, title: t("Foto produk", "Product photo"), fill: "#ffffff", stroke: "#22c55e",
-      lines: ["JPEG · PNG · WebP", t("maks. 5 MB", "max 5 MB")],
+      n: 1,
+      title: t("Unggah foto di Portal", "Upload photo in Portal"),
+      fill: "#ffffff",
+      stroke: "#22c55e",
+      lines: [
+        t("Pemilik atau Manajer pilih foto", "Owner or Manager picks a photo"),
+        t("Format JPG, PNG, WebP · maks. 5 MB", "JPG, PNG, WebP · max 5 MB"),
+      ],
     },
     {
-      n: 2, title: "POST /api/v1/media", fill: "#eff6ff", stroke: "#3b82f6",
-      lines: ["RBAC", "owner · admin · manager"], monoTitle: true,
+      n: 2,
+      title: t("Disimpan aman untuk cabang Anda", "Saved safely for your branch"),
+      fill: "#eff6ff",
+      stroke: "#3b82f6",
+      lines: [
+        t("Tersimpan rapi khusus cabang ini", "Stored neatly for this branch only"),
+        t("Tidak tercampur dengan cabang lain", "Never mixed with other branches"),
+      ],
     },
     {
-      n: 3, title: "Private R2", fill: "#fffbeb", stroke: "#f59e0b",
-      lines: [t("bucket per outlet", "per-outlet bucket"), t("bukan publik", "not public")],
-    },
-    {
-      n: 4, title: t("Signed URL", "Signed URL"), fill: "#ffffff", stroke: "#f59e0b",
-      lines: ["CAFE_MEDIA_SECRET", t("kedaluwarsa singkat", "short-lived expiry")], monoLines: true,
-    },
-    {
-      n: 5, title: t("Menu pelanggan", "Customer menu"), fill: "#f0fdf4", stroke: "#22c55e",
-      lines: [t("foto tampil di katalog", "photo on the catalog"), t("pelanggan QR", "QR customers")],
+      n: 3,
+      title: t("Langsung tampil ke pelanggan", "Shown right away to customers"),
+      fill: "#f0fdf4",
+      stroke: "#15803d",
+      lines: [
+        t("Otomatis muncul di halaman menu", "Appears on the customer menu"),
+        t("dan terlihat juga di layar kasir", "and on the cashier screen too"),
+      ],
     },
   ] as const;
-  const stepWidth = 168;
-  const gap = 24;
-  const startX = 16;
+  const stepWidth = 280;
+  const gap = 42;
+  const startX = 22;
   return (
     <div className="space-y-4">
       <SvgDiagram
         viewBox="0 0 968 308"
         label={t(
-          "Alur unggah foto produk: berkas divalidasi, diunggah lewat POST /api/v1/media dengan RBAC, disimpan di R2 privat per outlet, lalu ditampilkan lewat signed URL di menu pelanggan.",
-          "Product photo upload flow: the file is validated, uploaded via POST /api/v1/media with RBAC, stored in per-outlet private R2, then rendered through a signed URL on the customer menu.",
+          "Cara foto menu tampil ke pelanggan dalam 3 langkah: pemilik atau manajer mengunggah foto di Portal, foto disimpan aman khusus untuk cabang Anda, lalu langsung tampil di halaman menu pelanggan dan layar kasir.",
+          "How menu photos reach customers in 3 steps: an owner or manager uploads a photo in the Portal, the photo is saved safely for your branch only, then it appears right away on the customer menu and cashier screen.",
         )}
       >
         <MarkerDefs idPrefix="media" />
         {steps.map((step, i) => {
           const x = startX + i * (stepWidth + gap);
-          const monoTitle = "monoTitle" in step && step.monoTitle;
           return (
             <g key={step.title}>
               <SvgNode
-                x={x} y={62} w={stepWidth} h={118}
+                x={x} y={62} w={stepWidth} h={124}
                 title={step.title}
                 lines={[...step.lines]}
                 fill={step.fill} stroke={step.stroke}
-                titleSize={monoTitle ? 11.5 : 15}
-                lineSize={11}
-                monoTitle={Boolean(monoTitle)}
-                monoLines={"monoLines" in step && Boolean(step.monoLines)}
+                titleSize={14.5}
+                lineSize={12}
               />
-              <circle cx={x + stepWidth / 2} cy={62} r={15} fill={step.stroke} stroke="#ffffff" strokeWidth={3} />
+              <circle cx={x + stepWidth / 2} cy={62} r={16} fill={step.stroke} stroke="#ffffff" strokeWidth={3} />
               <text x={x + stepWidth / 2} y={67} textAnchor="middle" fill="#ffffff" fontSize={14} fontWeight={800}>
                 {step.n}
               </text>
               {i < steps.length - 1 ? (
-                <SvgArrow idPrefix="media" d={`M ${x + stepWidth + 3} 121 L ${x + stepWidth + gap - 3} 121`} color="green" width={2.6} />
+                <SvgArrow idPrefix="media" d={`M ${x + stepWidth + 5} 124 L ${x + stepWidth + gap - 5} 124`} color="green" width={2.8} />
               ) : null}
             </g>
           );
         })}
-        <rect x={134} y={220} width={700} height={64} rx={12} fill="#0f172a" />
-        <text x={484} y={246} textAnchor="middle" fill="#ffffff" fontSize={13.5} fontWeight={700}>
-          {t("Validasi dulu di server: format, ukuran ≤ 5 MB, dan peran pengunggah.", "Server validates first: format, size ≤ 5 MB, and the uploader's role.")}
+        <rect x={114} y={222} width={740} height={64} rx={12} fill="#0f172a" />
+        <text x={484} y={248} textAnchor="middle" fill="#ffffff" fontSize={13.5} fontWeight={700}>
+          {t(
+            "Cukup unggah sekali — foto langsung diperbarui di menu pelanggan dan layar kasir.",
+            "Upload once — the photo updates right away on the customer menu and cashier screen.",
+          )}
         </text>
-        <text x={484} y={268} textAnchor="middle" fill="#94a3b8" fontSize={12} fontWeight={600}>
-          {t("URL foto memakai tanda tangan acak; tanpa tanda tangan, gambar tidak terbuka.", "Photo URLs require a signed token; without it, the image won't load.")}
+        <text x={484} y={270} textAnchor="middle" fill="#94a3b8" fontSize={12} fontWeight={600}>
+          {t(
+            "Hanya Pemilik, Admin, atau Manajer cabang yang bisa menambah atau mengganti foto menu.",
+            "Only the branch Owner, Admin, or Manager can add or change menu photos.",
+          )}
         </text>
-        <SvgLabel x={484} y={26} text={t("DARI KAMERA KE MENU PELANGGAN", "FROM CAMERA TO CUSTOMER MENU")} size={11} weight={800} fill="#15803d" letterSpacing={1.4} />
+        <SvgLabel x={484} y={26} text={t("CARA FOTO MENU TAMPIL KE PELANGGAN", "HOW MENU PHOTOS REACH CUSTOMERS")} size={11} weight={800} fill="#15803d" letterSpacing={1.4} />
       </SvgDiagram>
 
       <div>
