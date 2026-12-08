@@ -12,7 +12,7 @@ function isLocalizedPublicPath(pathname: string, locale: string): boolean {
 }
 
 export default async function proxy(request: NextRequest) {
-  if (/^\/auth\/sign-in\/?$/.test(request.nextUrl.pathname)) {
+  if (/^\/auth\/(sign-in|consent)\/?$/.test(request.nextUrl.pathname)) {
     return NextResponse.next();
   }
 
