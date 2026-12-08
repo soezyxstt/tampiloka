@@ -436,6 +436,37 @@ export const clearOAuthStateCookies = () =>
 export const clearAdminSessionCookies = () =>
   clearCookies(ADMIN_SESSION_COOKIE_NAME, ADMIN_SESSION_COOKIE_HOST_NAME);
 
+/**
+ * Build a redirect `Response` with mutable headers.
+ *
+ * `Response.redirect()` returns a `Response` with an immutable `Headers` guard
+ * per the Fetch spec — enforced strictly in Cloudflare Workers (`workerd`),
+ * where calling `response.headers.set(...)` or `.append("set-cookie", ...)`
+ * throws `TypeError: Can't modify immutable headers`. Constructing
+ * `new Response(null, { status, headers })` avoids that pitfall across all
+ * runtimes.
+ */
+export function createRedirectResponse(
+  location: string | URL,
+  options: {
+    cookies?: string[];
+    cacheControl?: string;
+    status?: number;
+  } = {},
+): Response {
+  const headers = new Headers({
+    location: typeof location === "string" ? location : location.toString(),
+    "cache-control": options.cacheControl ?? "no-store",
+  });
+  for (const cookie of options.cookies ?? []) {
+    headers.append("set-cookie", cookie);
+  }
+  return new Response(null, {
+    status: options.status ?? 302,
+    headers,
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Cookie header parsing                                               */
 /* ------------------------------------------------------------------ */

@@ -5,6 +5,7 @@ import {
   WEB_OAUTH_CLIENT_ID,
   clearOAuthStateCookies,
   createAdminSessionPayload,
+  createRedirectResponse,
   getIdentityOrigin,
   getRedirectUri,
   getSiteOrigin,
@@ -28,20 +29,15 @@ function redirectResponse(
   path: string,
   options: { sessionCookie?: string } = {},
 ) {
-  const response = Response.redirect(
-    new URL(path, getSiteOrigin(request)),
-    302,
-  );
-  response.headers.set("cache-control", "no-store");
   // The transient OAuth state cookie is single-use: clear it on every
   // callback outcome (both `__Host-` and plain variants).
-  for (const cookie of clearOAuthStateCookies()) {
-    response.headers.append("set-cookie", cookie);
-  }
+  const cookies = [...clearOAuthStateCookies()];
   if (options.sessionCookie) {
-    response.headers.append("set-cookie", options.sessionCookie);
+    cookies.push(options.sessionCookie);
   }
-  return response;
+  return createRedirectResponse(new URL(path, getSiteOrigin(request)), {
+    cookies,
+  });
 }
 
 function normalizeEmail(email: string): string {

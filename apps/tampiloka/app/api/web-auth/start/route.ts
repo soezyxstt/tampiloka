@@ -2,6 +2,7 @@ import {
   buildAuthorizeUrl,
   createOAuthStatePayload,
   createPkcePair,
+  createRedirectResponse,
   getRedirectUri,
   getSiteOrigin,
   isSecureSiteOrigin,
@@ -13,9 +14,8 @@ import {
 export async function GET(request: Request) {
   const siteOrigin = getSiteOrigin(request);
   const loginError = (error: string) =>
-    Response.redirect(
+    createRedirectResponse(
       new URL(`/admin/login?error=${encodeURIComponent(error)}`, siteOrigin),
-      302,
     );
 
   try {
@@ -33,10 +33,7 @@ export async function GET(request: Request) {
       codeChallenge: pkce.challenge,
       request,
     });
-    const response = Response.redirect(authorizeUrl, 302);
-    response.headers.set("cache-control", "no-store");
-    response.headers.append("set-cookie", cookie);
-    return response;
+    return createRedirectResponse(authorizeUrl, { cookies: [cookie] });
   } catch {
     // Fail closed (e.g. BETTER_AUTH_SECRET not configured): never redirect
     // to the identity provider without verifiable state.
