@@ -70,12 +70,12 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
     urlBadge: "app.tampiloka.site",
     isDemoSurface: false,
     title: {
-      id: "Portal Tampiloka: layar masuk produksi",
-      en: "Tampiloka Portal: production sign-in screen",
+      id: "Portal Tampiloka: layar masuk",
+      en: "Tampiloka Portal: sign-in screen",
     },
     alt: {
-      id: "Kartu masuk Portal produksi dengan judul “Ruang kerja Tampiloka” dan tombol “Masuk”",
-      en: "Production Portal sign-in card with the “Tampiloka workspace” heading and “Sign in” button",
+      id: "Kartu masuk Portal Tampiloka dengan judul “Ruang kerja Tampiloka” dan tombol “Masuk”",
+      en: "Tampiloka Portal sign-in card with the “Tampiloka workspace” heading and “Sign in” button",
     },
     annotations: [
       {
@@ -86,8 +86,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "green",
         label: { id: "Judul ruang kerja", en: "Workspace heading" },
         detail: {
-          id: "“Ruang kerja Tampiloka” menandakan Anda berada di Portal produksi, bukan halaman demo.",
-          en: "“Tampiloka workspace” confirms you're on the production Portal, not the demo page.",
+          id: "“Ruang kerja Tampiloka” menandakan Anda berada di Portal Tampiloka, bukan halaman demo.",
+          en: "“Tampiloka workspace” confirms you're on the Tampiloka Portal, not the demo page.",
         },
       },
       {
@@ -143,8 +143,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "slate",
         label: { id: "Meja terpilih", en: "Selected table" },
         detail: {
-          id: "“Table M02 (Ruang Utama (Indoor))” di header outlet menautkan pesanan ke meja ini.",
-          en: "“Table M02 (Ruang Utama (Indoor))” in the outlet header links orders to this table.",
+          id: "“Table M02 (Ruang Utama (Indoor))” di bagian atas halaman menautkan pesanan ke meja ini.",
+          en: "“Table M02 (Ruang Utama (Indoor))” at the top of the page links orders to this table.",
         },
       },
       {
@@ -179,8 +179,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "amber",
         label: { id: "Keranjang", en: "Cart" },
         detail: {
-          id: "Ikon “Shopping cart (0 items)” di header kanan.",
-          en: "The “Shopping cart (0 items)” icon at the right of the header.",
+          id: "Ikon “Shopping cart (0 items)” di kanan atas.",
+          en: "The “Shopping cart (0 items)” icon at the top right.",
         },
       },
     ],
@@ -212,8 +212,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "green",
         label: { id: "Navigasi kasir", en: "Cashier navigation" },
         detail: {
-          id: "“Cashier & orders” aktif di sidebar dengan badge 2.",
-          en: "“Cashier & orders” is active in the sidebar, badge 2.",
+          id: "“Cashier & orders” aktif di menu samping dengan 2 pesanan menunggu.",
+          en: "“Cashier & orders” is active in the side menu with 2 waiting orders.",
         },
       },
       {
@@ -281,8 +281,8 @@ export const LIVE_SCREENSHOTS: Record<LiveScreenshotSpec["id"], LiveScreenshotSp
         tone: "slate",
         label: { id: "Navigasi dapur", en: "Kitchen navigation" },
         detail: {
-          id: "“Kitchen & bar” aktif di sidebar dengan badge 5.",
-          en: "“Kitchen & bar” is active in the sidebar, badge 5.",
+          id: "“Kitchen & bar” aktif di menu samping dengan 5 pesanan aktif.",
+          en: "“Kitchen & bar” is active in the side menu with 5 active orders.",
         },
       },
       {

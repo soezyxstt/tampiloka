@@ -12,46 +12,46 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       locale: "id",
       title: "Gambaran Produk Tampiloka",
       summary:
-        "Katalog pelanggan, Portal POS, dan aplikasi Android/desktop dalam satu platform.",
+        "Menu QR pelanggan, kasir, layar dapur, dan pengelolaan outlet dalam satu tempat.",
       readingTimeMinutes: 5,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "system-architecture",
       sections: [
         {
-          id: "ekosistem-satu-pandangan",
-          heading: "Ekosistem Tampiloka",
+          id: "overview",
+          heading: "Apa yang Bisa Dilakukan Tampiloka",
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka menyatukan katalog pelanggan, POS kasir dan dapur, serta pengelolaan outlet dalam satu akun.",
+              text: "Tampiloka membantu Pemilik, Manajer, Kasir, dan tim Dapur menjalankan operasional usaha harian dari satu akun—mulai dari pelanggan memindai QR menu di meja, pesanan masuk dengan notifikasi, sampai laporan penjualan di akhir shift.",
             },
             {
               type: "visual",
               visualId: "system-architecture",
-              title: "Empat domain produksi Tampiloka",
+              title: "Gambaran alur kerja Tampiloka sehari-hari",
               caption:
-                "Situs pemasaran, Identity untuk masuk, Portal workspace untuk tim, dan subdomain pelanggan per outlet. Semua bagian terhubung dan masing-masing memiliki satu tugas yang jelas.",
+                "Pelanggan melihat menu lewat QR di meja, pesanan langsung masuk ke Portal tim Anda, lalu Pemilik dan Manajer memantau laporan harian.",
             },
             {
               type: "cards",
               columns: 3,
               items: [
                 {
-                  title: "Katalog Pelanggan",
+                  title: "QR Menu untuk Pelanggan",
                   description:
-                    "Landing per outlet di subdomain pelanggan Anda. Pelanggan membuka QR menu, melihat menu dan foto, lalu mengirim pesanan.",
+                    "Pelanggan cukup memindai kode QR di meja atau membuka tautan menu outlet Anda untuk melihat daftar menu, foto makanan, dan langsung memesan.",
                   icon: "store",
                 },
                 {
-                  title: "Portal Workspace",
+                  title: "Portal Kasir & Dapur",
                   description:
-                    "Ruang kerja tim di app.tampiloka.site untuk kasir, pesanan, dapur, menu, meja, tagihan, dan staf.",
+                    "Ruang kerja tim Anda di app.tampiloka.site untuk melayani transaksi kasir, menerima pesanan masuk, memantau antrean dapur, mengatur menu, meja, tagihan, dan staf.",
                   icon: "monitor-smartphone",
                 },
                 {
-                  title: "Identity",
+                  title: "Satu Akun di Semua Perangkat",
                   description:
-                    "Satu pintu masuk aman di auth.tampiloka.site untuk verifikasi email, lupa kata sandi, dan reset kata sandi.",
+                    "Buka Portal lewat browser web, aplikasi HP Android, atau komputer Windows dengan satu akun yang sama—bisa masuk pakai email atau login Google bila sudah terhubung.",
                   icon: "shield-check",
                 },
               ],
@@ -59,124 +59,119 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           ],
         },
         {
-          id: "empat-domain-produksi",
-          heading: "Empat Domain Produksi",
+          id: "where-to-open",
+          heading: "Di Mana Pelanggan & Tim Membuka Tampiloka",
           blocks: [
             {
               type: "paragraph",
-              text: "Setiap domain menangani satu tugas. Dua domain yang paling sering dipakai sehari-hari adalah subdomain outlet Anda untuk pelanggan dan app.tampiloka.site untuk tim.",
+              text: "Dalam kegiatan sehari-hari, Anda hanya perlu mengingat dua tempat utama: tautan QR menu untuk pelanggan dan Portal app.tampiloka.site untuk tim Anda.",
             },
             {
               type: "table",
-              caption: "Domain produksi dan tugasnya",
-              headers: ["Domain", "Dipakai untuk", "Siapa yang membuka"],
+              caption: "Tempat membuka Tampiloka sesuai kebutuhan",
+              headers: ["Tempat", "Dipakai untuk", "Siapa yang membuka"],
               rows: [
                 [
-                  "tampiloka.site",
-                  "Situs pemasaran, halaman masuk, dokumentasi, kebijakan privasi, dan syarat layanan",
-                  "Pengunjung & calon pelanggan",
+                  "app.tampiloka.site (Web, aplikasi HP Android, komputer Windows)",
+                  "Kasir, pesanan masuk, layar dapur, stok menu, meja, tagihan, dan presensi staf",
+                  "Pemilik, Admin, Manajer, Kasir, Dapur, Staf",
                 ],
                 [
-                  "auth.tampiloka.site",
-                  "Masuk aman (OAuth PKCE S256), verifikasi email, lupa & reset kata sandi",
-                  "Owner, manager, kasir, dapur, staf",
-                ],
-                [
-                  "app.tampiloka.site",
-                  "Universal Workspace Portal: Web, APK Android, dan Desktop Windows (Tauri)",
-                  "Tim outlet Anda",
-                ],
-                [
-                  "<client>.clients.tampiloka.site",
-                  "Landing & QR menu per pelanggan, dengan database dan penyimpanan privat per outlet",
+                  "Tautan & QR menu outlet Anda",
+                  "Menampilkan daftar menu, foto produk, dan menerima pesanan langsung dari pelanggan",
                   "Pelanggan outlet Anda",
+                ],
+                [
+                  "tampiloka.site",
+                  "Informasi Tampiloka dan pusat panduan penggunaan",
+                  "Pengunjung dan tim yang ingin membaca panduan",
                 ],
               ],
             },
             {
               type: "callout",
               tone: "demo",
-              title: "cafe.tampiloka.site adalah demo, bukan produksi",
-              body: "cafe.tampiloka.site adalah demo publik interaktif yang selalu diberi label Demo/Starter. Fitur yang Anda temui di sana, misalnya pembuatan katalog dan pengaturan kebijakan, belum tentu tersedia di Portal produksi. Tandai setiap box abu-abu berlabel demo sebagai bahan latihan, bukan panduan operasional outlet Anda.",
+              title: "Ingin mencoba dulu? Ada halaman latihan di cafe.tampiloka.site",
+              body: "Tampiloka menyediakan halaman demo publik di cafe.tampiloka.site dengan data contoh agar Anda atau staf baru bisa berlatih tanpa khawatir mengganggu data outlet asli. Beberapa tombol latihan di sana mungkin berbeda atau belum tersedia di Portal outlet Anda.",
             },
           ],
         },
         {
-          id: "portal-produksi",
-          heading: "Portal Produksi untuk Tim Outlet",
+          id: "portal-tabs",
+          heading: "Mengenal Tab di Portal Tampiloka",
           blocks: [
             {
               type: "paragraph",
-              text: "Portal produksi memakai workspace kasir yang sama di web, Android, dan desktop. Tabnya dirancang mengikuti alur shift: terima pesanan, sajikan di dapur, kelola menu, lalu tagih pembayaran.",
+              text: "Baik dibuka di browser web, aplikasi HP Android, maupun komputer Windows, tampilan Portal tetap sama. Urutan tabnya mengikuti alur kerja satu shift agar mudah diingat.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-owner",
-              title: "Anatomi Portal produksi",
+              title: "Tampilan tab di Portal Tampiloka",
               caption:
-                "Tab Kasir, Pesanan, Dapur, Menu, Meja, Tagihan, dan Staf. Owner, manager, kasir, dan dapur memakai tampilan yang sama, dengan aksi berbeda per peran.",
+                "Tab Kasir, Pesanan, Dapur, Menu, Meja, Tagihan, dan Staf. Setiap peran melihat tampilan yang sama rapi, dengan tombol aksi sesuai tugas masing-masing.",
             },
             {
               type: "table",
-              caption: "Tab Portal produksi dan fungsinya",
-              headers: ["Tab", "Isi utama", "Dipakai terutama oleh"],
+              caption: "Fungsi setiap tab di Portal",
+              headers: ["Tab", "Kegunaan utama", "Paling sering dipakai oleh"],
               rows: [
-                ["Kasir", "Transaksi penjualan di meja kasir", "Kasir"],
-                ["Pesanan", "Pesanan masuk dari pelanggan dan operasional meja", "Kasir & manager"],
-                ["Dapur", "Antrian unit dapur yang sedang dikerjakan", "Dapur"],
-                ["Menu", "Tandai habis / Buka penjualan untuk owner, admin, manager", "Owner, admin, manager"],
-                ["Meja", "Kondisi meja dan layanan pelanggan", "Kasir"],
-                ["Tagihan", "Tagihan terbuka hingga lunas", "Kasir & manager"],
-                ["Staf", "Presensi staf & Permintaan bantuan meja", "Semua tim"],
+                ["Kasir", "Mencatat transaksi langsung di meja kasir", "Kasir"],
+                ["Pesanan", "Menerima atau menolak pesanan masuk dari QR menu dan layanan meja", "Kasir & Manajer"],
+                ["Dapur", "Melihat antrean makanan/minuman yang harus disiapkan hingga selesai", "Dapur"],
+                ["Menu", "Menandai menu habis atau membuka kembali penjualan saat stok siap", "Pemilik, Admin, Manajer"],
+                ["Meja", "Memantau kondisi meja dan melayani tamu", "Kasir"],
+                ["Tagihan", "Melihat tagihan yang belum lunas dan menerima pembayaran", "Kasir & Manajer"],
+                ["Staf", "Presensi staf dan panggilan bantuan dari meja pelanggan", "Semua tim"],
               ],
             },
           ],
         },
         {
-          id: "cara-terhubung",
-          heading: "Satu Shift dari QR Menu sampai Laporan",
+          id: "daily-shift-flow",
+          heading: "Alur Satu Shift dari QR Menu sampai Laporan",
           blocks: [
             {
               type: "steps",
-              title: "Dari QR menu sampai laporan",
+              title: "Dari pelanggan pesan sampai tutup shift",
               steps: [
                 {
-                  title: "Pelanggan membuka QR menu",
+                  title: "Pelanggan memindai QR menu",
                   description:
-                    "Pelanggan membuka landing outlet Anda di subdomain pelanggan, melihat menu, dan mengirim pesanan dari meja.",
+                    "Pelanggan melihat daftar menu dan foto makanan di ponsel mereka, lalu mengirim pesanan langsung dari meja.",
                 },
                 {
-                  title: "Pesanan muncul di Portal",
+                  title: "Pesanan masuk ke Portal dengan notifikasi",
                   description:
-                    "Tim melihat pesanan di tab Pesanan, menerimanya, lalu unit dapur masuk ke antrian tab Dapur.",
+                    "Kasir menerima notifikasi pesanan di tab Pesanan, mengecek detailnya, lalu menerima pesanan agar langsung masuk ke antrean tab Dapur.",
                 },
                 {
-                  title: "Dapur menyelesaikan unit",
+                  title: "Dapur menyiapkan pesanan",
                   description:
-                    "Dapur menandai unit selesai secara bertahap. Kasir memantau progresnya sebelum menagih pelanggan.",
+                    "Tim Dapur menandai pesanan yang sedang dibuat hingga siap disajikan. Kasir bisa memantau statusnya setiap saat.",
                 },
                 {
-                  title: "Kasir menagih dan menutup shift",
+                  title: "Kasir menerima pembayaran dan menutup shift",
                   description:
-                    "Tagihan dibayar tunai atau non-tunai di tab Tagihan. Di akhir shift, owner membaca Rekap Shift / Ringkasan Harian.",
+                    "Pelanggan membayar tunai atau QRIS/non-tunai di tab Tagihan. Setelah shift ditutup, Pemilik dan Manajer bisa langsung membaca Rekap Shift dan Ringkasan Harian.",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Sebelum lanjut membaca",
+              title: "Sebelum lanjut ke panduan berikutnya",
               items: [
                 {
-                  label: "Sudah tahu subdomain pelanggan Anda",
-                  detail: "Alamat <client>.clients.tampiloka.site yang dibagikan ke pelanggan lewat QR menu.",
+                  label: "Sudah menyiapkan QR menu outlet Anda",
+                  detail: "Pastikan kode QR di meja atau kasir mengarah ke tautan menu outlet Anda.",
                 },
                 {
-                  label: "Sudah tahu pintu masuk tim",
-                  detail: "Tim masuk lewat app.tampiloka.site; urusan kata sandi ditangani auth.tampiloka.site.",
+                  label: "Sudah tahu tempat tim bekerja",
+                  detail: "Tim masuk melalui app.tampiloka.site di browser, aplikasi HP Android, atau komputer Windows.",
                 },
                 {
-                  label: "Sudah memilih panduan sesuai peran Anda",
-                  detail: "Pemilik & Manajer, atau Kasir & Dapur. Lanjutkan ke bagian berikutnya.",
+                  label: "Sudah memilih panduan sesuai peran",
+                  detail: "Lanjutkan ke panduan Pemilik & Manajer atau Kasir & Dapur sesuai tugas Anda.",
                 },
               ],
             },
@@ -188,186 +183,181 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "architecture-domains",
       track: "getting-started",
       locale: "id",
-      title: "Arsitektur Multi-Tenant & Empat Domain",
+      title: "Cara Kerja Portal & Keamanan Data Outlet",
       summary:
-        "Pemisahan empat domain produksi dan isolasi data per outlet.",
-      readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+        "Di mana tim membuka Portal, mengapa data dan foto tiap outlet tetap terpisah aman, serta pilihan alur pembayaran.",
+      readingTimeMinutes: 6,
+      lastUpdated: "2026-12-08",
       leadVisual: "multi-tenant-isolation",
       sections: [
         {
-          id: "empat-domain",
-          heading: "Empat Domain, Empat Tanggung Jawab",
+          id: "portal-and-links",
+          heading: "Di Mana Membuka Portal & Menu Pelanggan",
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka membagi halaman publik, autentikasi, ruang kerja tim, dan katalog outlet ke empat domain terpisah.",
+              text: "Tampiloka memisahkan halaman untuk pelanggan dan ruang kerja untuk tim agar lebih rapi dan aman. Pelanggan hanya melihat menu outlet Anda, sedangkan urusan kasir, dapur, dan laporan hanya bisa dibuka oleh tim yang punya akun.",
             },
             {
               type: "visual",
               visualId: "system-architecture",
-              title: "Peta empat domain produksi",
+              title: "Hubungan antara menu pelanggan dan Portal tim",
               caption:
-                "tampiloka.site untuk publik, auth.tampiloka.site untuk identitas, app.tampiloka.site untuk tim, dan subdomain pelanggan per outlet.",
+                "Menu QR digunakan pelanggan untuk memesan, Portal app.tampiloka.site digunakan tim outlet sehari-hari, dan tampiloka.site menyediakan panduan lengkap.",
             },
             {
               type: "table",
-              caption: "Rincian empat domain produksi",
-              headers: ["Domain", "Tugas", "Catatan penting"],
+              caption: "Ringkasan alamat yang perlu Anda ketahui",
+              headers: ["Alamat / Aplikasi", "Kegunaan", "Tips sehari-hari"],
               rows: [
                 [
-                  "tampiloka.site",
-                  "Marketing, /auth/sign-in, /docs, /privacy, /terms",
-                  "Pintu masuk publik; halaman masuk mengarah ke Identity",
-                ],
-                [
-                  "auth.tampiloka.site",
-                  "Identity OAuth PKCE S256, verifikasi email, /forgot-password, /reset-password",
-                  "Satu-satunya tempat urusan kata sandi",
-                ],
-                [
                   "app.tampiloka.site",
-                  "Universal Workspace Portal (Web + APK Android + Tauri Desktop)",
-                  "Ruang kerja harian tim outlet",
+                  "Portal kerja harian lewat browser web, aplikasi HP Android, atau komputer Windows",
+                  "Simpan di bookmark browser atau pasang aplikasinya di perangkat kasir dan dapur",
                 ],
                 [
-                  "<client>.clients.tampiloka.site",
-                  "Landing pelanggan & QR menu per client",
-                  "Turso DB + bucket R2 privat milik outlet itu sendiri",
+                  "QR menu outlet Anda",
+                  "Halaman menu dan pemesanan untuk pelanggan",
+                  "Cetak kode QR untuk setiap meja atau letakkan di dekat kasir",
+                ],
+                [
+                  "tampiloka.site",
+                  "Situs resmi dan pusat panduan penggunaan Tampiloka",
+                  "Buka kapan saja saat melatih staf baru atau mencari solusi kendala harian",
                 ],
               ],
             },
           ],
         },
         {
-          id: "isolasi-tenant",
-          heading: "Isolasi per Outlet",
+          id: "outlet-data-separation",
+          heading: "Data & Foto Setiap Outlet Terpisah Aman",
           blocks: [
             {
               type: "paragraph",
-              text: "Setiap outlet adalah tenant yang terisolasi: data outlet Anda tidak bercampur dengan outlet lain. Menu, pesanan, tagihan, dan foto produk outlet lain tidak dapat dijangkau dari akun atau subdomain Anda.",
+              text: "Meskipun banyak kafe, restoran, dan cabang menggunakan Tampiloka, data setiap outlet disimpan secara terpisah. Daftar menu, foto makanan, catatan pesanan, tagihan, dan laporan penjualan usaha Anda tidak akan pernah tercampur atau terlihat oleh outlet lain.",
             },
             {
               type: "visual",
               visualId: "multi-tenant-isolation",
-              title: "Outlet terisolasi pada satu platform",
+              title: "Setiap outlet memiliki ruang data sendiri",
               caption:
-                "Setiap pelanggan/client memiliki database Turso dan bucket R2 privat sendiri. Desain ini mencegah kebocoran antaroutlet dari permukaan publik.",
+                "Menu, foto produk, pesanan, dan laporan tiap outlet berdiri sendiri sehingga aman dari tercampur dengan cabang atau bisnis lain.",
             },
             {
               type: "callout",
               tone: "security",
-              title: "Foto produk bersifat privat per outlet",
-              body: "Foto menu disimpan di bucket R2 privat milik outlet dan hanya disajikan lewat URL bertanda tangan (signed URL). Jangan menganggap link foto di dalam aplikasi sebagai link publik. Foto outlet sengaja tidak terbuka untuk umum.",
+              title: "Foto menu hanya tampil untuk outlet Anda",
+              body: "Setiap foto makanan dan minuman yang Anda unggah tersimpan khusus untuk outlet Anda. Foto tersebut hanya muncul di QR menu dan Portal outlet Anda, dan tautan foto di dalam aplikasi tidak dimaksudkan untuk disalin atau dibagikan bebas ke luar.",
               items: [
-                "Satu bucket privat per outlet, bukan folder bersama.",
-                "Akses foto lewat signed URL dengan secret CAFE_MEDIA_SECRET.",
-                "Subdomain pelanggan hanya menampilkan katalog outletnya sendiri.",
+                "Foto dan data menu tiap outlet tersimpan terpisah, bukan di folder bersama.",
+                "QR menu pelanggan hanya menampilkan menu milik outlet tersebut.",
+                "Pesanan dan laporan penjualan hanya dapat dibuka oleh tim yang terdaftar di outlet Anda.",
               ],
             },
             {
               type: "comparison",
               leftTitle: "Di dalam outlet Anda",
-              rightTitle: "Di luar outlet Anda",
+              rightTitle: "Outlet atau bisnis lain",
               rows: [
                 {
-                  topic: "Menu & foto",
-                  left: "Terlihat di QR menu pelanggan dan tab Menu Portal",
-                  right: "Tidak tampil di katalog outlet lain",
+                  topic: "Menu & foto produk",
+                  left: "Tampil di QR menu pelanggan dan tab Menu di Portal Anda",
+                  right: "Tidak pernah muncul di katalog outlet lain",
                 },
                 {
                   topic: "Pesanan & tagihan",
                   left: "Hanya muncul di Portal tim outlet Anda",
-                  right: "Tidak dapat dibuka akun outlet lain",
+                  right: "Tidak bisa dilihat atau dibuka oleh akun outlet lain",
                 },
                 {
-                  topic: "Akun tim",
-                  left: "Masuk dengan peran yang ditetapkan untuk outlet ini",
-                  right: "Peran outlet lain tidak berlaku di sini",
+                  topic: "Akun & peran tim",
+                  left: "Bekerja sesuai peran yang ditetapkan untuk outlet Anda",
+                  right: "Staf outlet lain tidak bisa masuk ke outlet Anda tanpa izin",
                 },
               ],
             },
           ],
         },
         {
-          id: "identitas-aman",
-          heading: "Identity untuk Semua Aplikasi",
+          id: "one-account-all-devices",
+          heading: "Satu Akun untuk Web, Android & Windows",
           blocks: [
             {
               type: "paragraph",
-              text: "Semua aplikasi (web, Android, dan desktop) masuk lewat Identity yang sama di auth.tampiloka.site. Anda tidak membuat kata sandi terpisah untuk setiap aplikasi.",
+              text: "Setiap anggota tim cukup menggunakan satu akun Tampiloka untuk masuk di browser web app.tampiloka.site, aplikasi HP Android, maupun komputer Windows. Anda tidak perlu membuat kata sandi baru untuk setiap perangkat, dan juga bisa memakai login Google bila akun Anda terhubung.",
             },
             {
               type: "steps",
-              title: "Masuk pertama kali setelah undangan",
+              title: "Langkah masuk pertama kali setelah diundang",
               steps: [
                 {
-                  title: "Buka undangan dari dukungan onboarding",
+                  title: "Buka email undangan",
                   description:
-                    "Undangan dan penetapan peran dibuat lewat Identity / dukungan onboarding Tampiloka, lalu dikirim ke email Anda.",
+                    "Saat outlet Anda disiapkan, tim onboarding Tampiloka mengirimkan email undangan ke alamat email Anda.",
                 },
                 {
-                  title: "Verifikasi email Anda",
+                  title: "Aktifkan akun dari tautan di email",
                   description:
-                    "Klik tautan verifikasi pada email undangan. Langkah ini mengaktifkan akun sebelum Anda masuk pertama kali.",
+                    "Klik tautan verifikasi di dalam email undangan untuk mengaktifkan akun dan mengatur kata sandi Anda.",
                 },
                 {
-                  title: "Masuk lewat Portal",
+                  title: "Masuk ke Portal di perangkat pilihan Anda",
                   description:
-                    "Buka app.tampiloka.site dan masuk. Portal menampilkan pemilih workspace baca-saja Bisnis / Layanan / Outlet.",
+                    "Buka app.tampiloka.site atau aplikasi di HP Android/komputer Windows, lalu masuk dan pilih bisnis serta outlet yang sudah disiapkan untuk Anda.",
                 },
                 {
-                  title: "Lupa kata sandi? Kembali ke Identity",
+                  title: "Lupa kata sandi?",
                   description:
-                    "Gunakan /forgot-password lalu /reset-password di auth.tampiloka.site. Jangan mencari menu reset di dalam Portal.",
+                    "Klik tombol Lupa kata sandi langsung di halaman masuk untuk mengirim tautan pengaturan ulang ke email Anda.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "info",
-              title: "OAuth PKCE S256, tanpa kata sandi tersimpan di aplikasi",
-              body: "Alur masuk memakai OAuth dengan PKCE S256: aplikasi membuka browser aman Identity, menerima token, lalu kembali ke Portal. Sesi web, APK, dan desktop karena itu dapat memakai satu akun yang sama dengan aman.",
+              title: "Aman dipakai bergantian di perangkat kasir",
+              body: "Saat Anda masuk lewat halaman masuk resmi Tampiloka, kata sandi Anda tidak disimpan mentah di perangkat. Setelah shift selesai, kasir cukup keluar (logout) agar kasir shift berikutnya bisa masuk dengan akunnya sendiri.",
             },
           ],
         },
         {
-          id: "demo-vs-produksi",
-          heading: "Membedakan Demo dan Produksi",
+          id: "payment-and-demo",
+          heading: "Bayar di Awal vs Bayar di Akhir & Halaman Latihan",
           blocks: [
             {
               type: "paragraph",
-              text: "Demo publik cafe.tampiloka.site memakai data contoh. Siapa pun dapat berlatih tanpa akun produksi. Tampilannya mirip Portal, tetapi permukaannya lebih luas, termasuk pembuatan katalog.",
+              text: "Setiap usaha punya kebiasaan melayani pelanggan yang berbeda. Tampiloka mendukung dua cara pembayaran utama yang bisa disesuaikan dengan gaya operasional outlet Anda: bayar di awal saat memesan, atau bayar di akhir setelah pelanggan selesai makan dan minum.",
             },
             {
               type: "comparison",
-              leftTitle: "Portal produksi: app.tampiloka.site",
-              rightTitle: "Demo / Starter: cafe.tampiloka.site",
-              leftBadge: "Produksi",
-              rightBadge: "Demo",
+              leftTitle: "Bayar di Awal (Saat Memesan)",
+              rightTitle: "Bayar di Akhir (Setelah Selesai)",
+              leftBadge: "Cepat di konter",
+              rightBadge: "Layanan meja",
               rows: [
                 {
-                  topic: "Katalog & menu",
-                  left: "Operasional harian: Tandai habis / Buka penjualan (owner/admin/manager)",
-                  right: "Pembuatan Menu baru, import CSV, unggah foto",
+                  topic: "Cocok untuk",
+                  left: "Kedai kopi, gerai minuman, makanan cepat saji, dan pesan-ambil",
+                  right: "Kafe santai, restoran keluarga, dan tempat nongkrong dengan layanan meja",
                 },
                 {
-                  topic: "Pengaturan",
-                  left: "Kontrol pesanan outlet dan profil yang dipakai operasional",
-                  right: "PREPAY vs PAY_LATER, preset pajak PB1 10%, PPN 11%, Layanan 5%",
+                  topic: "Alur di kasir",
+                  left: "Pelanggan langsung membayar tunai atau QRIS/non-tunai saat pesanan dikonfirmasi",
+                  right: "Pesanan langsung diproses dapur, lalu tagihan dicatat terbuka sampai pelanggan selesai",
                 },
                 {
-                  topic: "Data",
-                  left: "Data outlet Anda yang sesungguhnya dan terisolasi",
-                  right: "Data contoh untuk latihan, jelas berlabel Demo/Starter",
+                  topic: "Tambah pesanan",
+                  left: "Pesanan tambahan dibuat sebagai transaksi baru dan langsung dibayar",
+                  right: "Pelanggan bisa menambah pesanan berkali-kali, lalu melunasi semuanya sekaligus di akhir",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Baca label demo sebelum mengikuti langkahnya",
-              body: "Di seluruh dokumentasi ini, fitur yang hanya ada di Demo/Starter selalu diberi callout berlabel demo. Jika langkahnya tidak ada di Portal produksi Anda, itu bukan kesalahan Anda karena fitur itu memang belum tersedia di produksi.",
+              title: "Berlatih dulu tanpa mengganggu data outlet",
+              body: "Jika ingin melatih kasir baru atau mencoba-coba fitur sebelum jam buka, gunakan halaman latihan publik di cafe.tampiloka.site. Halaman tersebut memakai data contoh—beberapa pengaturan latihan di sana mungkin tidak tampil di Portal outlet Anda, jadi jangan khawatir bila menunya sedikit berbeda.",
             },
           ],
         },
@@ -379,52 +369,52 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       locale: "id",
       title: "Pilih Panduan Sesuai Peran Anda",
       summary:
-        "Urutan baca untuk pemilik, manajer, kasir, dan tim dapur.",
+        "Urutan baca praktis untuk pemilik, manajer, kasir, dan tim dapur.",
       readingTimeMinutes: 4,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "role-picker-cards",
       sections: [
         {
-          id: "pilih-peran",
+          id: "pick-your-role",
           heading: "Pilih Peran Anda",
           blocks: [
             {
               type: "paragraph",
-              text: "Mulai dari panduan yang paling dekat dengan pekerjaan harian Anda. Anda tetap dapat membaca bagian lain kapan saja.",
+              text: "Mulai dari panduan yang paling sesuai dengan pekerjaan Anda sehari-hari. Anda tetap bisa membuka panduan peran lain kapan saja dibutuhkan.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "Empat peran utama di outlet",
               caption:
-                "Pemilik, Manajer, Kasir, dan Dapur masing-masing memiliki panduan bacaannya sendiri, dengan Staf dan Pembaca sebagai peran pendukung.",
+                "Pemilik, Manajer, Kasir, dan Dapur memiliki jalur bacaan masing-masing, dilengkapi peran Staf dan Pembaca sebagai pendukung.",
             },
             {
               type: "cards",
               columns: 2,
               items: [
                 {
-                  title: "Pemilik (owner)",
+                  title: "Pemilik",
                   description:
-                    "Mengaktifkan akun, mengendalikan outlet, meninjau laporan shift, dan memastikan tim bekerja dengan peran yang benar.",
+                    "Mengaktifkan akun, mengatur kendali outlet, memantau laporan shift harian, dan memastikan setiap anggota tim mendapat peran yang tepat.",
                   icon: "crown",
                 },
                 {
                   title: "Admin & Manajer",
                   description:
-                    "Mengoperasikan outlet sehari-hari: membuka dan menutup pesanan, menandai menu habis, dan membaca rekap shift.",
+                    "Mengawasi operasional harian: membuka dan menutup pesanan online, menandai menu habis, dan memeriksa rekap penjualan shift.",
                   icon: "building-2",
                 },
                 {
                   title: "Kasir",
                   description:
-                    "Membuka shift, menerima pesanan, menagih pembayaran, dan menutup shift dengan rekonsiliasi kas.",
+                    "Membuka shift dengan modal awal, menerima pesanan, memproses pembayaran tunai atau QRIS/non-tunai, dan menutup shift dengan hitung kas.",
                   icon: "calculator",
                 },
                 {
                   title: "Dapur",
                   description:
-                    "Mengelola antrian unit dapur dari pesanan masuk hingga selesai, dan memberi tanda unit yang siap.",
+                    "Memantau antrean pesanan masuk, menyiapkan makanan dan minuman, lalu menandai pesanan yang sudah siap disajikan.",
                   icon: "chef-hat",
                 },
               ],
@@ -432,85 +422,85 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           ],
         },
         {
-          id: "urutan-baca",
+          id: "reading-order",
           heading: "Urutan Baca yang Disarankan",
           blocks: [
             {
               type: "steps",
-              title: "Jika Anda owner atau manager",
+              title: "Jika Anda Pemilik atau Manajer",
               steps: [
                 {
-                  title: "Baca halaman ini dan arsitektur domain",
+                  title: "Pahami Gambaran Produk & Cara Kerja Portal",
                   description:
-                    "Pahami dulu peta empat domain dan isolasi per outlet agar istilah di halaman berikutnya terasa familier.",
+                    "Kenali dulu alur QR menu, tab di Portal, serta cara data tiap outlet dipisahkan agar istilah di panduan berikutnya langsung mudah dipahami.",
                 },
                 {
-                  title: "Aktivasi akun & undangan",
+                  title: "Aktivasi Akun & Undangan Tim",
                   description:
-                    "Pelajari cara akun Anda dan tim diaktifkan, termasuk verifikasi email pertama kali.",
+                    "Ikuti langkah mengaktifkan akun Anda dari email undangan dan pastikan semua anggota tim sudah bisa masuk.",
                 },
                 {
-                  title: "Kendali outlet, menu, lalu tim",
+                  title: "Atur Outlet, Menu, Tim, lalu Laporan Shift",
                   description:
-                    "Lanjut ke toggle pesanan, menu dan stok, tim dan peran, terakhir laporan shift. Urutan ini sama dengan urutan hari pertama operasional.",
+                    "Lanjutkan berurutan ke halaman Kendali Outlet, Menu & Stok, Tim & Peran, dan terakhir Laporan Shift—sama persis dengan urutan persiapan hari pertama.",
                 },
                 {
-                  title: "Baru kemudian intip panduan Kasir & Dapur",
+                  title: "Lihat sekilas panduan Kasir & Dapur",
                   description:
-                    "Tidak wajib di hari pertama, tetapi berguna saat Anda melatih kasir baru atau memeriksa antrean dapur.",
+                    "Sangat membantu saat Anda ingin melatih kasir baru atau mengecek alur kerja dapur saat jam ramai.",
                 },
               ],
             },
             {
               type: "steps",
-              title: "Jika Anda kasir atau dapur",
+              title: "Jika Anda Kasir atau Tim Dapur",
               steps: [
                 {
-                  title: "Loncat ke panduan Kasir & Dapur",
+                  title: "Langsung buka panduan Kasir & Dapur",
                   description:
-                    "Mulai dari pemasangan aplikasi (web, APK, desktop) dan langkah masuk yang benar dengan akun Anda.",
+                    "Mulai dari cara membuka atau memasang aplikasi (browser web, HP Android, atau komputer Windows) dan masuk dengan akun Anda.",
                 },
                 {
-                  title: "Ikuti alur satu shift utuh",
+                  title: "Ikuti alur satu shift penuh",
                   description:
-                    "Buka shift, terima dan proses pesanan, tagih pembayaran, lalu tutup shift sesuai urutan halaman di bagian itu.",
+                    "Pelajari berurutan mulai dari Buka Shift, Pesanan Masuk, Alur Dapur, Tagihan & Pembayaran, sampai Tutup Shift.",
                 },
                 {
-                  title: "Kembali ke sini bila bingung istilah",
+                  title: "Simpan halaman Solusi Kendala Harian",
                   description:
-                    "Gambaran produk dan arsitektur domain adalah referensi cepat kapan pun Anda perlu konteks.",
+                    "Buka halaman tersebut kapan saja bila kasir terkunci, notifikasi pesanan tidak berbunyi, atau ada kendala saat jam sibuk.",
                 },
               ],
             },
           ],
         },
         {
-          id: "peran-pendukung",
-          heading: "Staf dan Pembaca",
+          id: "supporting-roles",
+          heading: "Peran Staf dan Pembaca",
           blocks: [
             {
               type: "paragraph",
-              text: "Di bawah empat peran utama terdapat Staf dan Pembaca. Keduanya tetap masuk lewat Identity yang sama dan memakai Portal yang sama. Perbedaannya terletak pada cakupan aksi yang diizinkan sistem untuk mereka.",
+              text: "Selain empat peran utama di atas, ada juga peran Staf dan Pembaca. Keduanya masuk ke Portal yang sama di app.tampiloka.site, hanya saja tombol dan menu yang bisa diakses disesuaikan dengan kebutuhan tugasnya.",
             },
             {
               type: "table",
-              caption: "Sekilas peran dan panduan bacaannya",
-              headers: ["Peran", "Label di Portal", "Mulai dari"],
+              caption: "Daftar peran di Portal dan panduan yang disarankan",
+              headers: ["Peran", "Fokus Utama", "Mulai dari"],
               rows: [
-                ["owner", "Pemilik", "Panduan Pemilik & Manajer"],
-                ["admin", "Admin", "Panduan Pemilik & Manajer"],
-                ["manager", "Manajer", "Panduan Pemilik & Manajer"],
-                ["cashier", "Kasir", "Panduan Kasir & Dapur"],
-                ["kitchen", "Dapur", "Panduan Kasir & Dapur"],
-                ["staff", "Staf", "Panduan Kasir & Dapur (presensi & bantuan meja)"],
-                ["viewer", "Pembaca", "Baca sesuai kebutuhan; akses lihat-saja"],
+                ["Pemilik", "Kendali penuh outlet, tim, dan laporan usaha", "Panduan Pemilik & Manajer"],
+                ["Admin", "Pengelolaan outlet, menu, tim, dan laporan", "Panduan Pemilik & Manajer"],
+                ["Manajer", "Operasional harian, stok menu, dan rekap shift", "Panduan Pemilik & Manajer"],
+                ["Kasir", "Buka/tutup shift, pesanan, dan pembayaran", "Panduan Kasir & Dapur"],
+                ["Dapur", "Antrean masak dan status pesanan siap saji", "Panduan Kasir & Dapur"],
+                ["Staf", "Presensi kerja dan membantu panggilan meja", "Panduan Kasir & Dapur"],
+                ["Pembaca", "Memantau data dan laporan tanpa mengubah transaksi", "Baca sesuai kebutuhan"],
               ],
             },
             {
               type: "callout",
               tone: "info",
-              title: "Peran ditentukan saat undangan dibuat",
-              body: "Sampai saat ini Portal adalah pemilih workspace baca-saja (Bisnis / Layanan / Outlet) dan belum menyediakan formulir buat staf sendiri. Dukungan onboarding membuat undangan dan menetapkan peran lewat Identity. Rinciannya ada di halaman Aktivasi Akun.",
+              title: "Peran disiapkan saat akun diundang",
+              body: "Peran setiap anggota tim sudah diatur ketika akun dibuat dan dikirim melalui email undangan, sehingga Anda tinggal masuk ke Portal dan memilih outlet yang tersedia. Jika ingin menambah anggota tim baru atau mengubah peran, lihat langkahnya di halaman Aktivasi Akun atau hubungi tim onboarding Tampiloka.",
             },
           ],
         },
@@ -524,46 +514,46 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       locale: "en",
       title: "Tampiloka Product Overview",
       summary:
-        "Customer catalog, POS Portal, and Android/desktop apps in one platform.",
+        "Customer QR menu, cashier, kitchen screen, and outlet management in one place.",
       readingTimeMinutes: 5,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "system-architecture",
       sections: [
         {
-          id: "ecosystem-at-a-glance",
-          heading: "The Tampiloka Ecosystem",
+          id: "overview",
+          heading: "What Tampiloka Does for Your Business",
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka brings your customer catalog, cashier and kitchen POS, and outlet controls into one account.",
+              text: "Tampiloka helps Owners, Managers, Cashiers, and Kitchen teams run daily operations from one account—from customers scanning the table QR menu and orders arriving with alerts, to reading your sales summary at the end of a shift.",
             },
             {
               type: "visual",
               visualId: "system-architecture",
-              title: "The four production domains",
+              title: "How Tampiloka fits into your daily shift",
               caption:
-                "The marketing site, Identity for sign-in, the Workspace Portal for your team, and a per-outlet customer subdomain. All parts connect, and each part has one clear job.",
+                "Customers browse your QR menu at the table, orders arrive straight in your team Portal, and Owners or Managers review daily summaries.",
             },
             {
               type: "cards",
               columns: 3,
               items: [
                 {
-                  title: "Customer Catalog",
+                  title: "Customer QR Menu",
                   description:
-                    "Your outlet landing page on your customer subdomain. Customers open the QR menu, browse the menu and photos, then place an order.",
+                    "Customers scan the table QR code or open your outlet menu link to browse dishes, view photos, and place orders directly.",
                   icon: "store",
                 },
                 {
-                  title: "Workspace Portal",
+                  title: "Cashier & Kitchen Portal",
                   description:
-                    "Your team's workspace at app.tampiloka.site for cashier, orders, kitchen, menu, tables, bills, and staff.",
+                    "Your team's workspace at app.tampiloka.site for register sales, incoming orders, the kitchen queue, menus, tables, bills, and staff.",
                   icon: "monitor-smartphone",
                 },
                 {
-                  title: "Identity",
+                  title: "One Account Across Devices",
                   description:
-                    "One secure front door at auth.tampiloka.site for email verification, forgot password, and password reset.",
+                    "Open the Portal on a web browser, Android phone/tablet app, or Windows computer with the same account—including Google sign-in when linked.",
                   icon: "shield-check",
                 },
               ],
@@ -571,124 +561,119 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           ],
         },
         {
-          id: "four-production-domains",
-          heading: "The Four Production Domains",
+          id: "where-to-open",
+          heading: "Where Customers & Your Team Open Tampiloka",
           blocks: [
             {
               type: "paragraph",
-              text: "Each domain owns one job. The two you use daily are your outlet subdomain for customers and app.tampiloka.site for your team.",
+              text: "Day to day, you only need to remember two places: your outlet's QR menu link for customers, and the Portal at app.tampiloka.site for your team.",
             },
             {
               type: "table",
-              caption: "Production domains and their jobs",
-              headers: ["Domain", "Used for", "Who opens it"],
+              caption: "Where to open Tampiloka for each task",
+              headers: ["Place", "Used for", "Who opens it"],
               rows: [
                 [
-                  "tampiloka.site",
-                  "Marketing site, sign-in page, docs, privacy policy, and terms",
-                  "Visitors & prospective customers",
+                  "app.tampiloka.site (Web, Android app, Windows computer)",
+                  "Cashier register, incoming orders, kitchen screen, menu stock, tables, bills, and staff attendance",
+                  "Owner, Admin, Manager, Cashier, Kitchen, Staff",
                 ],
                 [
-                  "auth.tampiloka.site",
-                  "Secure sign-in (OAuth PKCE S256), email verification, forgot & reset password",
-                  "Owner, manager, cashier, kitchen, staff",
-                ],
-                [
-                  "app.tampiloka.site",
-                  "Universal Workspace Portal: Web, Android APK, and Windows desktop (Tauri)",
-                  "Your outlet team",
-                ],
-                [
-                  "<client>.clients.tampiloka.site",
-                  "Per-client customer landing & QR menu, with an isolated Turso DB + private R2 bucket",
+                  "Your outlet's QR menu link",
+                  "Showing menu items, food photos, and taking customer orders",
                   "Your outlet customers",
+                ],
+                [
+                  "tampiloka.site",
+                  "Product information and this help guide",
+                  "Visitors and team members looking up how-to guides",
                 ],
               ],
             },
             {
               type: "callout",
               tone: "demo",
-              title: "cafe.tampiloka.site is a demo, not production",
-              body: "cafe.tampiloka.site is a public interactive demo, clearly labeled Demo/Starter. Features you find there, such as catalog creation and policy settings, may not exist in the production Portal. Treat every grey demo-labeled box as practice material, not operating instructions for your outlet.",
+              title: "Want to practice first? Try cafe.tampiloka.site",
+              body: "Tampiloka offers a public practice site at cafe.tampiloka.site with sample data so you or new staff can test things out without touching your real outlet data. Some practice buttons there may look slightly different or may not appear in your live Portal.",
             },
           ],
         },
         {
-          id: "production-portal",
-          heading: "The Production Portal for the Outlet Team",
+          id: "portal-tabs",
+          heading: "Getting to Know the Portal Tabs",
           blocks: [
             {
               type: "paragraph",
-              text: "The production Portal runs the same workspace on web, Android, and desktop. Its tabs follow the shape of a shift: accept orders, serve them from the kitchen, manage the menu, then take payment.",
+              text: "Whether you use a web browser, the Android app, or a Windows computer, the Portal looks the same. Its tabs follow the natural flow of a shift so anyone can pick it up quickly.",
             },
             {
               type: "visual",
               visualId: "pos-anatomy-owner",
-              title: "Anatomy of the production Portal",
+              title: "Layout of the Portal tabs",
               caption:
-                "Kasir, Pesanan, Dapur, Menu, Meja, Tagihan, and Staf tabs. Owner, manager, cashier, and kitchen use the same view, with actions based on role.",
+                "Kasir, Pesanan, Dapur, Menu, Meja, Tagihan, and Staf tabs. Everyone sees the same clean layout, with actions tailored to their role.",
             },
             {
               type: "table",
-              caption: "Production Portal tabs and their jobs",
-              headers: ["Tab", "Main contents", "Used mainly by"],
+              caption: "What each Portal tab does",
+              headers: ["Tab", "Main purpose", "Used most by"],
               rows: [
-                ["Kasir", "Sales transactions at the register", "Cashier"],
-                ["Pesanan", "Incoming customer orders and table operations", "Cashier & manager"],
-                ["Dapur", "Kitchen work queue in progress", "Kitchen"],
-                ["Menu", "Mark sold out / reopen sales for owner, admin, manager", "Owner, admin, manager"],
-                ["Meja", "Table status and customer service", "Cashier"],
-                ["Tagihan", "Open bills through to paid", "Cashier & manager"],
-                ["Staf", "Staff attendance & table help requests", "Everyone on the team"],
+                ["Kasir", "Record walk-in sales at the register", "Cashier"],
+                ["Pesanan", "Accept or reject incoming QR menu orders and table requests", "Cashier & Manager"],
+                ["Dapur", "Track the food and drink queue from cooking to ready", "Kitchen"],
+                ["Menu", "Mark items sold out or reopen sales when stock is back", "Owner, Admin, Manager"],
+                ["Meja", "Check table status and serve guests", "Cashier"],
+                ["Tagihan", "Review open bills and take payments", "Cashier & Manager"],
+                ["Staf", "Staff attendance and customer table-help calls", "Whole team"],
               ],
             },
           ],
         },
         {
-          id: "how-it-connects",
-          heading: "One Shift from QR Menu to Report",
+          id: "daily-shift-flow",
+          heading: "One Shift from QR Menu to Daily Summary",
           blocks: [
             {
               type: "steps",
-              title: "From QR menu to report",
+              title: "From customer order to closing the shift",
               steps: [
                 {
-                  title: "Customer opens the QR menu",
+                  title: "Customer scans the QR menu",
                   description:
-                    "The customer opens your outlet landing on the customer subdomain, browses the menu, and orders from their table.",
+                    "Guests browse your menu and food photos on their phone, then send their order straight from the table.",
                 },
                 {
-                  title: "The order appears in the Portal",
+                  title: "Order arrives in the Portal with an alert",
                   description:
-                    "Your team sees the order in the Pesanan tab, accepts it, and kitchen units enter the Dapur queue.",
+                    "The cashier gets an order notification in the Pesanan tab, reviews it, and accepts it so items go straight to the Dapur queue.",
                 },
                 {
-                  title: "The kitchen completes units",
+                  title: "Kitchen prepares the items",
                   description:
-                    "The kitchen marks units done step by step. The cashier watches progress before billing the customer.",
+                    "Kitchen staff update items as they are prepared and ready to serve. The cashier can check progress anytime.",
                 },
                 {
-                  title: "Cashier bills and closes the shift",
+                  title: "Cashier takes payment and closes the shift",
                   description:
-                    "Customers pay bills in cash or cashless in the Tagihan tab. At shift end, the owner reads Rekap Shift / Ringkasan Harian.",
+                    "Guests pay by cash or QRIS/cashless in the Tagihan tab. Once the shift closes, Owners and Managers can read the Shift Summary and Daily Report.",
                 },
               ],
             },
             {
               type: "checklist",
-              title: "Before you keep reading",
+              title: "Ready to continue?",
               items: [
                 {
-                  label: "You know your customer subdomain",
-                  detail: "Your <client>.clients.tampiloka.site address, shared with customers via the QR menu.",
+                  label: "Your outlet QR menu is ready",
+                  detail: "Make sure table or counter QR codes point to your outlet's menu link.",
                 },
                 {
-                  label: "You know your team's front door",
-                  detail: "The team signs in via app.tampiloka.site. Password work happens at auth.tampiloka.site.",
+                  label: "You know where your team signs in",
+                  detail: "Your team opens app.tampiloka.site on a web browser, Android app, or Windows computer.",
                 },
                 {
-                  label: "You picked your role's track",
-                  detail: "Owner & Manager, or Cashier & Kitchen. Continue in the next track.",
+                  label: "You picked the guide for your role",
+                  detail: "Continue to the Owners & Managers or Cashiers & Kitchen guide next.",
                 },
               ],
             },
@@ -700,186 +685,181 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       slug: "architecture-domains",
       track: "getting-started",
       locale: "en",
-      title: "Multi-Tenant Architecture & Four Domains",
+      title: "How the Portal & Outlet Data Separation Work",
       summary:
-        "Four production domains and strict data isolation per outlet.",
-      readingTimeMinutes: 7,
-      lastUpdated: "2026-12-07",
+        "Where your team opens the Portal, how each outlet's data and photos stay separate, and how payment flows work.",
+      readingTimeMinutes: 6,
+      lastUpdated: "2026-12-08",
       leadVisual: "multi-tenant-isolation",
       sections: [
         {
-          id: "four-domains",
-          heading: "Four Domains, Four Responsibilities",
+          id: "portal-and-links",
+          heading: "Where to Open the Portal & Customer Menu",
           blocks: [
             {
               type: "paragraph",
-              text: "Tampiloka splits public pages, authentication, the team workspace, and per-outlet catalogs across four domains.",
+              text: "Tampiloka keeps the customer menu and your team's workspace separate so daily work stays clean and secure. Guests only see your outlet's menu, while register, kitchen, and report screens are only accessible to signed-in staff.",
             },
             {
               type: "visual",
               visualId: "system-architecture",
-              title: "Map of the four production domains",
+              title: "How the customer menu and team Portal connect",
               caption:
-                "tampiloka.site for the public, auth.tampiloka.site for identity, app.tampiloka.site for the team, and a customer subdomain per outlet.",
+                "Customers order from your QR menu, your team works in the Portal at app.tampiloka.site, and tampiloka.site hosts these guides.",
             },
             {
               type: "table",
-              caption: "The four production domains in detail",
-              headers: ["Domain", "Job", "Key note"],
+              caption: "Quick summary of the addresses you use",
+              headers: ["Address / App", "Purpose", "Daily tip"],
               rows: [
                 [
-                  "tampiloka.site",
-                  "Marketing, /auth/sign-in, /docs, /privacy, /terms",
-                  "Public front door; the sign-in page routes to Identity",
-                ],
-                [
-                  "auth.tampiloka.site",
-                  "Identity OAuth PKCE S256, email verification, /forgot-password, /reset-password",
-                  "The only place password matters happen",
-                ],
-                [
                   "app.tampiloka.site",
-                  "Universal Workspace Portal (Web + Android APK + Tauri Desktop)",
-                  "Your outlet team's daily workspace",
+                  "Daily team Portal via web browser, Android app, or Windows computer",
+                  "Bookmark it or install the app on your register and kitchen devices",
                 ],
                 [
-                  "<client>.clients.tampiloka.site",
-                  "Per-client customer landing & QR menu",
-                  "Its own Turso DB + private R2 bucket for that outlet",
+                  "Your outlet's QR menu",
+                  "Menu and ordering page for your customers",
+                  "Print QR codes for tables or place a standee by the counter",
+                ],
+                [
+                  "tampiloka.site",
+                  "Official website and help center",
+                  "Open anytime when training new staff or checking daily troubleshooting steps",
                 ],
               ],
             },
           ],
         },
         {
-          id: "tenant-isolation",
-          heading: "Isolation per Outlet",
+          id: "outlet-data-separation",
+          heading: "Each Outlet's Data & Photos Stay Separate",
           blocks: [
             {
               type: "paragraph",
-              text: "Every outlet is an isolated tenant: your outlet's data never mixes with another outlet's. Another outlet's menu, orders, bills, and product photos cannot be reached from your account or subdomain.",
+              text: "Even though many cafes, restaurants, and branches use Tampiloka, every outlet's data is kept completely separate. Your menu, food photos, daily orders, bills, and sales reports never mix with or appear in another outlet.",
             },
             {
               type: "visual",
               visualId: "multi-tenant-isolation",
-              title: "Outlet isolation on one platform",
+              title: "Every outlet has its own separate space",
               caption:
-                "Each client has its own Turso database and private R2 bucket. Cross-outlet leakage from any public surface is impossible by design.",
+                "Each outlet's menus, product photos, orders, and reports stay isolated so data never crosses between branches or businesses.",
             },
             {
               type: "callout",
               tone: "security",
-              title: "Product photos are private per outlet",
-              body: "Menu photos live in the outlet's private R2 bucket and are served only through signed URLs. Never treat an in-app photo link as a public link. Outlet photos are deliberately not open to the public.",
+              title: "Your menu photos stay private to your outlet",
+              body: "Every food and drink photo you upload belongs only to your outlet. Photos appear on your QR menu and inside your Portal, and in-app image links are not meant to be copied or shared publicly elsewhere.",
               items: [
-                "One private bucket per outlet, not a shared folder.",
-                "Photo access via signed URLs using the CAFE_MEDIA_SECRET.",
-                "A customer subdomain only shows its own outlet's catalog.",
+                "Each outlet's menu data and photos are stored separately, never in a shared folder.",
+                "Your QR menu only displays items belonging to your outlet.",
+                "Orders and sales reports can only be opened by team members assigned to your outlet.",
               ],
             },
             {
               type: "comparison",
               leftTitle: "Inside your outlet",
-              rightTitle: "Outside your outlet",
+              rightTitle: "Other outlets or businesses",
               rows: [
                 {
-                  topic: "Menu & photos",
-                  left: "Shown on the customer QR menu and the Portal Menu tab",
-                  right: "Never appears in another outlet's catalog",
+                  topic: "Menu & product photos",
+                  left: "Shown on your customer QR menu and in your Portal Menu tab",
+                  right: "Never appear in another outlet's menu",
                 },
                 {
                   topic: "Orders & bills",
                   left: "Only visible in your outlet team's Portal",
-                  right: "Cannot be opened by another outlet's account",
+                  right: "Cannot be viewed or opened by another outlet's account",
                 },
                 {
-                  topic: "Team accounts",
-                  left: "Sign in with the role assigned for this outlet",
-                  right: "Another outlet's role does not apply here",
+                  topic: "Team accounts & roles",
+                  left: "Work with the role assigned for your outlet",
+                  right: "Staff from another outlet cannot enter without permission",
                 },
               ],
             },
           ],
         },
         {
-          id: "secure-identity",
-          heading: "Identity for Every App",
+          id: "one-account-all-devices",
+          heading: "One Account Across Web, Android & Windows",
           blocks: [
             {
               type: "paragraph",
-              text: "Every app (web, Android, and desktop) signs in through the same Identity at auth.tampiloka.site. You don't create a separate password for each app.",
+              text: "Each team member uses one Tampiloka account to sign in on a web browser at app.tampiloka.site, the Android app, or a Windows computer. You never need a separate password for each device, and you can also use Google sign-in if your account is linked.",
             },
             {
               type: "steps",
-              title: "First sign-in after an invitation",
+              title: "Signing in for the first time",
               steps: [
                 {
-                  title: "Open the invitation from onboarding support",
+                  title: "Open your invitation email",
                   description:
-                    "Invitations and role assignments are created via Identity / Tampiloka onboarding support, then sent to your email.",
+                    "When your outlet is set up, Tampiloka onboarding support sends an invitation email to your address.",
                 },
                 {
-                  title: "Verify your email",
+                  title: "Activate your account from the email link",
                   description:
-                    "Click the verification link in the invitation email. Verification activates your account before your first sign-in.",
+                    "Click the verification link in the invitation email to activate your account and set your password.",
                 },
                 {
-                  title: "Sign in through the Portal",
+                  title: "Sign in to the Portal on your device",
                   description:
-                    "Open app.tampiloka.site and sign in. The Portal shows the read-only Bisnis / Layanan / Outlet workspace selector.",
+                    "Open app.tampiloka.site or the Android/Windows app, sign in, and pick the business and outlet prepared for you.",
                 },
                 {
-                  title: "Forgot your password? Return to Identity",
+                  title: "Forgot your password?",
                   description:
-                    "Use /forgot-password then /reset-password at auth.tampiloka.site. Do not look for a reset menu inside the Portal.",
+                    "Use the Forgot password link right on the sign-in screen to send a reset link to your email.",
                 },
               ],
             },
             {
               type: "callout",
               tone: "info",
-              title: "OAuth PKCE S256, no passwords stored in apps",
-              body: "Sign-in uses OAuth with PKCE S256: the app opens Identity's secure browser, receives a token, then returns to the Portal. Web, APK, and desktop sessions can therefore share one account safely.",
+              title: "Safe for shared cashier devices",
+              body: "When you sign in through Tampiloka's sign-in screen, your password is never saved in plain form on the device. At the end of a shift, simply sign out so the next cashier can sign in with their own account.",
             },
           ],
         },
         {
-          id: "demo-vs-production",
-          heading: "Telling Demo and Production Apart",
+          id: "payment-and-demo",
+          heading: "Pay Upfront vs Pay at the End & Practice Mode",
           blocks: [
             {
               type: "paragraph",
-              text: "The public demo at cafe.tampiloka.site uses sample data. Anyone can practice without a production account. The demo looks like the Portal, but the demo covers more, including catalog creation.",
+              text: "Every business serves guests differently. Tampiloka supports two main payment flows to match how your outlet runs: pay upfront when ordering, or pay at the end after guests finish dining.",
             },
             {
               type: "comparison",
-              leftTitle: "Production Portal: app.tampiloka.site",
-              rightTitle: "Demo / Starter: cafe.tampiloka.site",
-              leftBadge: "Production",
-              rightBadge: "Demo",
+              leftTitle: "Pay Upfront (When Ordering)",
+              rightTitle: "Pay at the End (After Dining)",
+              leftBadge: "Fast counter service",
+              rightBadge: "Table service",
               rows: [
                 {
-                  topic: "Catalog & menu",
-                  left: "Daily operations: Mark sold out / Reopen sales (owner/admin/manager)",
-                  right: "Create new menus, CSV import, photo upload",
+                  topic: "Best for",
+                  left: "Coffee shops, drink stalls, quick-service spots, and takeaway counters",
+                  right: "Sit-down cafes, family restaurants, and dine-in venues with table service",
                 },
                 {
-                  topic: "Settings",
-                  left: "Outlet ordering control and the ops profile",
-                  right: "PREPAY vs PAY_LATER, tax presets PB1 10%, PPN 11%, Service 5%",
+                  topic: "Cashier flow",
+                  left: "Guests pay by cash or QRIS/cashless right when the order is confirmed",
+                  right: "Orders go straight to the kitchen while the bill stays open until guests are ready to leave",
                 },
                 {
-                  topic: "Data",
-                  left: "Your outlet's real, isolated data",
-                  right: "Sample practice data, clearly labeled Demo/Starter",
+                  topic: "Additional orders",
+                  left: "Extra items are recorded as a new transaction and paid right away",
+                  right: "Guests can order multiple rounds and settle everything on one bill at the end",
                 },
               ],
             },
             {
               type: "callout",
               tone: "tip",
-              title: "Read the demo label before following steps",
-              body: "Throughout these docs, features that exist only in Demo/Starter always carry a demo-labeled callout. If a step is missing from your production Portal, you did nothing wrong because the feature is not in production yet.",
+              title: "Practice safely without affecting your live outlet",
+              body: "If you want to train a new cashier or explore features before opening hours, use the public practice site at cafe.tampiloka.site. It runs on sample data—some practice settings there may not appear in your live Portal, so don't worry if a few buttons differ.",
             },
           ],
         },
@@ -891,9 +871,9 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
       locale: "en",
       title: "Choose the Guide for Your Role",
       summary:
-        "Reading order for owners, managers, cashiers, and kitchen teams.",
+        "Practical reading order for owners, managers, cashiers, and kitchen teams.",
       readingTimeMinutes: 4,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
       leadVisual: "role-picker-cards",
       sections: [
         {
@@ -902,41 +882,41 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "paragraph",
-              text: "Start with the guide closest to your daily work. You can read the other sections anytime.",
+              text: "Start with the guide that matches your daily job. You can always read the other guides whenever you need to.",
             },
             {
               type: "visual",
               visualId: "role-picker-cards",
               title: "The four main roles at an outlet",
               caption:
-                "Owner, Manager, Cashier, and Kitchen each get their own reading guide, with Staff and Viewer as supporting roles.",
+                "Owner, Manager, Cashier, and Kitchen each have their own reading path, with Staff and Viewer as supporting roles.",
             },
             {
               type: "cards",
               columns: 2,
               items: [
                 {
-                  title: "Owner (Pemilik)",
+                  title: "Owner",
                   description:
-                    "Activates the account, controls the outlet, reviews shift reports, and makes sure the team works with the right roles.",
+                    "Activates accounts, manages outlet controls, reviews daily shift reports, and ensures everyone on the team has the right role.",
                   icon: "crown",
                 },
                 {
-                  title: "Admin & Manager (Manajer)",
+                  title: "Admin & Manager",
                   description:
-                    "Runs the outlet day to day: opening and closing ordering, marking menus sold out, and reading shift summaries.",
+                    "Runs daily outlet operations: turning online ordering on or off, marking items sold out, and checking shift summaries.",
                   icon: "building-2",
                 },
                 {
-                  title: "Cashier (Kasir)",
+                  title: "Cashier",
                   description:
-                    "Opens the shift, accepts orders, takes payments, and closes the shift with cash reconciliation.",
+                    "Opens the shift with starting cash, accepts orders, takes cash or QRIS/cashless payments, and closes the shift with a cash count.",
                   icon: "calculator",
                 },
                 {
-                  title: "Kitchen (Dapur)",
+                  title: "Kitchen",
                   description:
-                    "Works the kitchen unit queue from incoming order to done, and flags units that are ready.",
+                    "Follows the incoming order queue, prepares food and drinks, and marks items ready to serve.",
                   icon: "chef-hat",
                 },
               ],
@@ -949,48 +929,48 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
           blocks: [
             {
               type: "steps",
-              title: "If you are an owner or manager",
+              title: "If you are an Owner or Manager",
               steps: [
                 {
-                  title: "Read this page and the domains page",
+                  title: "Read Product Overview & How the Portal Works",
                   description:
-                    "Understand the four-domain map and per-outlet isolation first, so the next pages' terms feel familiar.",
+                    "Get comfortable with the QR menu flow, Portal tabs, and how each outlet's data stays separate.",
                 },
                 {
-                  title: "Account activation & invitations",
+                  title: "Account Activation & Team Invitations",
                   description:
-                    "Learn how your account and your team's accounts are activated, including first-time email verification.",
+                    "Follow the steps to activate your account from the invitation email and make sure your team can sign in.",
                 },
                 {
-                  title: "Outlet controls, then menu, then team",
+                  title: "Set up Outlet, Menu, Team, then Shift Reports",
                   description:
-                    "Continue with the ordering toggle, menu and stock, team and roles, and finally shift reports. The order matches day one of operations.",
+                    "Read Outlet Controls, Menu & Stock, Team & Roles, and Shift Reports in order—this matches your day-one setup.",
                 },
                 {
-                  title: "Then peek at the Cashier & Kitchen track",
+                  title: "Skim the Cashiers & Kitchen guide",
                   description:
-                    "You don't need this track on day one, but it helps when you train a new cashier or check the kitchen queue.",
+                    "Helpful when training a new cashier or checking how the kitchen queue moves during peak hours.",
                 },
               ],
             },
             {
               type: "steps",
-              title: "If you are a cashier or kitchen crew",
+              title: "If you are a Cashier or Kitchen Team Member",
               steps: [
                 {
-                  title: "Jump to the Cashier & Kitchen track",
+                  title: "Jump straight to the Cashiers & Kitchen guide",
                   description:
-                    "Start with installing the apps (web, APK, desktop) and the correct sign-in steps for your account.",
+                    "Start with opening or installing the app (web browser, Android app, or Windows computer) and signing in.",
                 },
                 {
-                  title: "Follow one full shift",
+                  title: "Follow one full shift in order",
                   description:
-                    "Open the shift, accept and process orders, take payment, then close the shift in that track's page order.",
+                    "Read Open Shift, Incoming Orders, Kitchen Workflow, Bills & Payments, and Close Shift in sequence.",
                 },
                 {
-                  title: "Come back here when terms confuse you",
+                  title: "Bookmark Daily Operations Troubleshooting",
                   description:
-                    "The product overview and domains pages are a quick reference whenever you need context.",
+                    "Keep it handy if the register is locked, order notifications go quiet, or something needs a quick fix during rush hour.",
                 },
               ],
             },
@@ -998,31 +978,31 @@ export const GETTING_STARTED_PAGES: Record<DocsLocale, Record<string, DocsPageCo
         },
         {
           id: "supporting-roles",
-          heading: "Staff and Viewer",
+          heading: "Staff and Viewer Roles",
           blocks: [
             {
               type: "paragraph",
-              text: "Below the four main roles sit Staff and Viewer. Both still sign in through the same Identity and use the same Portal. The difference is the actions the system allows each role to take.",
+              text: "Alongside the four main roles, Tampiloka also includes Staff and Viewer roles. Everyone signs in to the same Portal at app.tampiloka.site, with buttons and menus matched to what each role needs.",
             },
             {
               type: "table",
-              caption: "Roles at a glance and their reading track",
-              headers: ["Role", "Portal label", "Start from"],
+              caption: "Portal roles and where to start reading",
+              headers: ["Role", "Main Focus", "Start from"],
               rows: [
-                ["owner", "Pemilik (Owner)", "Owner & Manager track"],
-                ["admin", "Admin", "Owner & Manager track"],
-                ["manager", "Manajer (Manager)", "Owner & Manager track"],
-                ["cashier", "Kasir (Cashier)", "Cashier & Kitchen track"],
-                ["kitchen", "Dapur (Kitchen)", "Cashier & Kitchen track"],
-                ["staff", "Staf (Staff)", "Cashier & Kitchen track (attendance & table help)"],
-                ["viewer", "Pembaca (Viewer)", "Read as needed; view-only access"],
+                ["Owner", "Full outlet control, team setup, and business reports", "Owners & Managers guide"],
+                ["Admin", "Outlet management, menus, team, and reports", "Owners & Managers guide"],
+                ["Manager", "Daily operations, menu stock, and shift summaries", "Owners & Managers guide"],
+                ["Cashier", "Open/close shifts, orders, and payments", "Cashiers & Kitchen guide"],
+                ["Kitchen", "Cooking queue and ready-to-serve status", "Cashiers & Kitchen guide"],
+                ["Staff", "Attendance and responding to table-help calls", "Cashiers & Kitchen guide"],
+                ["Viewer", "Reviewing data and reports without editing transactions", "Read as needed"],
               ],
             },
             {
               type: "callout",
               tone: "info",
-              title: "Roles are set when the invitation is created",
-              body: "For now the Portal is a read-only workspace selector (Bisnis / Layanan / Outlet) with no self-serve create-staff form. Onboarding support creates invitations and assigns roles via Identity. Details are on the Account Activation page.",
+              title: "Roles are set when accounts are invited",
+              body: "Each team member's role is assigned when their account is created and sent via email invitation, so you simply sign in to the Portal and select your outlet. To add new staff or update a role, check the Account Activation guide or contact Tampiloka onboarding support.",
             },
           ],
         },

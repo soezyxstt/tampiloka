@@ -46,29 +46,47 @@ const tOf =
 
 /* ── cashier-kitchen-state-machine ─────────────────────────────────────── */
 
-const KITCHEN_ANNOTATIONS: ScreenshotAnnotation[] = [
-  {
-    n: 1, tone: "amber",
-    title: { id: "Kolom baru (REQUESTED)", en: "New column (REQUESTED)" },
-    body: { id: "Pesanan masuk muncul di sini. Kasir/dapur menekan Terima pesanan untuk memasukkannya ke antrean kerja.", en: "Incoming orders land here. Cashier/kitchen taps Accept order to move them into the work queue." },
-    box: { x: 3, y: 20, w: 30, h: 62 }, pin: { x: 7, y: 14 },
-    detail: "Terima pesanan",
-  },
-  {
-    n: 2, tone: "blue",
-    title: { id: "Kolom disiapkan (PREPARING)", en: "Preparing column (PREPARING)" },
-    body: { id: "Tombol Siapkan memulai pengerjaan. Status item berubah lewat tombol ini dan tidak berpindah otomatis.", en: "Prepare starts the work. Items change status only through this button and never skip ahead." },
-    box: { x: 35, y: 20, w: 30, h: 62 }, pin: { x: 50, y: 13 },
-    detail: "Siapkan → Siap Saji",
-  },
-  {
-    n: 3, tone: "emerald",
-    title: { id: "Kolom siap (READY)", en: "Ready column (READY)" },
-    body: { id: "Siap Saji menandai makanan jadi. Tombol Diambil/Diantar menutup item saat diserahkan ke pelanggan.", en: "Ready marks the food as done. Picked-up / Delivered closes the item on handover to the customer." },
-    box: { x: 68, y: 20, w: 29, h: 62 }, pin: { x: 93, y: 14 },
-    detail: "Diambil · Diantar",
-  },
-];
+function getKitchenAnnotations(locale: DocsLocale): ScreenshotAnnotation[] {
+  const t = tOf(locale);
+  return [
+    {
+      n: 1,
+      tone: "amber",
+      title: { id: "Kolom Pesanan Baru", en: "New Orders Column" },
+      body: {
+        id: "Pesanan masuk muncul di sini. Kasir atau dapur menekan Terima pesanan untuk memasukkannya ke antrean kerja.",
+        en: "Incoming orders land here. Cashier or kitchen taps Accept order to move them into the work queue.",
+      },
+      box: { x: 3, y: 20, w: 30, h: 62 },
+      pin: { x: 7, y: 14 },
+      detail: t("Terima pesanan", "Accept order"),
+    },
+    {
+      n: 2,
+      tone: "blue",
+      title: { id: "Kolom Disiapkan", en: "Preparing Column" },
+      body: {
+        id: "Tombol Siapkan memulai pengerjaan. Status pesanan berubah lewat tombol ini dan tidak berpindah otomatis.",
+        en: "Prepare starts the work. Order status changes only through this button and never skips ahead.",
+      },
+      box: { x: 35, y: 20, w: 30, h: 62 },
+      pin: { x: 50, y: 13 },
+      detail: t("Siapkan → Siap Saji", "Prepare → Ready"),
+    },
+    {
+      n: 3,
+      tone: "emerald",
+      title: { id: "Kolom Siap Saji", en: "Ready Column" },
+      body: {
+        id: "Siap Saji menandai makanan sudah jadi. Tombol Diambil / Diantar menutup pesanan saat diserahkan ke pelanggan.",
+        en: "Ready marks the food as done. Picked up / Delivered closes the order on handover to the customer.",
+      },
+      box: { x: 68, y: 20, w: 29, h: 62 },
+      pin: { x: 93, y: 14 },
+      detail: t("Diambil · Diantar", "Picked up · Delivered"),
+    },
+  ];
+}
 
 export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
   const t = tOf(locale);
@@ -87,10 +105,10 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
             "Layar dapur demo dengan kolom status pesanan",
             "Demo kitchen screen with order status columns",
           )}
-          annotations={KITCHEN_ANNOTATIONS}
+          annotations={getKitchenAnnotations(locale)}
           ariaLabel={t(
-            "Layar dapur demo dengan kolom REQUESTED, PREPARING, dan READY",
-            "Demo kitchen screen with REQUESTED, PREPARING, and READY columns",
+            "Layar dapur demo dengan kolom Pesanan baru, Disiapkan, dan Siap saji",
+            "Demo kitchen screen with New orders, Preparing, and Ready columns",
           )}
         >
           <DemoPosKitchenMock locale={locale} />
@@ -109,12 +127,54 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
   }
 
   const states = [
-    { code: "REQUESTED", label: t("Pesanan masuk", "Order in"), fill: "#fffbeb", stroke: "#f59e0b", button: t("Terima pesanan", "Accept order") },
-    { code: "HELD_FOR_PAYMENT", label: t("Menunggu bayar", "Awaiting payment"), fill: "#eff6ff", stroke: "#3b82f6", button: "PREPAY" },
-    { code: "QUEUED", label: t("Antre dapur", "Kitchen queue"), fill: "#ffffff", stroke: "#94a3b8", button: t("Masuk antrean", "Enter queue") },
-    { code: "PREPARING", label: t("Sedang disiapkan", "Preparing"), fill: "#eff6ff", stroke: "#2563eb", button: t("Siapkan", "Prepare") },
-    { code: "READY", label: t("Siap saji", "Ready to serve"), fill: "#f0fdf4", stroke: "#22c55e", button: t("Siap Saji", "Ready") },
-    { code: "DONE", label: t("Diambil / Diantar", "Picked up / Delivered"), fill: "#f0fdf4", stroke: "#15803d", button: t("Diambil / Diantar", "Picked up / Delivered") },
+    {
+      id: "new",
+      title: t("Pesanan baru", "New order"),
+      lines: [t("Baru masuk", "Just arrived")],
+      fill: "#fffbeb",
+      stroke: "#f59e0b",
+      button: t("Terima pesanan", "Accept order"),
+    },
+    {
+      id: "payment",
+      title: t("Menunggu bayar", "Awaiting payment"),
+      lines: [t("Bayar di awal", "Pay upfront")],
+      fill: "#eff6ff",
+      stroke: "#3b82f6",
+      button: t("Konfirmasi bayar", "Confirm payment"),
+    },
+    {
+      id: "queue",
+      title: t("Antrean dapur", "Kitchen queue"),
+      lines: [t("Siap dikerjakan", "Ready to cook")],
+      fill: "#ffffff",
+      stroke: "#94a3b8",
+      button: t("Masuk antrean", "Enter queue"),
+    },
+    {
+      id: "preparing",
+      title: t("Disiapkan", "Preparing"),
+      lines: [t("Sedang dibuat", "Being made")],
+      fill: "#eff6ff",
+      stroke: "#2563eb",
+      button: t("Siapkan", "Prepare"),
+    },
+    {
+      id: "ready",
+      title: t("Siap saji", "Ready to serve"),
+      lines: [t("Sudah jadi", "Ready to go")],
+      fill: "#f0fdf4",
+      stroke: "#22c55e",
+      button: t("Siap Saji", "Mark ready"),
+    },
+    {
+      id: "done",
+      title: t("Selesai", "Completed"),
+      lines: [t("Diambil / Diantar", "Picked up /"), t("ke pelanggan", "Delivered")],
+      fill: "#f0fdf4",
+      stroke: "#15803d",
+      button: t("Serahkan", "Hand over"),
+    },
   ] as const;
 
   return (
@@ -122,26 +182,24 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
       <SvgDiagram
         viewBox="0 0 960 446"
         label={t(
-          "Diagram status pesanan: REQUESTED ke HELD_FOR_PAYMENT khusus PREPAY, lalu QUEUED, PREPARING, READY, hingga DELIVERED atau PICKED_UP; CANCELLED bercabang dari QUEUED dan PREPARING.",
-          "Order status diagram: REQUESTED to HELD_FOR_PAYMENT for PREPAY only, then QUEUED, PREPARING, READY, to DELIVERED or PICKED_UP; CANCELLED branches from QUEUED and PREPARING.",
+          "Diagram status pesanan: Pesanan baru ke Menunggu bayar khusus bayar di awal, lalu Antrean dapur, Disiapkan, Siap saji, hingga Selesai; Dibatalkan bercabang dari Antrean dapur dan Disiapkan.",
+          "Order status diagram: New order to Awaiting payment for pay-upfront only, then Kitchen queue, Preparing, Ready to serve, to Completed; Cancelled branches from Kitchen queue and Preparing.",
         )}
       >
         <MarkerDefs idPrefix="sm" />
         {states.map((s, i) => {
           const x = 20 + i * 156;
           const w = 140;
-          const isDone = s.code === "DONE";
+          const isDone = s.id === "done";
           return (
-            <g key={s.code}>
+            <g key={s.id}>
               <SvgNode
                 x={x} y={60} w={w} h={98}
-                title={isDone ? t("Selesai", "Done") : s.code}
-                lines={isDone ? ["DELIVERED", "PICKED_UP"] : [s.label]}
+                title={s.title}
+                lines={[...s.lines]}
                 fill={s.fill} stroke={s.stroke}
-                titleSize={s.code === "HELD_FOR_PAYMENT" ? 11.5 : isDone ? 15 : 14}
+                titleSize={s.id === "payment" ? 13 : 14}
                 lineSize={11}
-                monoTitle={!isDone}
-                monoLines={isDone}
               />
               {/* Portal button pill */}
               <rect x={x} y={172} width={w} height={30} rx={15} fill={isDone ? "#15803d" : "#0f172a"} />
@@ -158,18 +216,18 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
           );
         })}
 
-        {/* PAY_LATER bypass arc REQUESTED -> QUEUED */}
+        {/* Pay-later bypass arc New order -> Kitchen queue */}
         <SvgArrow idPrefix="sm" d="M 90 60 Q 90 32 158 32 L 334 32 Q 402 34 402 56" color="blue" dashed width={2} />
-        <SvgLabel x={246} y={24} text={t("PAY_LATER: langsung QUEUED", "PAY_LATER: straight to QUEUED")} size={11.5} weight={700} mono fill="#2563eb" />
+        <SvgLabel x={246} y={24} text={t("Bayar di akhir: langsung ke Antrean dapur", "Pay later: straight to Kitchen queue")} size={11.5} weight={700} fill="#2563eb" />
 
         {/* Cancelled branch */}
         <SvgArrow idPrefix="sm" d="M 402 202 Q 402 264 432 278" color="red" dashed width={2.2} />
         <SvgArrow idPrefix="sm" d="M 558 202 Q 558 264 544 278" color="red" dashed width={2.2} />
         <SvgNode
-          x={370} y={282} w={220} h={76}
-          title="CANCELLED"
-          lines={[t("Batalkan item", "Cancel item"), "owner · admin · manager"]}
-          fill="#fef2f2" stroke="#ef4444" titleSize={15} lineSize={11} monoTitle dashed
+          x={360} y={282} w={240} h={76}
+          title={t("Dibatalkan", "Cancelled")}
+          lines={[t("Batalkan pesanan", "Cancel order"), t("Pemilik · Admin · Manajer", "Owner · Admin · Manager")]}
+          fill="#fef2f2" stroke="#ef4444" titleSize={15} lineSize={11} dashed
         />
         <SvgLabel x={370} y={254} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
         <SvgLabel x={604} y={254} text={t("batalkan", "cancel")} size={11} weight={700} fill="#b91c1c" />
@@ -208,19 +266,19 @@ export function CashierKitchenStateMachine({ locale }: { locale: DocsLocale }) {
 export function RolePickerCards({ locale }: { locale: DocsLocale }) {
   const t = tOf(locale);
   const cards: Array<{
+    key: string;
     icon: typeof Crown;
     accent: string;
     title: string;
-    role: string;
     body: string;
     href: string;
     lock?: boolean;
   }> = [
     {
+      key: "owner",
       icon: Crown,
       accent: "bg-emerald-100 text-emerald-700",
-      title: t("Pemilik / Owner", "Owner"),
-      role: "owner",
+      title: t("Pemilik Usaha", "Owner"),
       body: t(
         "Aktifkan akun lewat undangan, kendalikan outlet, dan baca laporan shift.",
         "Activate your account from an invite, control the outlet, and read shift reports.",
@@ -228,21 +286,21 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
       href: "/docs/owner-manager/account-activation",
     },
     {
+      key: "admin-manager",
       icon: ShieldCheck,
       accent: "bg-blue-100 text-blue-700",
       title: t("Admin & Manajer", "Admins & Managers"),
-      role: "admin · manager",
       body: t(
-        "Kelola tim, menu, dan kebijakan outlet bersama pemilik, tanpa akses penuh owner.",
+        "Kelola tim, menu, dan kebijakan outlet bersama pemilik, tanpa akses penuh pemilik.",
         "Manage team, menu, and outlet policies with the owner, without full owner access.",
       ),
       href: "/docs/owner-manager/team-roles",
     },
     {
+      key: "cashier",
       icon: Store,
       accent: "bg-amber-100 text-amber-700",
       title: t("Kasir", "Cashier"),
-      role: "cashier",
       body: t(
         "Pasang aplikasi, buka shift dengan modal awal, buat dan lunasi pesanan.",
         "Install the app, open a shift with the float, create and settle orders.",
@@ -250,24 +308,24 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
       href: "/docs/cashier-kitchen/install-and-sign-in",
     },
     {
+      key: "kitchen",
       icon: ChefHat,
       accent: "bg-rose-100 text-rose-700",
       title: t("Dapur & Bar", "Kitchen & Bar"),
-      role: "kitchen",
       body: t(
-        "Ikuti antrean REQUESTED → PREPARING → READY, lalu serahkan pesanan selesai.",
-        "Work the REQUESTED → PREPARING → READY queue, then hand over finished orders.",
+        "Ikuti antrean pesanan baru → disiapkan → siap saji, lalu serahkan pesanan selesai.",
+        "Follow the queue from new order → preparing → ready to serve, then hand over finished orders.",
       ),
       href: "/docs/cashier-kitchen/kitchen-workflow",
     },
     {
+      key: "internal",
       icon: Building2,
       accent: "bg-slate-200 text-slate-700",
       title: t("Tim Internal Tampiloka", "Tampiloka Internal Team"),
-      role: "internal",
       body: t(
-        "Operator & engineer: arsitektur, onboarding klien, secret, dan runbook insiden.",
-        "Operators & engineers: architecture, client onboarding, secrets, and incident runbooks.",
+        "Panduan khusus tim operasional internal Tampiloka untuk pengaturan cabang dan dukungan teknis.",
+        "Internal guide for the Tampiloka operations team covering branch setup and technical support.",
       ),
       href: "/docs/internal/architecture-and-domains",
       lock: true,
@@ -279,7 +337,7 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
         const Icon = card.icon;
         return (
           <a
-            key={card.role}
+            key={card.key}
             href={card.href}
             className={`group rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22c55e] hover:shadow-[0_14px_30px_rgba(21,128,61,0.16)] ${
               card.lock ? "sm:col-span-2 lg:col-span-1" : ""
@@ -295,9 +353,6 @@ export function RolePickerCards({ locale }: { locale: DocsLocale }) {
                   {card.lock ? (
                     <Lock aria-hidden="true" className="h-3.5 w-3.5 text-red-600" />
                   ) : null}
-                </span>
-                <span className="block font-mono text-[10px] font-semibold text-slate-400">
-                  {card.role}
                 </span>
               </span>
             </span>
@@ -352,12 +407,12 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     category: "kitchen",
-    label: { id: "Siapkan item (PREPARING)", en: "Prepare items (PREPARING)" },
+    label: { id: "Mulai siapkan pesanan", en: "Start preparing orders" },
     allowed: ["owner", "admin", "manager", "kitchen"],
   },
   {
     category: "kitchen",
-    label: { id: "Tandai siap saji (READY)", en: "Mark ready (READY)" },
+    label: { id: "Tandai pesanan siap saji", en: "Mark orders ready to serve" },
     allowed: ["owner", "admin", "manager", "kitchen"],
   },
   {
@@ -454,21 +509,21 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
                 type="button"
                 aria-pressed={highlightRole === role}
                 onClick={() => setHighlightRole(highlightRole === role ? null : role)}
-                className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
                   highlightRole === role
                     ? "bg-[#15803d] text-white"
                     : "bg-[#f0fdf4] text-[#15803d] hover:bg-[#dcfce7]"
                 }`}
               >
-                {role}
+                {roleLabels[role]}
               </button>
             </span>
           ))}
         </div>
         <p className="mt-2 text-[11px] leading-snug text-slate-500">
           {t(
-            "“>” berarti peran di kiri mewarisi izin kanan untuk perintah di bawah. Cashier = kitchen: setara untuk banyak perintah operasional. Ketuk peran untuk menyorot kolomnya.",
-            "“>” means the left role inherits the right role's permissions for the commands below. Cashier = kitchen: equal for many operational commands. Tap a role to highlight its column.",
+            "“>” berarti peran di kiri mewarisi izin kanan untuk tugas di bawah. Kasir = Dapur: setara untuk banyak tugas operasional harian. Ketuk peran untuk menyorot kolomnya.",
+            "“>” means the left role inherits the right role's permissions for the tasks below. Cashier = Kitchen: equal for many daily operational tasks. Tap a role to highlight its column.",
           )}
         </p>
       </div>
@@ -510,7 +565,7 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
           <thead>
             <tr className="border-b border-slate-200 bg-[#f8fafc]">
               <th scope="col" className="px-3 py-2.5 text-[11px] font-extrabold tracking-wide text-slate-500 uppercase">
-                {t("Perintah", "Command")}
+                {t("Aktivitas", "Action")}
               </th>
               {ROLE_KEYS.map((role) => (
                 <th key={role} scope="col" className="px-1 py-2.5 text-center">
@@ -518,16 +573,13 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
                     type="button"
                     aria-pressed={highlightRole === role}
                     onClick={() => setHighlightRole(highlightRole === role ? null : role)}
-                    className={`rounded-md px-1.5 py-0.5 transition-colors ${
+                    className={`rounded-md px-2 py-1 transition-colors ${
                       highlightRole === role
                         ? "bg-[#15803d] text-white"
                         : "text-[#0f172a] hover:bg-[#dcfce7]"
                     }`}
                   >
                     <span className="block text-[11px] font-extrabold">{roleLabels[role]}</span>
-                    <span className={`block font-mono text-[9px] ${highlightRole === role ? "text-emerald-100" : "text-slate-400"}`}>
-                      {role}
-                    </span>
                   </button>
                 </th>
               ))}
@@ -567,8 +619,8 @@ export function InteractiveRoleMatrix({ locale }: { locale: DocsLocale }) {
       </div>
       <p className="text-[11px] leading-snug text-slate-500">
         {t(
-          "Matriks ini mengikuti command-rbac.ts. Jika tombol tidak tampil untuk peran Anda, izinnya tidak aktif; hubungi pemilik atau admin, jangan meminjam akun lain.",
-          "This matrix follows command-rbac.ts. If a button isn't shown for your role, that permission isn't enabled; ask an owner or admin instead of borrowing an account.",
+          "Hak akses di atas berlaku otomatis di setiap outlet agar pembagian tugas tim tetap rapi dan aman. Jika tombol tidak tampil untuk peran Anda, hubungi pemilik atau admin — jangan meminjam akun lain.",
+          "These permissions apply automatically at every outlet to keep team responsibilities clear and safe. If a button isn't shown for your role, ask an owner or admin instead of borrowing an account.",
         )}
       </p>
     </div>
@@ -640,18 +692,18 @@ export function TroubleshootingDecisionTree({ locale }: { locale: DocsLocale }) 
       label: t("Notifikasi tidak berbunyi", "Notifications are silent"),
       causeTitle: t("Penyebab umum", "Likely cause"),
       cause: t(
-        "Izin notifikasi browser/APK belum diberikan, perangkat mode senyap, atau aplikasi belum diperbarui.",
-        "Browser/APK notification permission hasn't been granted, the device is muted, or the app is out of date.",
+        "Izin notifikasi browser atau aplikasi Android belum diberikan, perangkat mode senyap, atau aplikasi belum diperbarui.",
+        "Browser or Android app notification permission hasn't been granted, the device is muted, or the app is out of date.",
       ),
       checkTitle: t("Periksa", "Check"),
       check: t(
-        "Uji satu pesanan contoh: adakah banner FCM? Periksa juga volume, mode Jangan Ganggu, dan versi aplikasi.",
-        "Test with one sample order: does an FCM banner appear? Also check volume, Do Not Disturb, and app version.",
+        "Uji satu pesanan contoh: apakah notifikasi pesanan masuk muncul di layar? Periksa juga volume, mode Jangan Ganggu, dan versi aplikasi.",
+        "Test with one sample order: does a new-order notification appear on screen? Also check volume, Do Not Disturb, and app version.",
       ),
       fixTitle: t("Atasi", "Fix"),
       fix: t(
-        "Izinkan notifikasi untuk Tampiloka, matikan mode senyap, lalu perbarui APK/desktop ke versi terakhir.",
-        "Allow notifications for Tampiloka, turn off silent mode, then update the APK/desktop to the latest version.",
+        "Izinkan notifikasi untuk Tampiloka, matikan mode senyap, lalu perbarui aplikasi Android atau komputer kasir ke versi terbaru.",
+        "Allow notifications for Tampiloka, turn off silent mode, then update the Android or cashier desktop app to the latest version.",
       ),
     },
     {
