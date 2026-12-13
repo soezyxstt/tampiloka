@@ -1,6 +1,6 @@
 ﻿import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
-import { getDb, isCloudflareWorkers } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { rateLimits } from "@/lib/db/schema";
 import { FormError } from "./service";
 export function checkOrigin(request: Request) {
@@ -13,7 +13,10 @@ function resolveClientIp(request: Request): string {
   if (process.env.VERCEL) {
     return request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || "shared";
   }
-  if (isCloudflareWorkers()) {
+  const isCloudflare =
+    process.env.HOSTING_PLATFORM === "cloudflare" ||
+    (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers");
+  if (isCloudflare) {
     const cfIp = request.headers.get("cf-connecting-ip")?.trim();
     if (cfIp) return cfIp;
   }
