@@ -9,7 +9,7 @@ assert.equal(new Set(images.map(([id]) => id)).size, images.length, 'Each image 
 assert.equal(new Set(images.map(([, name]) => name)).size, images.length, 'Image names must be unique');
 const origin = process.env.MARKETING_ORIGIN || process.argv[2] || 'http://localhost:3000';
 const seoOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://tampiloka.site').origin;
-const generatedDir = fileURLToPath(new URL('../public/generated/', import.meta.url));
+const generatedDir = fileURLToPath(new URL('../assets/generated/', import.meta.url));
 const routePairs = [
   ['/', '/en'],
   ['/layanan', '/en/services'],

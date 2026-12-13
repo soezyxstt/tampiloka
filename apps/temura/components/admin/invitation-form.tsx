@@ -116,12 +116,15 @@ const TEMPLATES: Record<string, { label: string; text: string }> = {
 function HeroUploader({
   value,
   onChange,
+  uploading,
+  onUploadingChange,
 }: {
   value: string;
   onChange: (url: string) => void;
+  uploading: boolean;
+  onUploadingChange: (uploading: boolean) => void;
 }) {
   const [file, setFile] = useState<File | null>(null);
-  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,12 +133,12 @@ function HeroUploader({
     onClientUploadComplete: (res) => {
       const url = res?.[0]?.ufsUrl ?? res?.[0]?.url ?? "";
       onChange(url);
-      setUploading(false);
+      onUploadingChange(false);
       setDone(true);
     },
     onUploadError: (err) => {
       setError(err.message);
-      setUploading(false);
+      onUploadingChange(false);
     },
   });
 
@@ -145,8 +148,12 @@ function HeroUploader({
     setFile(f);
     setDone(false);
     setError(null);
-    setUploading(true);
-    await startUpload([f]);
+    onUploadingChange(true);
+    try {
+      await startUpload([f]);
+    } catch {
+      onUploadingChange(false);
+    }
   }
 
   return (
@@ -219,6 +226,7 @@ export function InvitationForm({ tiers }: { tiers: { id: number; name: string; c
   const [templateKey, setTemplateKey] = useState("");
   const [openingText, setOpeningText] = useState("");
   const [heroUrl, setHeroUrl] = useState("");
+  const [heroUploading, setHeroUploading] = useState(false);
 
   function handleTemplateChange(key: string) {
     setTemplateKey(key);
@@ -461,7 +469,12 @@ export function InvitationForm({ tiers }: { tiers: { id: number; name: string; c
         <p className="text-xs text-stone-500">
           Foto akan diunggah langsung ke penyimpanan cloud. URL disimpan di database, bukan file-nya.
         </p>
-        <HeroUploader value={heroUrl} onChange={setHeroUrl} />
+        <HeroUploader
+          value={heroUrl}
+          onChange={setHeroUrl}
+          uploading={heroUploading}
+          onUploadingChange={setHeroUploading}
+        />
         <FieldError msgs={state.errors?.heroImageUrl} />
       </section>
 
@@ -495,11 +508,11 @@ export function InvitationForm({ tiers }: { tiers: { id: number; name: string; c
         </Link>
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || heroUploading}
           className="inline-flex items-center gap-2 rounded-lg bg-sage-green px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-sage-green/85 disabled:opacity-60"
         >
-          {pending && <Loader2 size={14} className="animate-spin" />}
-          {pending ? "Menyimpan…" : "Simpan Undangan"}
+          {(pending || heroUploading) && <Loader2 size={14} className="animate-spin" />}
+          {pending ? "Menyimpan…" : heroUploading ? "Mengunggah foto…" : "Simpan Undangan"}
         </button>
       </div>
     </form>

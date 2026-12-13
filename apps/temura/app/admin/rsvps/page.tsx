@@ -5,9 +5,11 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { RsvpFilterSelect } from "@/components/admin/rsvp-filter-select";
 import { RsvpVisibilityToggle } from "@/components/admin/rsvp-visibility-toggle";
-import { Download, MessageCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, MessageCircle } from "lucide-react";
 
 export const metadata = { title: "RSVP Tamu — Temura" };
+
+const PAGE_SIZE = 50;
 
 const ATTENDANCE = {
   ATTENDING: { label: "Hadir", cls: "bg-emerald-100 text-emerald-700" },
@@ -18,49 +20,87 @@ const ATTENDANCE = {
 
 type AttendanceKey = keyof typeof ATTENDANCE;
 
+function buildPageHref(page: number, invitationId?: string): string {
+  const params = new URLSearchParams();
+  if (invitationId) params.set("invitationId", invitationId);
+  if (page > 1) params.set("page", String(page));
+  const qs = params.toString();
+  return qs ? `/admin/rsvps?${qs}` : "/admin/rsvps";
+}
+
 export default async function RsvpsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ invitationId?: string }>;
+  searchParams: Promise<{ invitationId?: string; page?: string }>;
 }) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
 
-  const { invitationId } = await searchParams;
+  const { invitationId, page: pageParam } = await searchParams;
+  const parsedPage = Number.parseInt(pageParam ?? "1", 10);
+  const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const userId = session.user.id;
 
-  const [invitations, rsvps] = await Promise.all([
+  const rsvpWhere = {
+    ...(invitationId ? { invitationId } : {}),
+    invitation: { ownerId: userId },
+  };
+
+  const [invitations, groupedStats, rsvps] = await Promise.all([
     prisma.invitation.findMany({
       where: { ownerId: userId },
       select: { id: true, title: true },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.rsvp.groupBy({
+      by: ["attendance"],
+      where: rsvpWhere,
+      _count: { _all: true },
+      _sum: { partySize: true },
+    }),
     prisma.rsvp.findMany({
-      where: {
-        ...(invitationId ? { invitationId } : {}),
-        invitation: { ownerId: userId },
-      },
-      orderBy: { createdAt: "desc" },
+      where: rsvpWhere,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (currentPage - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
       select: {
-        id: true, guestName: true, attendance: true, partySize: true,
-        message: true, createdAt: true, isPublic: true,
+        id: true,
+        guestName: true,
+        attendance: true,
+        partySize: true,
+        message: true,
+        createdAt: true,
+        isPublic: true,
         invitation: { select: { title: true } },
       },
     }),
   ]);
 
-  // Aggregate stats
+  // Server-side aggregated stats across all matching RSVPs
   const stats = {
-    attending: rsvps.filter((r) => r.attendance === "ATTENDING").length,
-    declined: rsvps.filter((r) => r.attendance === "DECLINED").length,
-    maybe: rsvps.filter((r) => r.attendance === "MAYBE").length,
-    totalGuests: rsvps.reduce(
-      (sum, r) => sum + (r.attendance === "ATTENDING" ? r.partySize : 0),
-      0,
-    ),
+    total: 0,
+    attending: 0,
+    declined: 0,
+    maybe: 0,
+    totalGuests: 0,
   };
+  for (const row of groupedStats) {
+    stats.total += row._count._all;
+    if (row.attendance === "ATTENDING") {
+      stats.attending = row._count._all;
+      stats.totalGuests = row._sum.partySize ?? 0;
+    } else if (row.attendance === "DECLINED") {
+      stats.declined = row._count._all;
+    } else if (row.attendance === "MAYBE") {
+      stats.maybe = row._count._all;
+    }
+  }
 
-  const exportHref = `/admin/rsvps/export${invitationId ? `?invitationId=${invitationId}` : ""}`;
+  const totalPages = Math.max(1, Math.ceil(stats.total / PAGE_SIZE));
+  if (currentPage > totalPages) {
+    redirect(buildPageHref(totalPages, invitationId));
+  }
+  const exportHref = `/admin/rsvps/export${invitationId ? `?invitationId=${encodeURIComponent(invitationId)}` : ""}`;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -69,7 +109,7 @@ export default async function RsvpsPage({
         <div>
           <h1 className="text-2xl font-semibold text-stone-900">RSVP Tamu</h1>
           <p className="mt-0.5 text-sm text-stone-500">
-            {rsvps.length} respons
+            {stats.total} respons
             {invitationId && invitations.find((i) => i.id === invitationId)
               ? ` — ${invitations.find((i) => i.id === invitationId)!.title}`
               : " dari semua undangan"}
@@ -217,6 +257,44 @@ export default async function RsvpsPage({
               </tbody>
             </table>
           </div>
+
+          {totalPages > 1 && (
+            <div className="flex items-center justify-between border-t border-stone-100 bg-primary-cream/60 px-5 py-3 text-xs text-stone-600">
+              <span>
+                Halaman {currentPage} dari {totalPages} ({stats.total} total RSVP)
+              </span>
+              <div className="flex items-center gap-2">
+                {currentPage > 1 ? (
+                  <Link
+                    href={buildPageHref(currentPage - 1, invitationId)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-medium text-stone-700 transition hover:bg-stone-50"
+                  >
+                    <ChevronLeft size={14} />
+                    Sebelumnya
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-stone-400">
+                    <ChevronLeft size={14} />
+                    Sebelumnya
+                  </span>
+                )}
+                {currentPage < totalPages ? (
+                  <Link
+                    href={buildPageHref(currentPage + 1, invitationId)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-medium text-stone-700 transition hover:bg-stone-50"
+                  >
+                    Berikutnya
+                    <ChevronRight size={14} />
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-stone-400">
+                    Berikutnya
+                    <ChevronRight size={14} />
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, MotionConfig, useAnimationControls, useReducedMotion } from "motion/react";
 import { Clock3, MapPin, Search, X, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -75,29 +75,51 @@ function ScrollReveal({children,className="",delay=0,as="div"}:{children:React.R
   },[controls,delay,reducedMotion]);
   return <Tag ref={(node:HTMLElement|null)=>{element.current=node;}} className={`scroll-reveal ${className}`} data-scroll-reveal="" data-reveal-delay={delay*80} initial={false} animate={controls} onFocusCapture={()=>{revealed.current=true;controls.stop();controls.set({opacity:1,y:0});}}>{children}</Tag>;
 }
+const noopSubscribe = () => () => {};
+let cachedDefaultCategory: "Sarapan" | "Semua Menu" | null = null;
+function getClientDefaultCategory(): "Sarapan" | "Semua Menu" {
+  if (cachedDefaultCategory === null) {
+    cachedDefaultCategory = defaultMenuCategory(new Date());
+  }
+  return cachedDefaultCategory;
+}
+function getServerDefaultCategory(): "Sarapan" | "Semua Menu" {
+  return "Semua Menu";
+}
+function subscribeMobile(callback: () => void) {
+  const screen = window.matchMedia("(max-width: 767px)");
+  screen.addEventListener("change", callback);
+  return () => screen.removeEventListener("change", callback);
+}
+function getMobileSnapshot() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+function getMobileServerSnapshot() {
+  return false;
+}
+
 export default function Home() {
-  const [category,setCategory]=useState("Semua Menu");
+  const autoCategory = useSyncExternalStore(
+    noopSubscribe,
+    getClientDefaultCategory,
+    getServerDefaultCategory,
+  );
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    getMobileSnapshot,
+    getMobileServerSnapshot,
+  );
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const category = selectedCategory ?? autoCategory;
+  const pageSize = isMobile ? 6 : 12;
   const [donutIndex,setDonutIndex]=useState(9);
   const [query,setQuery]=useState("");
   const [page,setPage]=useState(1);
-  const [pageSize,setPageSize]=useState(12);
-  useEffect(()=>{
-    const screen=window.matchMedia("(max-width: 767px)");
-    const update=()=>{setPageSize(screen.matches?6:12);setPage(1);};
-    const frame=requestAnimationFrame(update);
-    screen.addEventListener("change",update);
-    return()=>{cancelAnimationFrame(frame);screen.removeEventListener("change",update);};
-  },[]);
   const [searchOpen,setSearchOpen]=useState(false);
-  const interacted=useRef(false);
   const menuToolbar=useRef<HTMLDivElement>(null);
   const input=useRef<HTMLInputElement>(null);
   const searchButton=useRef<HTMLButtonElement>(null);
   const restoreSearchFocus=useRef(false);
-  useEffect(()=>{
-    const frame=requestAnimationFrame(()=>{if(!interacted.current)setCategory(defaultMenuCategory(new Date()));});
-    return ()=>cancelAnimationFrame(frame);
-  },[]);
   useEffect(()=>{
     if(searchOpen) input.current?.focus();
     else if(restoreSearchFocus.current){searchButton.current?.focus();restoreSearchFocus.current=false;}
@@ -105,20 +127,20 @@ export default function Home() {
   const results=sortedMenu.filter(i=>(category==="Semua Menu"||i.category===category)&&`${i.name} ${i.category} ${i.description??""}`.toLocaleLowerCase("id").includes(query.trim().toLocaleLowerCase("id")));
   const pagination=paginateMenu(results,page,pageSize);
   const scrollToMenu=()=>requestAnimationFrame(()=>menuToolbar.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
-  const choose=(value:string)=>{interacted.current=true;setCategory(value);setQuery("");setPage(1);scrollToMenu();};
-  const closeSearch=()=>{interacted.current=true;restoreSearchFocus.current=searchOpen;setSearchOpen(false);setQuery("");setPage(1);};
-  const changePage=(value:number)=>{interacted.current=true;setPage(value);scrollToMenu();};
+  const choose=(value:string)=>{setSelectedCategory(value);setQuery("");setPage(1);scrollToMenu();};
+  const closeSearch=()=>{restoreSearchFocus.current=searchOpen;setSearchOpen(false);setQuery("");setPage(1);};
+  const changePage=(value:number)=>{setPage(value);scrollToMenu();};
   return <MotionConfig reducedMotion="user">
     <div className="concept">Konsep website independen untuk Gulapadi Garut.</div>
     <a className="skip" href="#menu">Langsung ke menu</a>
     <header className="site-header wrap">
-      <a href="#beranda" aria-label="Gulapadi Garut, beranda" className="brand"><Image src="/images/logo.webp" alt="Gulapadi Warung Makan" width={136} height={90} priority/></a>
+      <a href="#beranda" aria-label="Gulapadi Garut, beranda" className="brand"><Image src="/images/logo.webp" alt="Gulapadi Warung Makan" width={136} height={90}/></a>
       <nav aria-label="Navigasi utama"><a href="#menu">Menu</a><a href="#buffet">Buffet</a><a href="#kunjungi">Kunjungi</a></nav>
       <Chat className="header-chat">Tanya menu & reservasi</Chat>
     </header>
     <main>
       <section id="beranda" className="market-opening">
-        <div className="food-portals wrap"><ScrollReveal as="figure"><div className="portal-photo"><Image src="/images/pepes.webp" alt="Pepes Ayam Goreng dengan nasi timbel, lalaban dan sambal" width={1100} height={614} priority sizes="(max-width: 767px) 100vw, 65vw"/></div><figcaption><a href="#menu" onClick={()=>choose("Menu Baru")}>Pepes Ayam Goreng</a><strong>Rp39.000</strong></figcaption></ScrollReveal><ScrollReveal as="figure" delay={1}><div className="portal-photo"><Image src="/images/ayam-asap.webp" alt="Nasi Goreng Ayam Asap Gulapadi" width={900} height={650} priority sizes="(max-width: 767px) 100vw, 35vw"/></div><figcaption><a href="#menu" onClick={()=>choose("Menu Spesial")}>Nasi Goreng Ayam Asap</a><strong>Rp32.000</strong></figcaption></ScrollReveal></div>
+        <div className="food-portals wrap"><ScrollReveal as="figure"><div className="portal-photo"><Image src="/images/pepes.webp" alt="Pepes Ayam Goreng dengan nasi timbel, lalaban dan sambal" width={1100} height={614} priority sizes="(max-width: 767px) 100vw, 65vw"/></div><figcaption><a href="#menu" onClick={()=>choose("Menu Baru")}>Pepes Ayam Goreng</a><strong>Rp39.000</strong></figcaption></ScrollReveal><ScrollReveal as="figure" delay={1}><div className="portal-photo"><Image src="/images/ayam-asap.webp" alt="Nasi Goreng Ayam Asap Gulapadi" width={900} height={650} sizes="(max-width: 767px) 100vw, 35vw"/></div><figcaption><a href="#menu" onClick={()=>choose("Menu Spesial")}>Nasi Goreng Ayam Asap</a><strong>Rp32.000</strong></figcaption></ScrollReveal></div>
         <div className="wrap market-title"><ScrollReveal as="h1"><span>Warung makan</span><br/><em>Nusantara.</em></ScrollReveal><ScrollReveal className="opening-info" delay={1}><p>Gulapadi Garut<br/>Jl. Bank, Paminggir</p><p>Setiap hari 06.00–23.00<br/>Sarapan 06.00–10.30</p><a className="action opening-cta" href="#menu">Lihat menu</a></ScrollReveal></div>
       </section>
       <section className="donat wrap" id="donat">
@@ -152,8 +174,8 @@ export default function Home() {
         <ScrollReveal className="section-heading"><h2>Menu Gulapadi.</h2><p>Sarapan 06.00–10.30<br/>Menu reguler 10.30–23.00</p></ScrollReveal>
         <div ref={menuToolbar} className={`toolbar ${searchOpen?'search-open':''}`}>
           <div className="category-control"><Select value={category} onValueChange={(v)=>choose(v??"Semua Menu")}><SelectTrigger aria-label="Kategori menu"><SelectValue>{category}</SelectValue></SelectTrigger><SelectContent alignItemWithTrigger={false}>{categories.map(c=><SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select></div>
-          <div className="search-field"><Search size={19}/><Input id="menu-search" ref={input} aria-label="Cari menu" placeholder="Cari nasi, kopi, donat…" value={query} onChange={e=>{interacted.current=true;if(!query)scrollToMenu();setQuery(e.target.value);setCategory("Semua Menu");setPage(1);}} onKeyDown={e=>{if(e.key==="Escape")closeSearch();}}/>{(query||searchOpen)&&<Button className="clear-search" variant="ghost" size="icon" aria-label="Tutup pencarian" onClick={closeSearch}><X/></Button>}</div>
-          <Button ref={searchButton} className="mobile-search" variant="outline" size="icon" aria-label="Buka pencarian menu" aria-expanded={searchOpen} aria-controls="menu-search" onClick={()=>{interacted.current=true;setSearchOpen(true);}}><Search/></Button>
+          <div className="search-field"><Search size={19}/><Input id="menu-search" ref={input} aria-label="Cari menu" placeholder="Cari nasi, kopi, donat…" value={query} onChange={e=>{if(!query)scrollToMenu();setQuery(e.target.value);setSelectedCategory("Semua Menu");setPage(1);}} onKeyDown={e=>{if(e.key==="Escape")closeSearch();}}/>{(query||searchOpen)&&<Button className="clear-search" variant="ghost" size="icon" aria-label="Tutup pencarian" onClick={closeSearch}><X/></Button>}</div>
+          <Button ref={searchButton} className="mobile-search" variant="outline" size="icon" aria-label="Buka pencarian menu" aria-expanded={searchOpen} aria-controls="menu-search" onClick={()=>{setSearchOpen(true);}}><Search/></Button>
         </div>
         <p className="menu-context-note">{category==="Sarapan"?"Menu sarapan tersedia pukul 06.00–10.30 WIB.":"Sarapan 06.00–10.30 · Menu reguler 10.30–23.00 WIB."}</p>
         <div className="catalogue-meta"><p role="status">{results.length} pilihan menu{category!=="Semua Menu"?` · ${category}`:""}</p><p>Harga belum termasuk pajak. Ketersediaan dapat berubah.</p></div>

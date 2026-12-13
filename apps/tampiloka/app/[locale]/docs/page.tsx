@@ -4,7 +4,6 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Lock } from "lucide-react";
-import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import { DOCS_TRACKS, getTrackPages } from "@/lib/docs/manifest";
 import { LOCKED_INTERNAL_TRACK_DESCRIPTION } from "@/lib/docs/registry";
@@ -37,12 +36,8 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
   const locale = requestedLocale as Locale;
   setRequestLocale(locale);
 
-  const session = await getAdminSession().catch(() => null);
-  const isAdmin = Boolean(session);
-
   const publicTracks = DOCS_TRACKS.filter((track) => !track.isInternal);
   const internalTrack = DOCS_TRACKS.find((track) => track.id === "internal");
-  const internalPages = isAdmin ? getTrackPages("internal") : [];
 
   return (
     <div className="docs__content">
@@ -91,51 +86,21 @@ export default async function DocsLandingPage({ params }: DocsLandingProps) {
         })}
 
         {internalTrack ? (
-          isAdmin ? (
-            <section
-              className="docs-directory__group"
-              aria-labelledby="docs-track-internal"
-            >
-              <h2 id="docs-track-internal" className="docs-directory__group-title">
+          <div className="border-t border-[#dfe5df] pt-6 mt-2 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-[#59665e]">
+              <Lock size={14} className="shrink-0 text-[#64706a]" aria-hidden="true" />
+              <span className="font-medium text-[#15241e]">
                 {internalTrack.shortTitle[locale]}
-              </h2>
-              <p className="docs-directory__group-desc">{internalTrack.description[locale]}</p>
-              <ul className="docs-directory__list">
-                {internalPages.map((page) => (
-                  <li key={page.slug}>
-                    <Link
-                      href={localizeDocsHref(page.href, locale)}
-                      className="docs-directory__row"
-                    >
-                      <div className="min-w-0">
-                        <div className="docs-directory__title">{page.title[locale]}</div>
-                        <p className="docs-directory__summary">{page.summary[locale]}</p>
-                      </div>
-                      <span className="docs-directory__arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : (
-            <div className="border-t border-[#dfe5df] pt-6 mt-2 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2 text-sm text-[#59665e]">
-                <Lock size={14} className="shrink-0 text-[#64706a]" aria-hidden="true" />
-                <span className="font-medium text-[#15241e]">
-                  {internalTrack.shortTitle[locale]}
-                </span>
-                <span>{LOCKED_INTERNAL_TRACK_DESCRIPTION[locale]}</span>
-              </div>
-              <Link
-                href={localizeDocsHref("/docs/internal", locale)}
-                className="text-sm font-medium text-[#15803d] hover:text-[#116d35] transition-colors"
-              >
-                {locale === "id" ? "Masuk admin" : "Admin sign in"}
-              </Link>
+              </span>
+              <span>{LOCKED_INTERNAL_TRACK_DESCRIPTION[locale]}</span>
             </div>
-          )
+            <Link
+              href={localizeDocsHref("/docs/internal", locale)}
+              className="text-sm font-medium text-[#15803d] hover:text-[#116d35] transition-colors"
+            >
+              {locale === "id" ? "Masuk admin" : "Admin sign in"}
+            </Link>
+          </div>
         ) : null}
       </div>
     </div>

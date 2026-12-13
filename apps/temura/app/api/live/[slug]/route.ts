@@ -37,31 +37,17 @@ export async function GET(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const stats = {
-    total: await prisma.rsvp.count({ where: { invitationId: inv.id } }),
-    attending: await prisma.rsvp.count({
-      where: { invitationId: inv.id, attendance: "ATTENDING" },
-    }),
-    seats: await prisma.rsvp
-      .aggregate({
-        where: { invitationId: inv.id, attendance: "ATTENDING" },
-        _sum: { partySize: true },
-      })
-      .then((r) => r._sum.partySize ?? 0),
-  };
-
   return NextResponse.json(
     {
       groomName: inv.groomName,
       brideName: inv.brideName,
       eventDate: inv.eventDate,
       venueName: inv.venueName,
-      stats,
       messages: inv.rsvps,
     },
     {
       headers: {
-        "Cache-Control": "no-store",
+        "Cache-Control": "public, s-maxage=5, stale-while-revalidate=10",
       },
     },
   );

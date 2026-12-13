@@ -35,9 +35,9 @@ export default function Classico(){
  const [shortcut,setShortcut]=useState<{category:string;version:number}|null>(null);
  return <MotionConfig reducedMotion="user">
   <a className="skip" href="#main">Langsung ke konten</a>
-  <div className="concept">Konsep website independen untuk Classico Coffee & Bake.</div>
+  <div id="top" className="concept">Konsep website independen untuk Classico Coffee & Bake.</div>
   <header className="site-header">
-   <a href="#" className="brand" aria-label="Classico, kembali ke atas"><Image src="/images/symbol.png" alt="" width={30} height={40}/><span>classico<span className="brand-sub">coffee & bake</span></span></a>
+   <a href="#top" className="brand" aria-label="Classico, kembali ke atas"><Image src="/images/symbol.png" alt="" width={30} height={40}/><span>classico<span className="brand-sub">coffee & bake</span></span></a>
    <nav aria-label="Navigasi utama"><a href="#menu">Menu</a><a href="#breakfast">Sarapan</a><a href="#space">Suasana</a><a href="#location">Kunjungi</a></nav>
    <ChatLink className="header-action">Reservasi</ChatLink>
   </header>
@@ -45,7 +45,7 @@ export default function Classico(){
    <section className="cover" aria-labelledby="hero-title">
     <div className="cover-heading"><h1 id="hero-title">Coffee & bake.</h1><div className="cover-intro"><p>Kopi, hidangan dapur, dan pastry di Ciumbuleuit.</p><a className="action" href="#menu">Lihat seluruh menu</a></div></div>
     <div className="storefront">
-     {[{name:"hot-latte",label:"Coffee",category:"Coffee",alt:"Hot Latte Classico dalam cangkir bersimbol asli"},{name:"supreme-pizza",label:"Kitchen",category:"Pasta & Pizza",alt:"Supreme Pizza Classico"},{name:"butter-croissant",label:"Bake",category:"Cake & Pastry",alt:"Butter Croissant Classico"}].map(item=><a key={item.label} href="#menu" className="store-door" onClick={()=>setShortcut(previous=>({category:item.category,version:(previous?.version??0)+1}))}><Photo name={item.name} alt={item.alt} priority/><span>{item.label}</span></a>)}
+     {[{name:"hot-latte",label:"Coffee",category:"Coffee",alt:"Hot Latte Classico dalam cangkir bersimbol asli"},{name:"supreme-pizza",label:"Kitchen",category:"Pasta & Pizza",alt:"Supreme Pizza Classico"},{name:"butter-croissant",label:"Bake",category:"Cake & Pastry",alt:"Butter Croissant Classico"}].map((item,index)=><a key={item.label} href="#menu" className="store-door" onClick={()=>setShortcut(previous=>({category:item.category,version:(previous?.version??0)+1}))}><Photo name={item.name} alt={item.alt} priority={index===0}/><span>{item.label}</span></a>)}
     </div>
     <div className="cover-visit"><a href={MAP} target="_blank" rel="noreferrer">Sukaresmi 19A, Bandung</a><p>Senin 11.00–23.00 <span>/</span> Selasa–Minggu 07.30–23.00 WIB</p><a href="#menu" className="menu-jump">Semua menu</a></div>
    </section>
@@ -61,7 +61,7 @@ export default function Classico(){
    </section>
    <section id="location" className="location section-pad" aria-labelledby="location-title"><div className="location-heading"><h2 id="location-title">Sukaresmi 19A.</h2><ChatLink>Reservasi via WhatsApp</ChatLink></div><div className="location-info"><address>Jl. Sukaresmi No. 19A<br/>Ciumbuleuit, Cidadap, Bandung</address><dl><div><dt>Senin</dt><dd>11.00–23.00 WIB</dd></div><div><dt>Selasa–Minggu</dt><dd>07.30–23.00 WIB</dd></div></dl><a className="text-link" href={MAP} target="_blank" rel="noreferrer">Petunjuk arah</a></div><div className="map-frame"><iframe title="Lokasi Classico Coffee & Bake, Jl. Sukaresmi No.19A Bandung" src="https://maps.google.com/maps?q=Classico%20Coffee%20%26%20Bake%20Jl.%20Sukaresmi%2019A%20Bandung&z=16&output=embed" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"/><p>Peta tidak tampil? <a href={MAP} target="_blank" rel="noreferrer">Buka Google Maps</a></p></div></section>
   </main>
-  <footer className="footer"><a href="#" className="brand"><Image src="/images/symbol.png" alt="" width={30} height={40}/><span>classico<span className="brand-sub">coffee & bake</span></span></a><a href="https://www.instagram.com/classicoidn/" target="_blank" rel="noreferrer">Instagram</a><a href="#">Kembali ke atas ↑</a></footer>
+  <footer className="footer"><a href="#top" className="brand"><Image src="/images/symbol.png" alt="" width={30} height={40}/><span>classico<span className="brand-sub">coffee & bake</span></span></a><a href="https://www.instagram.com/classicoidn/" target="_blank" rel="noreferrer">Instagram</a><a href="#top">Kembali ke atas ↑</a></footer>
  </MotionConfig>;
 }
 

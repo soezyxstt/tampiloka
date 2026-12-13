@@ -35,69 +35,126 @@ export function CheckInScanner() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const controlsRef = useRef<{ stop: () => void } | null>(null);
+  const inFlightRef = useRef(false);
+  const cameraSessionRef = useRef(0);
+  const mountedRef = useRef(true);
 
   const handleToken = useCallback(async (token: string) => {
-    if (loading) return;
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     setLoading(true);
     setResult(null);
 
     try {
+      const signal =
+        typeof AbortSignal !== "undefined" &&
+        typeof AbortSignal.timeout === "function"
+          ? AbortSignal.timeout(10_000)
+          : undefined;
       const res = await fetch("/api/check-in", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
+        signal,
       });
       const data: CheckInResult = await res.json();
-      setResult(data);
+      if (mountedRef.current) {
+        setResult(data);
+      }
     } catch {
-      setResult({ success: false, error: "Gagal terhubung ke server." });
+      if (mountedRef.current) {
+        setResult({ success: false, error: "Gagal terhubung ke server." });
+      }
     } finally {
-      setLoading(false);
+      inFlightRef.current = false;
+      if (mountedRef.current) {
+        setLoading(false);
+      }
     }
-  }, [loading]);
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    cameraSessionRef.current += 1;
+    controlsRef.current?.stop();
+    controlsRef.current = null;
+    if (mountedRef.current) {
+      setScanning(false);
+    }
+  }, []);
 
   const startCamera = useCallback(async () => {
     setError(null);
     setResult(null);
 
+    // Stop any previous camera session before starting a new one
+    controlsRef.current?.stop();
+    controlsRef.current = null;
+    const sessionId = ++cameraSessionRef.current;
+
+    if (!videoRef.current) {
+      setError("Elemen kamera tidak tersedia.");
+      return;
+    }
+
     try {
       const { BrowserQRCodeReader } = await import("@zxing/browser");
+      if (
+        !mountedRef.current ||
+        cameraSessionRef.current !== sessionId ||
+        !videoRef.current
+      ) {
+        return;
+      }
+
       const reader = new BrowserQRCodeReader();
       setScanning(true);
 
       const controls = await reader.decodeFromVideoDevice(
         undefined,
-        videoRef.current!,
+        videoRef.current,
         (res, err) => {
+          if (!mountedRef.current || cameraSessionRef.current !== sessionId) {
+            return;
+          }
           if (res) {
             const text = res.getText();
+            cameraSessionRef.current += 1;
             controls.stop();
+            controlsRef.current = null;
             setScanning(false);
-            handleToken(text);
+            void handleToken(text);
           }
           if (err && !(err.message?.includes("No MultiFormat"))) {
             // Non-fatal decode errors — keep scanning
           }
         },
       );
+
+      if (!mountedRef.current || cameraSessionRef.current !== sessionId) {
+        controls.stop();
+        return;
+      }
+
       controlsRef.current = controls;
     } catch {
-      setScanning(false);
-      setError(
-        "Kamera tidak dapat diakses. Pastikan izin kamera sudah diberikan, atau gunakan input manual.",
-      );
+      if (mountedRef.current && cameraSessionRef.current === sessionId) {
+        setScanning(false);
+        setError(
+          "Kamera tidak dapat diakses. Pastikan izin kamera sudah diberikan, atau gunakan input manual.",
+        );
+      }
     }
   }, [handleToken]);
 
-  const stopCamera = useCallback(() => {
-    controlsRef.current?.stop();
-    controlsRef.current = null;
-    setScanning(false);
-  }, []);
-
   useEffect(() => {
-    return () => stopCamera();
-  }, [stopCamera]);
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      cameraSessionRef.current += 1;
+      controlsRef.current?.stop();
+      controlsRef.current = null;
+    };
+  }, []);
 
   const reset = () => {
     setResult(null);

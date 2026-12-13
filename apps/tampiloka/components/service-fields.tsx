@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { serviceFields } from "@/lib/service-fields";
 import { families } from "@/lib/service-pricing.mjs";
 import { familyForField, representativeDemos } from "@/lib/service-selection.mjs";
-import { demoUrl, featuredTemplates } from "@/lib/template-catalog";
+import { demoUrl, featuredTemplates, type TemplateCatalog } from "@/lib/template-catalog";
 import { templateCopy } from "@/lib/template-copy";
 import { getPrimaryCopy } from "@/i18n/primary-copy";
 import { TEMURA_URL } from "@/lib/temura-url";
@@ -23,8 +23,14 @@ const legacyAnchors: Record<string, string[]> = {
   lainnya: ["industry-technology", "industry-enterprise", "industry-wedding"],
 };
 
-export function ServiceHeroPreview({ locale }: { locale: Locale }) {
-  const { catalog, status, retry } = useTemplateCatalog();
+export function ServiceHeroPreview({
+  locale,
+  initialCatalog = null,
+}: {
+  locale: Locale;
+  initialCatalog?: TemplateCatalog | null;
+}) {
+  const { catalog, status, retry } = useTemplateCatalog(initialCatalog);
   const copy = templateCopy[locale];
   const entry = catalog ? featuredTemplates(catalog, 1)[0] : undefined;
   const family = catalog?.families.find((item) => item.id === entry?.family);
@@ -73,8 +79,14 @@ export function ServiceHeroPreview({ locale }: { locale: Locale }) {
   );
 }
 
-export function ServiceFields({ locale }: { locale: Locale }) {
-  const { catalog, status, retry } = useTemplateCatalog();
+export function ServiceFields({
+  locale,
+  initialCatalog = null,
+}: {
+  locale: Locale;
+  initialCatalog?: TemplateCatalog | null;
+}) {
+  const { catalog, status, retry } = useTemplateCatalog(initialCatalog);
   const copy = templateCopy[locale];
   const servicesCopy = getPrimaryCopy(locale).services;
   const en = locale === "en";

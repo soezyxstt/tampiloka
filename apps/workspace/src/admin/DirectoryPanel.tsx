@@ -162,6 +162,26 @@ function ServiceDomains({ orgPath, service }: { orgPath: string; service: Servic
   );
 }
 
+function ServiceDetails({ service, orgPath, changed }: DirectoryProps & { service: Service }) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <details
+      className="rounded-lg border border-zinc-200 p-3"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setOpened(true);
+      }}
+    >
+      <summary className="type-label cursor-pointer">{service.label}</summary>
+      {opened && (
+        <div className="mt-3">
+          <ServiceEditor service={service} orgPath={orgPath} changed={changed} />
+          <ServiceDomains service={service} orgPath={orgPath} />
+        </div>
+      )}
+    </details>
+  );
+}
+
 export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps & { resources: Resources }) {
   return (
     <div className="space-y-5">
@@ -185,13 +205,7 @@ export function DirectoryPanel({ resources, orgPath, changed }: DirectoryProps &
       <section className={sectionClass}>
         <h3 className="type-heading-5">Instans layanan</h3>
         {resources.services.map((service) => (
-          <details key={service.id} className="rounded-lg border border-zinc-200 p-3">
-            <summary className="type-label cursor-pointer">{service.label}</summary>
-            <div className="mt-3">
-              <ServiceEditor service={service} orgPath={orgPath} changed={changed} />
-              <ServiceDomains service={service} orgPath={orgPath} />
-            </div>
-          </details>
+          <ServiceDetails key={service.id} service={service} orgPath={orgPath} changed={changed} />
         ))}
         <details className="rounded-lg border border-zinc-200 p-3">
           <summary className="type-label cursor-pointer">Layanan baru</summary>

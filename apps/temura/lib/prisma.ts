@@ -11,7 +11,9 @@ function getPool(): Pool {
   if (!globalFor.pool) {
     globalFor.pool = new Pool({
       connectionString: process.env.DATABASE_URL,
-      max: 10,
+      max: 3,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 5_000,
     });
   }
   return globalFor.pool;
@@ -23,7 +25,4 @@ function createPrismaClient(): PrismaClient {
 }
 
 export const prisma = globalFor.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalFor.prisma = prisma;
-}
+globalFor.prisma = prisma;

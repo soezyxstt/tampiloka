@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { mkdir, access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-const source = fileURLToPath(new URL('../public/generated/', import.meta.url));
+const source = fileURLToPath(new URL('../assets/generated/', import.meta.url));
 const target = fileURLToPath(new URL('../public/images/', import.meta.url));
 await mkdir(target, { recursive: true });
 const images = JSON.parse(await readFile(new URL('./image-manifest.json', import.meta.url), 'utf8'));

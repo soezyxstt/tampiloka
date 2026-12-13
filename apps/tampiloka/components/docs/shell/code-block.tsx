@@ -38,13 +38,14 @@ export function DocsCodeBlock({
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
-      textarea.select();
       try {
+        textarea.select();
         document.execCommand("copy");
       } catch {
         /* Clipboard unavailable; leave the code visible for manual copy. */
+      } finally {
+        document.body.removeChild(textarea);
       }
-      document.body.removeChild(textarea);
     }
     setCopied(true);
     if (timer.current !== null) window.clearTimeout(timer.current);

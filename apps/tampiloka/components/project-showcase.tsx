@@ -84,25 +84,27 @@ function usePreviewScheduler(blocked: boolean, filter: Filter) {
   return { grid, activeId: blocked ? null : activeId, documentVisible };
 }
 
-function LiveProjectPreview({ project, locale }: { project: Project; locale: Locale }) {
+function LiveProjectPreview({ project, locale, visible }: { project: Project; locale: Locale; visible: boolean }) {
   const [stopIndex, setStopIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const stopCount = project.scrollStops.length;
+  const src = `${project.url}${project.scrollStops[stopIndex]}`;
 
   useEffect(() => {
-    if (stopCount < 2) return;
+    if (!visible || stopCount < 2) return;
 
     const interval = window.setInterval(() => {
+      setLoaded(false);
       setStopIndex((current) => (current + 1) % stopCount);
     }, 6500);
 
     return () => window.clearInterval(interval);
-  }, [stopCount]);
+  }, [stopCount, visible]);
 
   return (
     <iframe
       title={showcaseCopy[locale].previewSite(project.name)}
-      src={`${project.url}${project.scrollStops[stopIndex]}`}
+      src={src}
       className={loaded ? "showcase__live showcase__live--loaded" : "showcase__live"}
       onLoad={() => setLoaded(true)}
       tabIndex={-1}
@@ -110,7 +112,7 @@ function LiveProjectPreview({ project, locale }: { project: Project; locale: Loc
   );
 }
 
-function ProjectPreview({ project, active, locale }: { project: Project; active: boolean; locale: Locale }) {
+function ProjectPreview({ project, active, visible, locale }: { project: Project; active: boolean; visible: boolean; locale: Locale }) {
   return (
     <div className="showcase__site" data-preview-id={project.id} aria-hidden="true">
       <Image
@@ -120,7 +122,7 @@ function ProjectPreview({ project, active, locale }: { project: Project; active:
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
       />
-      {active && <LiveProjectPreview project={project} locale={locale} />}
+      {active && visible && <LiveProjectPreview project={project} locale={locale} visible={visible} />}
     </div>
   );
 }
@@ -238,7 +240,7 @@ export default function ProjectShowcase({ page = false, locale: requestedLocale 
             >
               <div className="showcase__preview-shell">
                 <span className="showcase__screen" aria-hidden="true">
-                  <ProjectPreview project={project} active={activeId === project.id} locale={locale} />
+                  <ProjectPreview project={project} active={activeId === project.id} visible={documentVisible} locale={locale} />
                 </span>
                 <button
                   className="showcase__open"
@@ -324,6 +326,7 @@ export default function ProjectShowcase({ page = false, locale: requestedLocale 
                     className="showcase-sheet__frame"
                     title={copy.site(activeProject.name)}
                     src={activeProject.url}
+                    loading="lazy"
                   />
                 )}
               </div>

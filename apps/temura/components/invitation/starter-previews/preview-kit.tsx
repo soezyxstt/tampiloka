@@ -767,7 +767,7 @@ const calendarContents = [
   "CALSCALE:GREGORIAN",
   "BEGIN:VEVENT",
   "UID:nara-aruna-20271212@temura.id",
-  `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+  "DTSTAMP:20270101T000000Z",
   "DTSTART:20271212T010000Z",
   "DTEND:20271212T070000Z",
   `SUMMARY:${escapeIcs("Akad dan resepsi Nara & Aruna")}`,

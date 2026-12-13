@@ -39,7 +39,9 @@ export async function formAction(ownerId: string, formId: string, action: string
       return await getDb().transaction(async tx => {
         const [source] = await tx.select().from(forms).where(and(eq(forms.id, formId), eq(forms.ownerId, ownerId))).for("update");
         if (!source || source.status === "deleted") throw missing();
-        const draft = formSchema.parse(source.draft);
+        const parsed = formSchema.safeParse(source.draft);
+        if (!parsed.success) throw new FormError("Form draft is invalid", 422);
+        const draft = parsed.data;
         const ids = referencedAssets(draft);
         const originals = ids.length ? await tx.select().from(assets).where(and(inArray(assets.id, ids), eq(assets.formId, formId), eq(assets.ownerId, ownerId), eq(assets.state, "uploaded"))) : [];
         if (originals.length !== ids.length || originals.some(a => a.uploadSessionId !== null || !a.contentType.startsWith("image/"))) throw new FormError("Image assets unavailable");
@@ -91,9 +93,11 @@ export async function getPublicForm(slug: string) {
   const [result] = await getDb().select({ form: forms, revision: formRevisions }).from(formSlugs).innerJoin(forms, eq(forms.id, formSlugs.formId)).innerJoin(formRevisions, eq(formRevisions.id, forms.publishedRevisionId)).where(eq(formSlugs.slug, slug));
   if (!result || ["deleted", "archived", "draft"].includes(result.form.status)) throw missing();
   if (result.form.status !== "published") throw new FormError("Form is closed", 410);
-  const schema = formSchema.parse(result.revision.schema);
+  const parsed = formSchema.safeParse(result.revision.schema);
+  if (!parsed.success) throw new FormError("Form schema is unavailable", 500);
+  const schema = parsed.data;
   if (schema.settings.maxResponses !== undefined || schema.settings.closesAt !== undefined) {
-    const [total] = await getDb().select({ value: sql<number>`count(*)::int` }).from(submissions).where(eq(submissions.formId, result.form.id));
+    const [total] = await getDb().select({ value: sql<number>`count(*)::int` }).from(submissions).where(and(eq(submissions.formId, result.form.id), eq(submissions.status, "active")));
     if (responseLimitReached(schema.settings, total.value)) throw new FormError("Form is closed", 410);
   }
   return { form: { id: result.form.id, title: result.form.title, slug: result.form.slug, status: result.form.status }, revision: { id: result.revision.id, number: result.revision.number, schema } };
@@ -106,7 +110,9 @@ export async function submitForm(slug: string, data: { revisionId: string; answe
     const [alias] = await tx.select().from(formSlugs).where(eq(formSlugs.slug, slug)); if (!alias) throw missing();
     const [form] = await tx.select().from(forms).where(eq(forms.id, alias.formId)).for("update"); if (!form || form.status === "deleted") throw new FormError("Form unavailable", 410);
     const [revision] = await tx.select().from(formRevisions).where(and(eq(formRevisions.id, data.revisionId), eq(formRevisions.formId, form.id))); if (!revision) throw missing();
-    const schema = formSchema.parse(revision.schema) as FormSchema; const validation = validateAnswers(schema, data.answers); if (!validation.success) throw new FormError("Invalid answers", 400, validation.fieldErrors);
+    const parsed = formSchema.safeParse(revision.schema);
+    if (!parsed.success) throw new FormError("Form schema is unavailable", 500);
+    const schema = parsed.data as FormSchema; const validation = validateAnswers(schema, data.answers); if (!validation.success) throw new FormError("Invalid answers", 400, validation.fieldErrors);
     const [existing] = await tx.select().from(submissions).where(and(eq(submissions.formId, form.id), eq(submissions.idempotencyKey, data.idempotencyKey)));
     if (existing) {
       if (existing.status === "deleted" || existing.revisionId !== data.revisionId || !sameCanonicalAnswers(existing.answers, validation.answers)) throw new FormError("Idempotency key already used", 409);
@@ -117,7 +123,7 @@ export async function submitForm(slug: string, data: { revisionId: string; answe
     if (form.status !== "published") throw new FormError("Form unavailable", 410);
     if (form.publishedRevisionId !== data.revisionId) throw new FormError("Form has changed; reload before submitting", 409);
     if (schema.settings.maxResponses !== undefined || schema.settings.closesAt !== undefined) {
-      const [total] = await tx.select({ value: sql<number>`count(*)::int` }).from(submissions).where(eq(submissions.formId, form.id));
+      const [total] = await tx.select({ value: sql<number>`count(*)::int` }).from(submissions).where(and(eq(submissions.formId, form.id), eq(submissions.status, "active")));
       if (responseLimitReached(schema.settings, total.value)) throw new FormError("Form is closed", 410);
     }
     const fileQuestions = schema.sections.flatMap(s => s.questions).filter(q => q.type === "file");

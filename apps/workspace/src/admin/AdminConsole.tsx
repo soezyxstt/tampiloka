@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type Capability, type Organization, type Resources } from "./api";
 import { DirectoryPanel, OrganizationEditor } from "./DirectoryPanel";
 import { EntitlementsPanel, FeedbackPanel } from "./FeaturesPanel";
@@ -19,9 +19,16 @@ export function AdminConsole({ capabilities }: { capabilities: Capability[] }) {
   const activePanel = capabilities.includes(requestedPanel) ? requestedPanel : availableSections[0]?.id;
   const [revision, setRevision] = useState(0);
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState<Organization>();
-  const parameters = new URLSearchParams({ q: query, offset: String(offset) });
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+  const parameters = new URLSearchParams({ q: debouncedQuery, offset: String(offset) });
   const organizations = useAdminData<{ organizations: Organization[]; nextOffset: number | null }>(
     `/organizations?${parameters}`, revision,
   );
