@@ -1,12 +1,12 @@
 import { loadTemplateCatalog } from "@/lib/template-catalog-server";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     return Response.json(await loadTemplateCatalog(), {
       headers: {
-        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
       },
     });

@@ -30,7 +30,6 @@ export async function GET(
       tierId: true,
       status: true,
       rsvps: {
-        where: { isPublic: true },
         orderBy: { createdAt: "desc" },
         take: 50,
         select: {
@@ -68,7 +67,7 @@ export async function GET(
 
   const grouped = await prisma.rsvp.groupBy({
     by: ["attendance"],
-    where: { invitationId: inv.id, isPublic: true },
+    where: { invitationId: inv.id },
     _count: { _all: true },
     _sum: { partySize: true },
   });
