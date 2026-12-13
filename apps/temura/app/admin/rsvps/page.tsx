@@ -97,6 +97,9 @@ export default async function RsvpsPage({
   }
 
   const totalPages = Math.max(1, Math.ceil(stats.total / PAGE_SIZE));
+  if (currentPage > totalPages) {
+    redirect(buildPageHref(totalPages, invitationId));
+  }
   const exportHref = `/admin/rsvps/export${invitationId ? `?invitationId=${encodeURIComponent(invitationId)}` : ""}`;
 
   return (

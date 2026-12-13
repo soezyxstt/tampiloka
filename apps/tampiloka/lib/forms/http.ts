@@ -20,7 +20,7 @@ function resolveClientIp(request: Request): string {
     const cfIp = request.headers.get("cf-connecting-ip")?.trim();
     if (cfIp) return cfIp;
   }
-  const forwarded = request.headers.get("x-forwarded-for");
+  const forwarded = process.env.TRUST_PROXY === "1" ? request.headers.get("x-forwarded-for") : null;
   if (forwarded) {
     const lastHop = forwarded.split(",").at(-1)?.trim();
     if (lastHop) return lastHop;

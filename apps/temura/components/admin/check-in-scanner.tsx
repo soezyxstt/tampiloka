@@ -46,10 +46,16 @@ export function CheckInScanner() {
     setResult(null);
 
     try {
+      const signal =
+        typeof AbortSignal !== "undefined" &&
+        typeof AbortSignal.timeout === "function"
+          ? AbortSignal.timeout(10_000)
+          : undefined;
       const res = await fetch("/api/check-in", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
+        signal,
       });
       const data: CheckInResult = await res.json();
       if (mountedRef.current) {

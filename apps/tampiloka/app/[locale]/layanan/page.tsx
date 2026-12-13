@@ -13,7 +13,7 @@ import { getPrimaryCopy } from "@/i18n/primary-copy";
 import { Link } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { serviceFields } from "@/lib/service-fields";
-import { loadTemplateCatalog } from "@/lib/template-catalog-server";
+import { loadTemplateCatalogCached } from "@/lib/template-catalog-server";
 
 export const revalidate = 300;
 
@@ -35,7 +35,7 @@ export default async function LayananPage({ params }: { params: Promise<{ locale
   const copy = pageCopy.services;
   const meta = pageCopy.metadata.services;
   const services = copy.items.map((service) => ({ ...service, href: service.href === "temura" ? TEMURA_URL : undefined }));
-  const initialCatalog = await loadTemplateCatalog().catch(() => null);
+  const initialCatalog = await loadTemplateCatalogCached().catch(() => null);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

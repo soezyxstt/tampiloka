@@ -9,16 +9,28 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean;
+  isChunkError: boolean;
+}
+
+function isDynamicImportError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const message = `${error.name}: ${error.message}`;
+  return (
+    message.includes("Failed to fetch dynamically imported module") ||
+    message.includes("Importing a module script failed") ||
+    message.includes("ChunkLoadError") ||
+    message.includes("Loading chunk")
+  );
 }
 
 export class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState
 > {
-  state: ErrorBoundaryState = { hasError: false };
+  state: ErrorBoundaryState = { hasError: false, isChunkError: false };
 
-  static getDerivedStateFromError(): ErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    return { hasError: true, isChunkError: isDynamicImportError(error) };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
@@ -26,7 +38,11 @@ export class ErrorBoundary extends Component<
   }
 
   private handleReset = () => {
-    this.setState({ hasError: false });
+    if (this.state.isChunkError && typeof window !== "undefined") {
+      window.location.reload();
+      return;
+    }
+    this.setState({ hasError: false, isChunkError: false });
     this.props.onReset?.();
   };
 

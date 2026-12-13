@@ -44,7 +44,7 @@ export async function GET(
     },
   });
 
-  if (!inv) {
+  if (!inv || inv.status !== "PUBLISHED" || inv.tierId < 3) {
     return NextResponse.json(
       { error: "Not found" },
       { status: 404, headers: PRIVATE_NO_STORE },
@@ -55,13 +55,6 @@ export async function GET(
     return NextResponse.json(
       { error: "Forbidden" },
       { status: 403, headers: PRIVATE_NO_STORE },
-    );
-  }
-
-  if (inv.status !== "PUBLISHED" || inv.tierId < 3) {
-    return NextResponse.json(
-      { error: "Not found" },
-      { status: 404, headers: PRIVATE_NO_STORE },
     );
   }
 
