@@ -33,6 +33,7 @@ export async function notifyAdminWhatsApp(message: string): Promise<void> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ target, message, countryCode: "62" }),
+      signal: AbortSignal.timeout(5_000),
     });
   } catch {
     // Notification failure must never block the RSVP flow.

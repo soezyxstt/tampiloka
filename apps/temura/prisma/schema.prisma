@@ -130,7 +130,7 @@ model Invitation {
   rsvps    Rsvp[]
   timeline TimelineEvent[]
 
-  @@index([ownerId])
+  @@index([ownerId, createdAt])
   @@index([tierId])
   @@index([templateId])
   @@map("invitations")
@@ -190,6 +190,8 @@ model Rsvp {
 
   checkIn GuestCheckIn?
 
+  /// Mendukung query daftar RSVP per undangan terurut terbaru: WHERE invitationId = ? ORDER BY createdAt DESC
+  @@index([invitationId, createdAt])
   /// Mendukung query publik: WHERE invitationId = ? AND isPublic = true ORDER BY createdAt DESC
   @@index([invitationId, isPublic, createdAt])
   /// Mendukung agregasi kehadiran di dasbor admin: WHERE invitationId = ? AND attendance = ?

@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   Bell,
   Building2,
@@ -28,9 +36,29 @@ import {
   type WorkspaceContext,
   type WorkspaceEntry,
 } from "./lib/identity-client";
-import { AdminConsole } from "./admin/AdminConsole";
 import { fetchAdminCapabilities, type Capability } from "./admin/api";
 import { WorkspaceFeedbackForm } from "./admin/WorkspaceFeedbackForm";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+
+const AdminConsole = lazy(() =>
+  import("./admin/AdminConsole").then((mod) => ({ default: mod.AdminConsole })),
+);
+
+function resolveOutletIdForService(
+  ws: WorkspaceEntry,
+  serviceId: string,
+): string | null {
+  const service = ws.services.find((s) => s.id === serviceId);
+  if (service?.outletId) return service.outletId;
+  const roleMatch = ws.roles.find(
+    (role) =>
+      !role.revokedAt &&
+      role.serviceInstanceId === serviceId &&
+      role.outletId !== null,
+  );
+  if (roleMatch?.outletId) return roleMatch.outletId;
+  return ws.outlets.length === 1 ? (ws.outlets[0]?.id ?? null) : null;
+}
 
 type NavTab = "beranda" | "bisnis" | "notifikasi" | "pengaturan" | "administrasi";
 
@@ -64,34 +92,64 @@ export function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [verificationNotice, setVerificationNotice] = useState<string | null>(
+    null,
+  );
 
   // New org & invitation forms
   const [newOrgName, setNewOrgName] = useState("");
+  const [orgNameError, setOrgNameError] = useState<string | null>(null);
   const [inviteToken, setInviteToken] = useState("");
 
   const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+  const refreshAbortRef = useRef<AbortController | null>(null);
+  const refreshSeqRef = useRef(0);
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const ws = await fetchWorkspaceContext({
-        returnTo,
-        lastWorkspace: loadLastWorkspace(),
-      });
-      setContext(ws);
-      if (ws?.workspaces.length === 1) {
-        setSelectedOrgId(ws.workspaces[0]!.organization.id);
+  const refresh = useCallback(
+    async (options?: { background?: boolean }): Promise<WorkspaceContext | null | undefined> => {
+      refreshAbortRef.current?.abort();
+      const controller = new AbortController();
+      refreshAbortRef.current = controller;
+      const seq = ++refreshSeqRef.current;
+
+      if (!options?.background) {
+        setLoading(true);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal memuat sesi.");
-    } finally {
-      setLoading(false);
-    }
-  }, [returnTo]);
+      setError(null);
+      try {
+        const ws = await fetchWorkspaceContext({
+          returnTo,
+          lastWorkspace: loadLastWorkspace(),
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted || seq !== refreshSeqRef.current) {
+          return undefined;
+        }
+        setContext(ws);
+        if (ws?.workspaces.length === 1) {
+          setSelectedOrgId(ws.workspaces[0]!.organization.id);
+        }
+        return ws;
+      } catch (err) {
+        if (controller.signal.aborted || seq !== refreshSeqRef.current) {
+          return undefined;
+        }
+        setError(err instanceof Error ? err.message : "Gagal memuat sesi.");
+        return undefined;
+      } finally {
+        if (!controller.signal.aborted && seq === refreshSeqRef.current) {
+          setLoading(false);
+        }
+      }
+    },
+    [returnTo],
+  );
 
   useEffect(() => {
     void refresh();
+    return () => {
+      refreshAbortRef.current?.abort();
+    };
   }, [refresh]);
 
   useEffect(() => {
@@ -108,13 +166,20 @@ export function App() {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
+    setVerificationNotice(null);
     try {
       if (authMode === "sign-in") {
         await signInWithEmail(email, password);
+        await refresh({ background: true });
       } else {
         await signUpWithEmail(name, email, password);
+        const ws = await refresh({ background: true });
+        if (ws === null) {
+          setVerificationNotice(
+            "Akun berhasil dibuat. Periksa kotak masuk email Anda untuk memverifikasi alamat email sebelum masuk.",
+          );
+        }
       }
-      await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Autentikasi gagal.");
     } finally {
@@ -129,13 +194,19 @@ export function App() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
-    if (!slug) return;
+    if (!slug) {
+      setOrgNameError(
+        "Nama bisnis harus mengandung minimal satu huruf atau angka.",
+      );
+      return;
+    }
+    setOrgNameError(null);
     setSubmitting(true);
     setError(null);
     try {
       await createOrganization({ name: newOrgName.trim(), slug });
       setNewOrgName("");
-      await refresh();
+      await refresh({ background: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal membuat bisnis.");
     } finally {
@@ -162,7 +233,7 @@ export function App() {
     try {
       await acceptInvitation(inviteToken.trim());
       setInviteToken("");
-      await refresh();
+      await refresh({ background: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Undangan gagal diproses.");
     } finally {
@@ -173,7 +244,7 @@ export function App() {
   function openService(ws: WorkspaceEntry, serviceUrl: string, serviceId: string) {
     saveLastWorkspace({
       organizationId: ws.organization.id,
-      outletId: ws.outlets[0]?.id ?? null,
+      outletId: resolveOutletIdForService(ws, serviceId),
       serviceInstanceId: serviceId,
     });
     window.location.assign(serviceUrl);
@@ -206,6 +277,15 @@ export function App() {
             </p>
           </div>
 
+          {verificationNotice && (
+            <div
+              role="status"
+              className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800"
+            >
+              {verificationNotice}
+            </div>
+          )}
+
           {error && (
             <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
               {error}
@@ -220,6 +300,8 @@ export function App() {
                 </label>
                 <input
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -234,6 +316,8 @@ export function App() {
               </label>
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -247,6 +331,10 @@ export function App() {
               </label>
               <input
                 type="password"
+                name="password"
+                autoComplete={
+                  authMode === "sign-in" ? "current-password" : "new-password"
+                }
                 required
                 minLength={8}
                 value={password}
@@ -286,7 +374,11 @@ export function App() {
                 Belum punya akun?{" "}
                 <button
                   type="button"
-                  onClick={() => setAuthMode("sign-up")}
+                  onClick={() => {
+                    setAuthMode("sign-up");
+                    setVerificationNotice(null);
+                    setError(null);
+                  }}
                   className="font-medium text-zinc-900 underline"
                 >
                   Daftar sekarang
@@ -297,7 +389,11 @@ export function App() {
                 Sudah punya akun?{" "}
                 <button
                   type="button"
-                  onClick={() => setAuthMode("sign-in")}
+                  onClick={() => {
+                    setAuthMode("sign-in");
+                    setVerificationNotice(null);
+                    setError(null);
+                  }}
                   className="font-medium text-zinc-900 underline"
                 >
                   Masuk
@@ -325,9 +421,18 @@ export function App() {
             <button
               type="button"
               onClick={async () => {
-                await signOut();
-                setContext(null);
-                setAdminAccess(undefined);
+                setError(null);
+                try {
+                  await signOut();
+                  setContext(null);
+                  setAdminAccess(undefined);
+                } catch (err) {
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : "Gagal keluar dari sesi.",
+                  );
+                }
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
             >
@@ -501,22 +606,33 @@ export function App() {
 
             <form
               onSubmit={handleCreateOrg}
-              className="mt-6 flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-4 sm:flex-row"
+              className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4"
             >
-              <input
-                type="text"
-                value={newOrgName}
-                onChange={(e) => setNewOrgName(e.target.value)}
-                placeholder="Tambah bisnis baru (mis. Gula Padi)"
-                className="flex-1 rounded-xl border border-zinc-200 px-3.5 py-2 text-sm outline-none focus:border-zinc-900"
-              />
-              <button
-                type="submit"
-                disabled={submitting || !newOrgName.trim()}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
-              >
-                <Plus className="h-4 w-4" /> Buat Bisnis
-              </button>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input
+                  type="text"
+                  value={newOrgName}
+                  onChange={(e) => {
+                    setNewOrgName(e.target.value);
+                    if (orgNameError) setOrgNameError(null);
+                  }}
+                  placeholder="Tambah bisnis baru (mis. Gula Padi)"
+                  aria-invalid={orgNameError ? true : undefined}
+                  className="flex-1 rounded-xl border border-zinc-200 px-3.5 py-2 text-sm outline-none focus:border-zinc-900"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting || !newOrgName.trim()}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+                >
+                  <Plus className="h-4 w-4" /> Buat Bisnis
+                </button>
+              </div>
+              {orgNameError && (
+                <p role="alert" className="mt-2 text-xs text-red-700">
+                  {orgNameError}
+                </p>
+              )}
             </form>
           </div>
         )}
@@ -554,7 +670,22 @@ export function App() {
 
         {activeTab === "notifikasi" && <WorkspaceFeedbackForm workspaces={context.workspaces} />}
 
-        {activeTab === "administrasi" && capabilities && <AdminConsole capabilities={capabilities} />}
+        {activeTab === "administrasi" && capabilities && (
+          <ErrorBoundary
+            title="Panel administrasi mengalami gangguan"
+            description="Coba muat ulang panel administrasi."
+          >
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-zinc-600">
+                  Memuat panel administrasi…
+                </p>
+              }
+            >
+              <AdminConsole capabilities={capabilities} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
 
         {activeTab === "pengaturan" && (
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm">

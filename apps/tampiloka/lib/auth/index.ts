@@ -4,7 +4,7 @@ import { jwt } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { headers } from "next/headers";
-import { getDb } from "@/lib/db";
+import { getDb, isCloudflareWorkers } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
 import { readAdminSessionFromHeaders } from "./web-oidc";
 
@@ -83,9 +83,7 @@ export function hasSessionCookie(requestHeaders: Headers): boolean {
   return Boolean(cookie && cookie.includes(SESSION_COOKIE_MARKER));
 }
 
-export function getAuth() {
-  const env = getAuthEnv();
-  if (!env) return null;
+function buildAuthInstance(env: NonNullable<ReturnType<typeof getAuthEnv>>) {
   return betterAuth({
     ...createBaseAuthOptions(env),
     plugins: [
@@ -100,6 +98,26 @@ export function getAuth() {
       }),
     ],
   });
+}
+
+let cachedAuth: ReturnType<typeof buildAuthInstance> | null = null;
+let cachedAuthKey: string | null = null;
+
+export function getAuth() {
+  const env = getAuthEnv();
+  if (!env) return null;
+
+  // On Cloudflare Workers, getDb() must not share TCP sockets across requests.
+  if (isCloudflareWorkers()) {
+    return buildAuthInstance(env);
+  }
+
+  const key = `${env.CMS_DATABASE_URL}|${env.BETTER_AUTH_URL}|${env.BETTER_AUTH_SECRET}|${env.GOOGLE_CLIENT_ID}|${env.GOOGLE_CLIENT_SECRET}`;
+  if (!cachedAuth || cachedAuthKey !== key) {
+    cachedAuthKey = key;
+    cachedAuth = buildAuthInstance(env);
+  }
+  return cachedAuth;
 }
 
 /**

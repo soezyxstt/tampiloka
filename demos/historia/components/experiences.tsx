@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 import type { Catalogue } from "./menu";
 
@@ -33,15 +33,33 @@ const spaces = [
 
 export function SpaceGallery() {
   const track = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
+  useEffect(() => () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+  }, []);
   function go(index: number) {
     const element = track.current?.children[index] as HTMLElement | undefined;
     if (!element || !track.current) return;
     track.current.scrollTo({ left: element.offsetLeft - (track.current.children[0] as HTMLElement).offsetLeft, behavior: reduced ? "instant" : "smooth" });
     setActive(index);
   }
-  return <section id="suasana" className="spaces-section" aria-label="Suasana Historia"><div className="space-track" ref={track} tabIndex={0} aria-label="Galeri suasana Historia, geser untuk melihat foto" onScroll={() => { if (!track.current || track.current.children.length < 2) return; const first = track.current.children[0] as HTMLElement; const second = track.current.children[1] as HTMLElement; setActive(Math.min(spaces.length - 1, Math.round(track.current.scrollLeft / (second.offsetLeft - first.offsetLeft)))); }}>
+  function handleScroll() {
+    if (rafRef.current !== null) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const el = track.current;
+      if (!el || el.children.length < 2) return;
+      const first = el.children[0] as HTMLElement;
+      const second = el.children[1] as HTMLElement;
+      const step = second.offsetLeft - first.offsetLeft;
+      if (step <= 0) return;
+      const next = Math.max(0, Math.min(spaces.length - 1, Math.round(el.scrollLeft / step)));
+      setActive((prev) => (prev === next ? prev : next));
+    });
+  }
+  return <section id="suasana" className="spaces-section" aria-label="Suasana Historia"><div className="space-track" ref={track} tabIndex={0} aria-label="Galeri suasana Historia, geser untuk melihat foto" onScroll={handleScroll}>
     {spaces.map((space, index) => <figure className="space-frame" key={space.src}><div><Image src={space.src} alt={space.alt} fill sizes="(max-width: 767px) 82vw, 48vw" /></div><figcaption><span>{space.caption}</span><span>{String(index + 1).padStart(2, "0")}</span></figcaption></figure>)}
     </div><div className="gallery-bottom"><a className="text-link" href="https://www.instagram.com/historiacoffee.co/" target="_blank" rel="noopener noreferrer">Lihat Instagram</a><div className="gallery-controls"><Button variant="icon" disabled={active === 0} aria-label="Foto suasana sebelumnya" onClick={() => go(active - 1)}><ArrowLeft size={20} /></Button><span aria-live="polite">{String(active + 1).padStart(2, "0")} / 04</span><Button variant="icon" disabled={active === spaces.length - 1} aria-label="Foto suasana berikutnya" onClick={() => go(active + 1)}><ArrowRight size={20} /></Button></div></div></section>;
 }

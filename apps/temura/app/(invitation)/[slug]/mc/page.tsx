@@ -14,11 +14,18 @@ interface RsvpEntry {
   createdAt: string;
 }
 
+interface MCStats {
+  totalRsvps: number;
+  attendingRsvps: number;
+  totalGuests: number;
+}
+
 interface MCData {
   groomName: string;
   brideName: string;
   venueName: string;
   eventDate: string;
+  stats: MCStats;
   rsvps: RsvpEntry[];
 }
 
@@ -44,31 +51,79 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
   const { slug } = use(params);
   const [data, setData] = useState<MCData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
-  const [lastRefresh, setLastRefresh] = useState(new Date());
+  const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const inFlightRef = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
 
   const fetchData = useCallback(async () => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     try {
-      const res = await fetch(`/api/mc/${slug}`, { cache: "no-store" });
+      const res = await fetch(`/api/mc/${slug}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (res.status === 401 || res.status === 403) {
+        setAuthError(
+          res.status === 401
+            ? "Silakan masuk sebagai admin untuk mengakses dasbor MC."
+            : "Anda tidak memiliki akses ke dasbor MC undangan ini.",
+        );
+        setData(null);
+        setOnline(true);
+        return;
+      }
       if (!res.ok) throw new Error("fetch failed");
       const json = (await res.json()) as MCData;
+      setAuthError(null);
       setData(json);
       setOnline(true);
       setLastRefresh(new Date());
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
       setOnline(false);
     } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
+      inFlightRef.current = false;
       setLoading(false);
     }
   }, [slug]);
 
   useEffect(() => {
-    const initialFetch = setTimeout(fetchData, 0);
-    timerRef.current = setInterval(fetchData, 30_000);
+    const startPolling = () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        if (!document.hidden) {
+          void fetchData();
+        }
+      }, 30_000);
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        void fetchData();
+      }
+    };
+
+    const initialFetch = setTimeout(() => {
+      void fetchData();
+    }, 0);
+    startPolling();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       clearTimeout(initialFetch);
       if (timerRef.current) clearInterval(timerRef.current);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      abortRef.current?.abort();
     };
   }, [fetchData]);
 
@@ -76,6 +131,15 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface-night">
         <RefreshCw size={28} className="animate-spin text-sage-green" />
+      </div>
+    );
+  }
+
+  if (authError) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-night px-6 text-center text-white">
+        <p className="text-xl">{authError}</p>
+        <p className="text-sm text-white/40">/mc/{slug}</p>
       </div>
     );
   }
@@ -91,8 +155,6 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
 
   const shortGroom = data.groomName.split(" ")[0];
   const shortBride = data.brideName.split(" ")[0];
-  const attending = data.rsvps.filter((r) => r.attendance === "ATTENDING");
-  const totalGuests = attending.reduce((s, r) => s + r.partySize, 0);
 
   return (
     <div className="min-h-screen bg-surface-night font-sans text-white selection:bg-sage-green/40">
@@ -109,7 +171,7 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={fetchData}
+            onClick={() => void fetchData()}
             aria-label="Refresh manual"
             className="rounded-lg p-1.5 text-white/40 transition hover:text-white"
           >
@@ -121,7 +183,13 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
             <WifiOff size={15} className="text-red-400" />
           )}
           <span className="text-[10px] text-white/30">
-            {lastRefresh.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            {lastRefresh
+              ? lastRefresh.toLocaleTimeString("id-ID", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })
+              : "--:--:--"}
           </span>
         </div>
       </div>
@@ -129,9 +197,9 @@ export default function MCPage({ params }: { params: Promise<{ slug: string }> }
       {/* ── Stats strip ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-3 divide-x divide-white/10 border-b border-white/10">
         {[
-          { label: "Total RSVP", value: data.rsvps.length },
-          { label: "Konfirmasi Hadir", value: attending.length },
-          { label: "Estimasi Tamu", value: totalGuests },
+          { label: "Total RSVP", value: data.stats.totalRsvps },
+          { label: "Konfirmasi Hadir", value: data.stats.attendingRsvps },
+          { label: "Estimasi Tamu", value: data.stats.totalGuests },
         ].map(({ label, value }) => (
           <div key={label} className="px-5 py-4 text-center">
             <p className="text-3xl font-semibold tabular-nums text-white">{value}</p>

@@ -5,14 +5,20 @@ import { MarketingCTA } from "@/components/marketing-cta";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { demoUrl, featuredTemplates } from "@/lib/template-catalog";
+import { demoUrl, featuredTemplates, type TemplateCatalog } from "@/lib/template-catalog";
 import { templateCopy } from "@/lib/template-copy";
 import { TemplatePreview } from "@/components/template-preview";
 import { useTemplateCatalog } from "@/components/use-template-catalog";
 
-export function TemplateDiscovery({ locale }: { locale: Locale }) {
+export function TemplateDiscovery({
+  locale,
+  initialCatalog = null,
+}: {
+  locale: Locale;
+  initialCatalog?: TemplateCatalog | null;
+}) {
   const copy = templateCopy[locale];
-  const { catalog, status, retry } = useTemplateCatalog();
+  const { catalog, status, retry } = useTemplateCatalog(initialCatalog);
   const entries = catalog ? featuredTemplates(catalog) : [];
   return <section className="template-discovery" id="templates" aria-labelledby="template-discovery-title">
     <div className="template-discovery__inner">

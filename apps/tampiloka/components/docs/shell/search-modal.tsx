@@ -203,7 +203,7 @@ export function DocsSearchModal({
             {results.map((entry, index) => {
               const active = index === clampedHighlighted;
               return (
-                <li key={`${entry.track}/${entry.slug}`}>
+                <li key={entry.href}>
                   <button
                     type="button"
                     data-index={index}

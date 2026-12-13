@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getAdminSession } from "@/lib/auth";
 import { locales, type Locale } from "@/i18n/routing";
 import {
   getDocsSearchIndex,
@@ -17,10 +16,10 @@ interface DocsLayoutProps {
 }
 
 /**
- * Docs portal shell. A session check decides (server-side only) whether
- * the client shell may receive internal navigation/search entries.
- * Unauthenticated visitors strictly receive public entries; a failed auth
- * lookup fails closed to public-only (never to internal).
+ * Public docs portal shell. Kept free of per-request session/header reads
+ * so all public `/docs` routes remain statically renderable (SSG).
+ * Authentication and internal docs gating live strictly under the
+ * `force-dynamic` `/docs/internal` subtree.
  */
 export default async function DocsLayout({ children, params }: DocsLayoutProps) {
   const { locale: requestedLocale } = await params;
@@ -28,11 +27,8 @@ export default async function DocsLayout({ children, params }: DocsLayoutProps) 
   const locale = requestedLocale as Locale;
   setRequestLocale(locale);
 
-  const session = await getAdminSession().catch(() => null);
-  const isInternalAuthorized = Boolean(session);
-
-  const nav = getVisibleDocsNavigation(locale, isInternalAuthorized);
-  const searchIndex = getDocsSearchIndex(locale, isInternalAuthorized);
+  const nav = getVisibleDocsNavigation(locale, false);
+  const searchIndex = getDocsSearchIndex(locale, false);
 
   return (
     <div className="docs">
@@ -40,7 +36,7 @@ export default async function DocsLayout({ children, params }: DocsLayoutProps) 
         locale={locale}
         nav={nav}
         searchIndex={searchIndex}
-        isInternalAuthorized={isInternalAuthorized}
+        isInternalAuthorized={false}
       >
         {children}
       </DocsShell>

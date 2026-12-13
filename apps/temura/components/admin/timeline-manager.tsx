@@ -1,17 +1,11 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { createTimelineEvent, deleteTimelineEvent, updateTimelineEvent } from "@/app/actions/timeline";
-import type { TimelineEventState } from "@/app/actions/timeline";
+import type { TimelineEventItem, TimelineEventState } from "@/app/actions/timeline";
 import { Plus, Trash2, Pencil, Check, X, GripVertical, Loader2 } from "lucide-react";
 
-interface TimelineEvent {
-  id: string;
-  date: string;
-  title: string;
-  description: string | null;
-  sortOrder: number;
-}
+type TimelineEvent = TimelineEventItem;
 
 interface TimelineManagerProps {
   invitationId: string;
@@ -25,9 +19,11 @@ const inputCls =
 
 function EventRow({
   event,
+  onUpdated,
   onDeleted,
 }: {
   event: TimelineEvent;
+  onUpdated: (updated: TimelineEvent) => void;
   onDeleted: (id: string) => void;
 }) {
   const [editing, setEditing] = useState(false);
@@ -40,6 +36,15 @@ function EventRow({
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setFields({
+      date: event.date,
+      title: event.title,
+      description: event.description ?? "",
+      sortOrder: event.sortOrder,
+    });
+  }, [event.date, event.title, event.description, event.sortOrder]);
+
   function handleSave() {
     startTransition(async () => {
       const result = await updateTimelineEvent(event.id, {
@@ -51,6 +56,9 @@ function EventRow({
       if (result.error) {
         setError(result.error);
       } else {
+        if (result.event) {
+          onUpdated(result.event);
+        }
         setEditing(false);
         setError(null);
       }
@@ -83,8 +91,15 @@ function EventRow({
             Urutan
             <input
               type="number"
+              min={0}
               value={fields.sortOrder}
-              onChange={(e) => setFields((f) => ({ ...f, sortOrder: +e.target.value }))}
+              onChange={(e) => {
+                const parsed = Number.parseInt(e.target.value, 10);
+                setFields((f) => ({
+                  ...f,
+                  sortOrder: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0,
+                }));
+              }}
               className={inputCls}
             />
           </label>
@@ -168,15 +183,28 @@ function EventRow({
 
 const initialState: TimelineEventState = {};
 
-function AddEventForm({ invitationId }: { invitationId: string }) {
-  const boundAction = createTimelineEvent.bind(null, initialState);
+function AddEventForm({
+  invitationId,
+  onCreated,
+}: {
+  invitationId: string;
+  onCreated: (event: TimelineEvent) => void;
+}) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState(
-    (_prev: TimelineEventState, fd: FormData) => createTimelineEvent(_prev, fd),
+    async (_prev: TimelineEventState, fd: FormData) => {
+      const res = await createTimelineEvent(_prev, fd);
+      if (res.success && res.event) {
+        onCreated(res.event);
+        formRef.current?.reset();
+      }
+      return res;
+    },
     initialState,
   );
 
   return (
-    <form action={formAction} className="rounded-xl border border-dashed border-sage-green/40 bg-sage-green/5 p-4">
+    <form ref={formRef} action={formAction} className="rounded-xl border border-dashed border-sage-green/40 bg-sage-green/5 p-4">
       <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-600">
         Tambah Momen Baru
       </p>
@@ -228,14 +256,31 @@ function AddEventForm({ invitationId }: { invitationId: string }) {
       )}
     </form>
   );
-
-  void boundAction;
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
 
 export function TimelineManager({ invitationId, events: initialEvents }: TimelineManagerProps) {
   const [events, setEvents] = useState(initialEvents);
+
+  useEffect(() => {
+    setEvents(initialEvents);
+  }, [initialEvents]);
+
+  function handleCreated(created: TimelineEvent) {
+    setEvents((prev) => {
+      if (prev.some((e) => e.id === created.id)) return prev;
+      return [...prev, created].sort((a, b) => a.sortOrder - b.sortOrder);
+    });
+  }
+
+  function handleUpdated(updated: TimelineEvent) {
+    setEvents((prev) =>
+      prev
+        .map((e) => (e.id === updated.id ? updated : e))
+        .sort((a, b) => a.sortOrder - b.sortOrder),
+    );
+  }
 
   function handleDeleted(id: string) {
     setEvents((prev) => prev.filter((e) => e.id !== id));
@@ -249,9 +294,14 @@ export function TimelineManager({ invitationId, events: initialEvents }: Timelin
         </p>
       )}
       {events.map((event) => (
-        <EventRow key={event.id} event={event} onDeleted={handleDeleted} />
+        <EventRow
+          key={event.id}
+          event={event}
+          onUpdated={handleUpdated}
+          onDeleted={handleDeleted}
+        />
       ))}
-      <AddEventForm invitationId={invitationId} />
+      <AddEventForm invitationId={invitationId} onCreated={handleCreated} />
     </div>
   );
 }

@@ -1,10 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CATALOG_CACHE_MAX_AGE, parseTemplateCatalog, readCatalogCache, writeCatalogCache, type TemplateCatalog } from "@/lib/template-catalog";
 
-const REFRESH_INTERVAL = 60 * 1000;
+const CLIENT_FRESH_MS = 5 * 60 * 1000;
 type CatalogState = { catalog: TemplateCatalog | null; status: "loading" | "ready" | "stale" | "error" };
+
+let sharedState: CatalogState = { catalog: null, status: "loading" };
+let sharedLastSuccess = 0;
+let inflight: Promise<void> | null = null;
+const listeners = new Set<(next: CatalogState) => void>();
+
+function notify() {
+  for (const listener of listeners) listener(sharedState);
+}
 
 function cachedCatalog(): TemplateCatalog | null {
   try {
@@ -14,59 +23,87 @@ function cachedCatalog(): TemplateCatalog | null {
   }
 }
 
+function seedSharedCatalog(catalog: TemplateCatalog) {
+  const now = Date.now();
+  if (!sharedState.catalog || sharedState.status !== "ready" || now - sharedLastSuccess > CLIENT_FRESH_MS) {
+    sharedState = { catalog, status: "ready" };
+    sharedLastSuccess = now;
+    try {
+      writeCatalogCache(window.localStorage, catalog, now);
+    } catch {
+      /* Storage is optional. */
+    }
+    notify();
+  }
+}
+
+function fetchSharedCatalog(force = false): Promise<void> {
+  if (inflight) return inflight;
+  if (!force && sharedState.catalog && sharedState.status === "ready" && Date.now() - sharedLastSuccess <= CLIENT_FRESH_MS) {
+    return Promise.resolve();
+  }
+
+  inflight = (async () => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("/api/template-catalog", {
+        cache: force ? "no-cache" : "default",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("Catalog unavailable");
+      const catalog = parseTemplateCatalog(await response.json());
+      sharedLastSuccess = Date.now();
+      try {
+        writeCatalogCache(window.localStorage, catalog, sharedLastSuccess);
+      } catch {
+        /* Storage is optional. */
+      }
+      sharedState = { catalog, status: "ready" };
+      notify();
+    } catch {
+      const cached = cachedCatalog();
+      const hasRecentCatalog = Boolean(sharedLastSuccess && Date.now() - sharedLastSuccess <= CATALOG_CACHE_MAX_AGE);
+      const catalog = hasRecentCatalog ? sharedState.catalog : cached;
+      sharedState = { catalog, status: catalog ? "stale" : "error" };
+      notify();
+    } finally {
+      window.clearTimeout(timeout);
+      inflight = null;
+    }
+  })();
+
+  return inflight;
+}
+
 export function useTemplateCatalog(initialCatalog: TemplateCatalog | null = null) {
-  const [state, setState] = useState<CatalogState>({ catalog: initialCatalog, status: initialCatalog ? "ready" : "loading" });
-  const [attempt, setAttempt] = useState(0);
-  const lastSuccess = useRef<number | null>(null);
+  const [state, setState] = useState<CatalogState>(() => ({
+    catalog: initialCatalog,
+    status: initialCatalog ? "ready" : "loading",
+  }));
 
   useEffect(() => {
-    let active = true;
-    let controller: AbortController | null = null;
-    if (lastSuccess.current === null) lastSuccess.current = initialCatalog ? Date.now() : 0;
+    const listener = (next: CatalogState) => setState(next);
+    listeners.add(listener);
 
-    async function refresh() {
-      if (controller || !active) return;
-      controller = new AbortController();
-      const timeout = window.setTimeout(() => controller?.abort(), 8000);
-      try {
-        const response = await fetch("/api/template-catalog", { cache: "no-store", signal: controller.signal });
-        if (!response.ok) throw new Error("Catalog unavailable");
-        const catalog = parseTemplateCatalog(await response.json());
-        if (!active) return;
-        lastSuccess.current = Date.now();
-        try { writeCatalogCache(window.localStorage, catalog, lastSuccess.current); } catch { /* Storage is optional. */ }
-        setState({ catalog, status: "ready" });
-      } catch {
-        if (!active) return;
-        const cached = cachedCatalog();
-        const hasRecentCatalog = Boolean(lastSuccess.current && Date.now() - lastSuccess.current <= CATALOG_CACHE_MAX_AGE);
-        setState(current => {
-          const catalog = hasRecentCatalog ? current.catalog : cached;
-          return { catalog, status: catalog ? "stale" : "error" };
-        });
-      } finally {
-        window.clearTimeout(timeout);
-        controller = null;
-      }
+    if (initialCatalog) {
+      seedSharedCatalog(initialCatalog);
+      setState({ catalog: initialCatalog, status: "ready" });
+    } else if (sharedState.catalog && sharedState.status === "ready" && Date.now() - sharedLastSuccess <= CLIENT_FRESH_MS) {
+      setState(sharedState);
+    } else {
+      void fetchSharedCatalog(false);
     }
 
-    const refreshVisible = () => { if (document.visibilityState === "visible") void refresh(); };
-    void refresh();
-    const interval = window.setInterval(refreshVisible, REFRESH_INTERVAL);
-    window.addEventListener("focus", refreshVisible);
-    document.addEventListener("visibilitychange", refreshVisible);
     return () => {
-      active = false;
-      controller?.abort();
-      window.clearInterval(interval);
-      window.removeEventListener("focus", refreshVisible);
-      document.removeEventListener("visibilitychange", refreshVisible);
+      listeners.delete(listener);
     };
-  }, [initialCatalog, attempt]);
+  }, [initialCatalog]);
 
-  const retry = () => {
-    setState(current => ({ ...current, status: current.catalog ? "stale" : "loading" }));
-    setAttempt(value => value + 1);
-  };
+  const retry = useCallback(() => {
+    setState((current) => ({ ...current, status: current.catalog ? "stale" : "loading" }));
+    void fetchSharedCatalog(true);
+  }, []);
+
   return { ...state, retry };
 }

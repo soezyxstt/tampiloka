@@ -13,6 +13,9 @@ import { getPrimaryCopy } from "@/i18n/primary-copy";
 import { Link } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { serviceFields } from "@/lib/service-fields";
+import { loadTemplateCatalog } from "@/lib/template-catalog-server";
+
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
@@ -32,6 +35,7 @@ export default async function LayananPage({ params }: { params: Promise<{ locale
   const copy = pageCopy.services;
   const meta = pageCopy.metadata.services;
   const services = copy.items.map((service) => ({ ...service, href: service.href === "temura" ? TEMURA_URL : undefined }));
+  const initialCatalog = await loadTemplateCatalog().catch(() => null);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -62,7 +66,7 @@ export default async function LayananPage({ params }: { params: Promise<{ locale
             <Link className={buttonVariants({ variant: "link" })} href="/paket">{locale === "en" ? "View packages" : "Lihat paket"}</Link>
           </div>
         </div>
-        <ServiceHeroPreview locale={locale} />
+        <ServiceHeroPreview locale={locale} initialCatalog={initialCatalog} />
       </section>
 
       <nav className="service-directory" id="pilih-bidang" aria-label={locale === "en" ? "Choose a field" : "Pilih bidang"}>
@@ -80,7 +84,7 @@ export default async function LayananPage({ params }: { params: Promise<{ locale
         </div>
       </nav>
 
-      <ServiceFields locale={locale} />
+      <ServiceFields locale={locale} initialCatalog={initialCatalog} />
     </div>
   );
 }

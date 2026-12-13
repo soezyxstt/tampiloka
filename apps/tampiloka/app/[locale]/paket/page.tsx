@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -23,5 +24,9 @@ export default async function PricingPage({params,searchParams}:{params:Promise<
  if(!hasLocale(locales,locale)) notFound();
  setRequestLocale(locale);
  const family = selectedFamily((await searchParams).family);
- return <ServicePricing key={`${locale}:${family}`} locale={locale} initialFamily={family}/>;
+ return (
+  <Suspense fallback={null}>
+   <ServicePricing key={`${locale}:${family}`} locale={locale} initialFamily={family}/>
+  </Suspense>
+ );
 }

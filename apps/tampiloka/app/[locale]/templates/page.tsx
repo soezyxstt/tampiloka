@@ -10,7 +10,7 @@ import { templateCopy } from "@/lib/template-copy";
 import { loadTemplateCatalog } from "@/lib/template-catalog-server";
 import "../../templates.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Props = { params: Promise<{ locale: string }> };
 const path = "/templates";

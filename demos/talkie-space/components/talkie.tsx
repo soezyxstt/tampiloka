@@ -11,6 +11,7 @@ const WA='https://wa.me/6282130445909';
 const MAP='https://maps.app.goo.gl/jcd2Ga3y7v7wGnKm9';
 const MAP_EMBED='https://www.google.com/maps?q=Talkie+Space+Jl.+Suherman+52+Garut&z=16&output=embed';
 const categories=[...new Set(menu.map(p=>p.category))];
+const categoryCounts:Record<string,number>=menu.reduce<Record<string,number>>((counts,p)=>{counts[p.category]=(counts[p.category]??0)+1;return counts;},{});
 const categoryPhotos:Record<string,{name:string;alt:string}>={'Asian':{name:'asian',alt:'Pilihan hidangan ayam Talkie Space'},'Nasi goreng':{name:'fried-rice',alt:'Rangkaian nasi goreng Talkie Space'},'Rice bowl':{name:'ricebowl',alt:'Pilihan rice bowl Talkie Space'},'Mie':{name:'noodles',alt:'Pilihan mie kuah dan mie goreng Talkie Space'},'Pasta':{name:'pasta',alt:'Pilihan pasta Talkie Space'},'Camilan':{name:'snacks',alt:'Pilihan sharing snack Talkie Space'},'Toast':{name:'toast',alt:'Rangkaian toast Talkie Space'},'Kopi':{name:'coffee',alt:'Pilihan kopi black, white, dan brown Talkie Space'},'Mocktail black':{name:'mocktail-black',alt:'Mocktail kopi Talkie Space'},'Mocktail':{name:'mocktail',alt:'Pilihan mocktail Talkie Space'},'Matcha':{name:'matcha',alt:'Rangkaian minuman matcha Talkie Space'},'Frappe':{name:'frappe',alt:'Rangkaian frappe Talkie Space'},'Healthy':{name:'healthy',alt:'Rangkaian Green Organic, Honey Purple, Pine Berry'},'Teh & refreshment':{name:'tea',alt:'Rangkaian teh Talkie Space'}};
 const currency=(n:number)=>new Intl.NumberFormat('id-ID').format(n);
 function WhatsApp(){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.6 4.2 1.6 6L.1 24l6.3-1.6a12 12 0 0 0 5.7 1.5H12c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.5-8.4ZM12 21.9a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.7-.3-.4A9.9 9.9 0 0 1 2 11.9 10 10 0 0 1 12.1 2a10 10 0 0 1 10 10c0 5.5-4.5 9.9-10 9.9Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.1-.1.2-.3.2-.6.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5H7.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 3 1.3 3.2.2.2 2.2 3.4 5.3 4.7 2 .9 2.8.9 3.8.8.6-.1 1.8-.8 2-1.5.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>}
@@ -130,16 +131,16 @@ export default function Talkie(){
        </div>
        <TabsList ref={tabList} variant="line" className="category-tabs" aria-label="Kategori menu" activateOnFocus>
          {searching&&<TabsTrigger value="__search__">Hasil pencarian <span>{filtered.length}</span></TabsTrigger>}
-         {categories.map(c=><TabsTrigger key={c} value={c} onFocus={e=>{if(!desktop)e.currentTarget.scrollIntoView({block:'nearest',inline:'nearest'})}}>{c}<span>{menu.filter(p=>p.category===c).length}</span></TabsTrigger>)}
+         {categories.map(c=><TabsTrigger key={c} value={c} onFocus={e=>{if(!desktop)e.currentTarget.scrollIntoView({block:'nearest',inline:'nearest'})}}>{c}<span>{categoryCounts[c]??0}</span></TabsTrigger>)}
        </TabsList>
      </div>
      <div className="category-content" ref={panelStart}>
        <div className="result-meta" role="status"><span>{searching?`${filtered.length} hasil dari seluruh menu`:`${category} · ${filtered.length} pilihan`}</span>{searching&&<Button variant="link" onClick={()=>{setQuery('');setPage(0)}}>Kembali ke {category}</Button>}</div>
-       {categories.map(c=><TabsContent value={c} key={c}><motion.div key={c} className="category-panel" initial={false} animate={{opacity:1,y:reduced?0:[10,0]}} transition={{duration:reduced?0:.3}}>
+       {categories.map(c=><TabsContent value={c} key={c}>{active===c&&<motion.div key={c} className="category-panel" initial={false} animate={{opacity:1,y:reduced?0:[10,0]}} transition={{duration:reduced?0:.3}}>
          <div className="group-title"><h3>{c}</h3>{c==='Sarapan'&&<span>08.00–11.00</span>}</div>
          {categoryPhotos[c]&&<Photo name={categoryPhotos[c].name} alt={categoryPhotos[c].alt} className="category-photo"/>}
-         {menuRows(c===category?pagedItems:menu.filter(p=>p.category===c).slice(0,pageSize))}
-       </motion.div></TabsContent>)}
+         {menuRows(pagedItems)}
+       </motion.div>}</TabsContent>)}
        {searching&&<TabsContent value="__search__"><div className="search-results">
          {!filtered.length?<div className="empty"><h3>Belum menemukan menunya?</h3><p>Coba kata lain. Pencarian mencakup seluruh kategori.</p><Button variant="outline" onClick={()=>{setQuery('');setPage(0)}}>Reset pencarian</Button></div>:
            visibleCategories.map(c=><div className="search-result-group" key={c}><h3>{c}</h3>{menuRows(pagedItems.filter(p=>p.category===c))}</div>)}

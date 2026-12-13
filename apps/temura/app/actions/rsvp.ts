@@ -63,16 +63,20 @@ export async function submitRsvp(
   const qrCodeToken =
     invitation.tierId >= 4 ? randomBytes(16).toString("hex") : null;
 
-  await prisma.rsvp.create({
-    data: {
-      invitationId,
-      guestName,
-      attendance,
-      message: message || null,
-      partySize,
-      ...(qrCodeToken ? { qrCodeToken } : {}),
-    },
-  });
+  try {
+    await prisma.rsvp.create({
+      data: {
+        invitationId,
+        guestName,
+        attendance,
+        message: message || null,
+        partySize,
+        ...(qrCodeToken ? { qrCodeToken } : {}),
+      },
+    });
+  } catch {
+    return { message: "Gagal menyimpan RSVP. Silakan coba lagi." };
+  }
 
   // ── WhatsApp notifications ────────────────────────────────────────────────
 

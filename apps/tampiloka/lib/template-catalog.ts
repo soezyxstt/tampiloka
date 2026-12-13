@@ -136,13 +136,15 @@ export function featuredTemplates(catalog: TemplateCatalog, limit = 3): Template
   }).slice(0, limit);
 }
 
-/** Fetch at request time, including when a new manifest replaces the previous one. */
+/** Fetch the remote catalog with short-lived revalidation instead of per-request no-store. */
 export async function fetchTemplateCatalog(source: string, fetcher: typeof fetch = fetch): Promise<TemplateCatalog> {
   const url = new URL(httpsUrl(source, "catalog source"));
   const response = await fetcher(url, {
-    cache: "no-store", headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(6000), redirect: "manual",
-  });
+    next: { revalidate: 300 },
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(6000),
+    redirect: "manual",
+  } as RequestInit & { next: { revalidate: number } });
   if (response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400)) {
     throw new Error("Catalog source redirected unexpectedly");
   }

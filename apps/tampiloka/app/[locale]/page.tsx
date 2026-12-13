@@ -14,8 +14,11 @@ import { SolutionTeasers } from "@/components/solution-teasers";
 import { getPrimaryCopy } from "@/i18n/primary-copy";
 import { Link } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
+import { loadTemplateCatalog } from "@/lib/template-catalog-server";
 import "../templates.css";
 import "../landing.css";
+
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
@@ -41,6 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const copy = getPrimaryCopy(locale);
   const meta = copy.metadata.home;
   const faqItems = getFaqItems(locale);
+  const initialCatalog = await loadTemplateCatalog().catch(() => null);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -72,7 +76,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </div>
     </section>
     <SolutionTeasers locale={locale} />
-    <TemplateDiscovery locale={locale} />
+    <TemplateDiscovery locale={locale} initialCatalog={initialCatalog} />
     <ProjectShowcase locale={locale} />
     <StudioSections locale={locale} />
     </div>

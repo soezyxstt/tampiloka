@@ -146,37 +146,81 @@ export function LiveWallClient({
   const [venueName] = useState(initialData.venueName);
   const [eventDate] = useState(initialData.eventDate);
   const [newCount, setNewCount] = useState(0);
-  const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const knownIds = useRef<Set<string>>(
     new Set(initialData.messages.map((m) => m.id)),
   );
+  const inFlightRef = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const flashTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const fetchLatest = useCallback(async () => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     try {
-      const res = await fetch(`/api/live/${slug}`, { cache: "no-store" });
+      const res = await fetch(`/api/live/${slug}`, {
+        signal: controller.signal,
+      });
       if (!res.ok) return;
       const data = await res.json();
       const incoming: Message[] = data.messages ?? [];
 
       const fresh = incoming.filter((m) => !knownIds.current.has(m.id));
       if (fresh.length > 0) {
-        fresh.forEach((m) => knownIds.current.add(m.id));
         setMessages((prev) => {
-          const merged = [...fresh, ...prev];
-          return merged.slice(0, 50);
+          const merged = [...fresh, ...prev].slice(0, 50);
+          knownIds.current = new Set(merged.map((m) => m.id));
+          return merged;
         });
         setNewCount((c) => c + fresh.length);
-        setTimeout(() => setNewCount(0), 3000);
+        if (flashTimeoutRef.current) {
+          clearTimeout(flashTimeoutRef.current);
+        }
+        flashTimeoutRef.current = setTimeout(() => {
+          setNewCount(0);
+          flashTimeoutRef.current = null;
+        }, 3000);
       }
       setLastUpdated(new Date());
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
       // silent — display last known state
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
+      inFlightRef.current = false;
     }
   }, [slug]);
 
   useEffect(() => {
-    const id = setInterval(fetchLatest, 8_000);
-    return () => clearInterval(id);
+    setLastUpdated(new Date());
+
+    const id = setInterval(() => {
+      if (!document.hidden) {
+        void fetchLatest();
+      }
+    }, 8_000);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        void fetchLatest();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      abortRef.current?.abort();
+      if (flashTimeoutRef.current) {
+        clearTimeout(flashTimeoutRef.current);
+      }
+    };
   }, [fetchLatest]);
 
   const formattedDate = new Date(eventDate).toLocaleDateString("id-ID", {
@@ -269,11 +313,13 @@ export function LiveWallClient({
           <CheckCircle2 size={10} className="text-emerald-600" />
           <span className="font-sans text-[10px] text-wood-brown/58">
             Live · diperbarui{" "}
-            {lastUpdated.toLocaleTimeString("id-ID", {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            })}
+            {lastUpdated
+              ? lastUpdated.toLocaleTimeString("id-ID", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })
+              : "--:--:--"}
           </span>
         </div>
         <p className="font-sans text-[10px] text-wood-brown/45">

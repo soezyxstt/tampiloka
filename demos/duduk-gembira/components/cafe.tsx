@@ -86,13 +86,10 @@ function ScrollReveals() {
       if (media.matches) new Set([...pending, ...running.keys()]).forEach(element => show(element, true));
     };
     scan();
-    const mutations = new MutationObserver(scan);
-    mutations.observe(document.querySelector('main')!, { childList: true, subtree: true });
     document.addEventListener('focusin', focus);
     media.addEventListener('change', preferenceChanged);
     return () => {
       observer?.disconnect();
-      mutations.disconnect();
       document.removeEventListener('focusin', focus);
       media.removeEventListener('change', preferenceChanged);
       running.forEach(stop => stop());
@@ -155,7 +152,7 @@ export function Cafe() {
           <div className="menu-layout"><nav className="category-nav" aria-label="Kategori menu">{categories.map(name => <Button key={name} variant="ghost" aria-pressed={category === name} onClick={() => { setCategory(name); setQuery(''); setPage(0); }}>{name}</Button>)}</nav>
           <div className="menu-results"><div className={`menu-toolbar ${searchOpen ? 'search-open' : ''}`}><h3>{query ? 'Hasil pencarian' : category}</h3><div className="menu-search"><Search size={18} /><Input id="menu-query" ref={input} aria-label="Cari seluruh menu" placeholder="Cari seluruh menu…" value={query} onKeyDown={event => { if (event.key === 'Escape') closeSearch(); }} onChange={event => { setQuery(event.target.value); setCategory('Semua menu'); setPage(0); }} />{(query || searchOpen) && <Button variant="ghost" size="icon" aria-label="Tutup pencarian" onClick={closeSearch}><X size={18} /></Button>}</div><Button ref={searchToggle} variant="outline" size="icon" className="menu-search-toggle" aria-label="Buka pencarian" aria-expanded={searchOpen} aria-controls="menu-query" onClick={() => setSearchOpen(true)}><Search size={18} /></Button></div>
           <div className="menu-meta"><span aria-live="polite">{visible.length} pilihan</span><span>Harga dalam rupiah</span></div>
-          <motion.ul className="menu-items" key={`${category}-${query}-${page}`} initial={{ y: reducedMotion ? 0 : 6 }} animate={{ y: 0 }} transition={{duration:.18}}>{pageItems.map(item => <li key={item.id} data-scroll-reveal><div><h4>{item.name}</h4>{item.description && <p>{item.description}</p>}</div><span className={item.price.amount === null ? 'ask-price' : ''}>{price(item.price.amount)}</span></li>)}</motion.ul>
+          <motion.ul className="menu-items" key={`${category}-${query}-${page}`} initial={{ y: reducedMotion ? 0 : 6 }} animate={{ y: 0 }} transition={{duration:.18}}>{pageItems.map(item => <li key={item.id}><div><h4>{item.name}</h4>{item.description && <p>{item.description}</p>}</div><span className={item.price.amount === null ? 'ask-price' : ''}>{price(item.price.amount)}</span></li>)}</motion.ul>
           {visible.length === 0 && <p className="empty-menu">Menu “{query}” belum ditemukan. Coba kata lain.</p>}
           {pageCount > 1 && <nav className="pagination" aria-label="Halaman menu"><Button variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>Sebelumnya</Button><span>{page + 1} / {pageCount}</span><Button variant="outline" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>Berikutnya</Button></nav>}
           <p className="price-note">Harga dan ketersediaan dapat berubah. Konfirmasi sebelum memesan.</p></div></div>

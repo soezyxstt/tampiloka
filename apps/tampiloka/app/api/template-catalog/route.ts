@@ -1,11 +1,14 @@
 import { loadTemplateCatalog } from "@/lib/template-catalog-server";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function GET() {
   try {
     return Response.json(await loadTemplateCatalog(), {
-      headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   } catch (error) {
     console.error("[template-catalog] Failed to load catalog:", error);

@@ -26,18 +26,29 @@ async function assertOwnsInvitation(invitationId: string) {
 
 const eventSchema = z.object({
   invitationId: z.string().min(1),
-  date: z.string().min(1, "Tanggal harus diisi"),
-  title: z.string().min(1, "Judul harus diisi").max(100),
-  description: z.string().max(500).optional(),
-  sortOrder: z.coerce.number().int().default(0),
+  date: z.string().trim().min(1, "Tanggal harus diisi").max(80, "Tanggal maksimal 80 karakter"),
+  title: z.string().trim().min(1, "Judul harus diisi").max(100, "Judul maksimal 100 karakter"),
+  description: z.string().max(500, "Deskripsi maksimal 500 karakter").optional(),
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
+const updateEventSchema = eventSchema.omit({ invitationId: true });
+
 // ── Types ─────────────────────────────────────────────────────────────────────
+
+export type TimelineEventItem = {
+  id: string;
+  date: string;
+  title: string;
+  description: string | null;
+  sortOrder: number;
+};
 
 export type TimelineEventState = {
   success?: boolean;
   message?: string;
   errors?: Partial<Record<string, string[]>>;
+  event?: TimelineEventItem;
 };
 
 // ── Actions ───────────────────────────────────────────────────────────────────
@@ -55,12 +66,13 @@ export async function createTimelineEvent(
 
   try {
     const inv = await assertOwnsInvitation(invitationId);
-    await prisma.timelineEvent.create({
+    const created = await prisma.timelineEvent.create({
       data: { invitationId, date, title, description: description || null, sortOrder },
+      select: { id: true, date: true, title: true, description: true, sortOrder: true },
     });
     revalidatePath(`/admin/invitations/${invitationId}/edit`);
     revalidatePath(`/${inv.slug}`);
-    return { success: true };
+    return { success: true, event: created };
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menyimpan." };
   }
@@ -91,7 +103,15 @@ export async function deleteTimelineEvent(id: string): Promise<{ error?: string 
 export async function updateTimelineEvent(
   id: string,
   data: { date: string; title: string; description?: string; sortOrder?: number },
-): Promise<{ error?: string }> {
+): Promise<{ error?: string; event?: TimelineEventItem }> {
+  const parsed = updateEventSchema.safeParse(data);
+  if (!parsed.success) {
+    const firstError =
+      Object.values(parsed.error.flatten().fieldErrors).flat()[0] ??
+      "Data tidak valid.";
+    return { error: firstError };
+  }
+
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { error: "Tidak terautentikasi." };
@@ -104,18 +124,19 @@ export async function updateTimelineEvent(
       return { error: "Akses ditolak." };
     }
 
-    await prisma.timelineEvent.update({
+    const updated = await prisma.timelineEvent.update({
       where: { id },
       data: {
-        date: data.date,
-        title: data.title,
-        description: data.description || null,
-        sortOrder: data.sortOrder ?? event.sortOrder,
+        date: parsed.data.date,
+        title: parsed.data.title,
+        description: parsed.data.description || null,
+        sortOrder: parsed.data.sortOrder,
       },
+      select: { id: true, date: true, title: true, description: true, sortOrder: true },
     });
     revalidatePath(`/admin/invitations/${event.invitation.id}/edit`);
     revalidatePath(`/${event.invitation.slug}`);
-    return {};
+    return { event: updated };
   } catch {
     return { error: "Gagal memperbarui." };
   }
@@ -130,22 +151,22 @@ export async function toggleRsvpVisibility(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { error: "Tidak terautentikasi." };
 
-    const rsvp = await prisma.rsvp.findUnique({
-      where: { id: rsvpId },
-      include: { invitation: { select: { ownerId: true } } },
-    });
-    if (!rsvp || rsvp.invitation.ownerId !== session.user.id) {
+    const rows = await prisma.$queryRaw<{ isPublic: boolean }[]>`
+      UPDATE "rsvps" AS r
+      SET "isPublic" = NOT r."isPublic", "updatedAt" = NOW()
+      FROM "invitations" AS i
+      WHERE r."id" = ${rsvpId}
+        AND r."invitationId" = i."id"
+        AND i."ownerId" = ${session.user.id}
+      RETURNING r."isPublic"
+    `;
+
+    if (rows.length === 0) {
       return { error: "Akses ditolak." };
     }
 
-    const updated = await prisma.rsvp.update({
-      where: { id: rsvpId },
-      data: { isPublic: !rsvp.isPublic },
-      select: { isPublic: true },
-    });
-
     revalidatePath("/admin/rsvps");
-    return { isPublic: updated.isPublic };
+    return { isPublic: rows[0]!.isPublic };
   } catch {
     return { error: "Gagal mengubah visibilitas." };
   }

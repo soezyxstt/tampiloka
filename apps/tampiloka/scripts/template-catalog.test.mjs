@@ -124,7 +124,7 @@ test("each request reads a fresh manifest without a build snapshot", async () =>
   assert.equal(next.entries.length, 2);
   assert.equal(requests.length, 2);
   for (const { options } of requests) {
-    assert.equal(options.cache, "no-store");
+    assert.equal(options.next?.revalidate, 300);
     assert.equal(options.redirect, "manual");
     assert.ok(options.signal instanceof AbortSignal);
   }

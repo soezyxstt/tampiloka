@@ -42,10 +42,15 @@ export function SignInForm({
         headers: { "content-type": "application/json", accept: "application/json" },
         credentials: "include",
         redirect: "error",
+        signal: AbortSignal.timeout(15_000),
         body: JSON.stringify({ ...input, oauth_query: continuation.signedQuery }),
       });
       if (res.status === 401 && !social) {
         setError("Email atau kata sandi salah.");
+        return;
+      }
+      if (res.status === 429) {
+        setError("Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.");
         return;
       }
       if (!res.ok) {
@@ -64,10 +69,17 @@ export function SignInForm({
         destination = getAuthorizationResult(result.url, continuation.redirectUri, continuation.state);
       }
       if (!destination) throw new Error("Invalid sign-in continuation");
-      if (destination.startsWith("tampiloka://")) setNativeDestination(destination);
+      if (destination.startsWith("tampiloka://")) {
+        setNativeDestination(destination);
+        return;
+      }
       window.location.replace(destination);
-    } catch {
-      setError("Gagal masuk. Coba lagi.");
+    } catch (err) {
+      if (err instanceof DOMException && (err.name === "TimeoutError" || err.name === "AbortError")) {
+        setError("Permintaan melebihi batas waktu. Periksa koneksi Anda lalu coba lagi.");
+      } else {
+        setError("Gagal masuk. Coba lagi.");
+      }
     } finally {
       setSubmitting(null);
     }
@@ -79,7 +91,17 @@ export function SignInForm({
   }
 
   if (nativeDestination) {
-    return <a className="underline" href={nativeDestination}>Buka aplikasi Tampiloka</a>;
+    return (
+      <div className="space-y-3 text-center">
+        <p className="text-sm text-zinc-700">Masuk berhasil. Lanjutkan di aplikasi Tampiloka.</p>
+        <a
+          className="inline-flex w-full items-center justify-center rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800"
+          href={nativeDestination}
+        >
+          Buka aplikasi Tampiloka
+        </a>
+      </div>
+    );
   }
 
   return (

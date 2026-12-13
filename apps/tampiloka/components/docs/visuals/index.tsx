@@ -1,43 +1,77 @@
-import type { ReactElement } from "react";
+import type { ComponentType, ReactElement } from "react";
+import dynamic from "next/dynamic";
 import type { DocsLocale, DocsVisualId } from "@/lib/docs/types";
-import {
-  InstallChannels,
-  MediaUploadFlow,
-  MultiTenantIsolation,
-  SystemArchitecture,
-} from "./architecture-diagrams";
-import {
-  PosAnatomyCashier,
-  PosAnatomyMenu,
-  PosAnatomyOrders,
-  PosAnatomyOwner,
-  PosAnatomyRekap,
-  PosAnatomyShiftClose,
-} from "./pos-annotated-mockups";
-import {
-  CashierKitchenStateMachine,
-  InteractiveRoleMatrix,
-  RolePickerCards,
-  TroubleshootingDecisionTree,
-} from "./workflow-diagrams";
-import {
-  AdminCapabilities,
-  IncidentDecisionTree,
-  InfisicalFolderMap,
-  OnboardingPipeline,
-} from "./internal-diagrams";
 
-export { AnnotatedScreenshot } from "./annotated-screenshot";
 export type {
   AnnotationTone,
   LiveScreenshotKey,
   ScreenshotAnnotation,
 } from "./annotated-screenshot";
 
+type VisualProps = { locale: DocsLocale };
+
+const VISUAL_COMPONENTS: Record<DocsVisualId, ComponentType<VisualProps>> = {
+  "system-architecture": dynamic(() =>
+    import("./architecture-diagrams").then((m) => m.SystemArchitecture),
+  ),
+  "multi-tenant-isolation": dynamic(() =>
+    import("./architecture-diagrams").then((m) => m.MultiTenantIsolation),
+  ),
+  "install-channels": dynamic(() =>
+    import("./architecture-diagrams").then((m) => m.InstallChannels),
+  ),
+  "media-upload-flow": dynamic(() =>
+    import("./architecture-diagrams").then((m) => m.MediaUploadFlow),
+  ),
+  "pos-anatomy-owner": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyOwner),
+  ),
+  "pos-anatomy-cashier": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyCashier),
+  ),
+  "pos-anatomy-orders": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyOrders),
+  ),
+  "pos-anatomy-menu": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyMenu),
+  ),
+  "pos-anatomy-shift-close": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyShiftClose),
+  ),
+  "pos-anatomy-rekap": dynamic(() =>
+    import("./pos-annotated-mockups").then((m) => m.PosAnatomyRekap),
+  ),
+  "cashier-kitchen-state-machine": dynamic(() =>
+    import("./workflow-diagrams").then((m) => m.CashierKitchenStateMachine),
+  ),
+  "role-picker-cards": dynamic(() =>
+    import("./workflow-diagrams").then((m) => m.RolePickerCards),
+  ),
+  "interactive-role-matrix": dynamic(() =>
+    import("./workflow-diagrams").then((m) => m.InteractiveRoleMatrix),
+  ),
+  "troubleshooting-decision-tree": dynamic(() =>
+    import("./workflow-diagrams").then((m) => m.TroubleshootingDecisionTree),
+  ),
+  "onboarding-pipeline": dynamic(() =>
+    import("./internal-diagrams").then((m) => m.OnboardingPipeline),
+  ),
+  "infisical-folder-map": dynamic(() =>
+    import("./internal-diagrams").then((m) => m.InfisicalFolderMap),
+  ),
+  "admin-capabilities": dynamic(() =>
+    import("./internal-diagrams").then((m) => m.AdminCapabilities),
+  ),
+  "incident-decision-tree": dynamic(() =>
+    import("./internal-diagrams").then((m) => m.IncidentDecisionTree),
+  ),
+};
+
 /**
  * Entry point for the docs visual library. The docs shell renders a
  * `"visual"` block (or a page `leadVisual`) through this component;
- * every `DocsVisualId` is handled exhaustively below.
+ * every `DocsVisualId` is lazy-loaded via `next/dynamic` so each docs
+ * route only ships the client visual modules it actually renders.
  */
 export function DocsVisual({
   visualId,
@@ -50,74 +84,16 @@ export function DocsVisual({
   title?: string;
   caption?: string;
 }): ReactElement {
-  let visual: ReactElement;
-  switch (visualId) {
-    case "system-architecture":
-      visual = <SystemArchitecture locale={locale} />;
-      break;
-    case "multi-tenant-isolation":
-      visual = <MultiTenantIsolation locale={locale} />;
-      break;
-    case "install-channels":
-      visual = <InstallChannels locale={locale} />;
-      break;
-    case "media-upload-flow":
-      visual = <MediaUploadFlow locale={locale} />;
-      break;
-    case "pos-anatomy-owner":
-      visual = <PosAnatomyOwner locale={locale} />;
-      break;
-    case "pos-anatomy-cashier":
-      visual = <PosAnatomyCashier locale={locale} />;
-      break;
-    case "pos-anatomy-orders":
-      visual = <PosAnatomyOrders locale={locale} />;
-      break;
-    case "pos-anatomy-menu":
-      visual = <PosAnatomyMenu locale={locale} />;
-      break;
-    case "pos-anatomy-shift-close":
-      visual = <PosAnatomyShiftClose locale={locale} />;
-      break;
-    case "pos-anatomy-rekap":
-      visual = <PosAnatomyRekap locale={locale} />;
-      break;
-    case "cashier-kitchen-state-machine":
-      visual = <CashierKitchenStateMachine locale={locale} />;
-      break;
-    case "role-picker-cards":
-      visual = <RolePickerCards locale={locale} />;
-      break;
-    case "interactive-role-matrix":
-      visual = <InteractiveRoleMatrix locale={locale} />;
-      break;
-    case "troubleshooting-decision-tree":
-      visual = <TroubleshootingDecisionTree locale={locale} />;
-      break;
-    case "onboarding-pipeline":
-      visual = <OnboardingPipeline locale={locale} />;
-      break;
-    case "infisical-folder-map":
-      visual = <InfisicalFolderMap locale={locale} />;
-      break;
-    case "admin-capabilities":
-      visual = <AdminCapabilities locale={locale} />;
-      break;
-    case "incident-decision-tree":
-      visual = <IncidentDecisionTree locale={locale} />;
-      break;
-    default: {
-      const exhaustive: never = visualId;
-      visual = (
-        <p role="note">
-          {locale === "id"
-            ? `Visual tidak dikenal: ${exhaustive}`
-            : `Unknown visual: ${exhaustive}`}
-        </p>
-      );
-      break;
-    }
-  }
+  const VisualComponent = VISUAL_COMPONENTS[visualId];
+  const visual = VisualComponent ? (
+    <VisualComponent locale={locale} />
+  ) : (
+    <p role="note">
+      {locale === "id"
+        ? `Visual tidak dikenal: ${visualId}`
+        : `Unknown visual: ${visualId}`}
+    </p>
+  );
 
   return (
     <figure className="docs-visual">

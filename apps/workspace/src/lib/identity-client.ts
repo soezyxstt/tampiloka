@@ -27,6 +27,7 @@ export interface WorkspaceEntry {
   services: Array<{
     id: string;
     organizationId: string;
+    outletId?: string | null;
     serviceType: string;
     label: string;
     baseUrl: string;
@@ -81,12 +82,22 @@ export interface LastWorkspacePreference {
 }
 
 const LAST_WORKSPACE_KEY = "tampiloka.lastWorkspace";
+const REQUEST_TIMEOUT_MS = 15_000;
+
+function createRequestSignal(signal?: AbortSignal): AbortSignal {
+  const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  return signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+}
 
 export function getIdentityBaseUrl(): string {
-  const configured = import.meta.env.VITE_IDENTITY_BASE_URL as
-    | string
-    | undefined;
-  return (configured && configured.trim()) || "http://127.0.0.1:8788";
+  const configured = (
+    import.meta.env.VITE_IDENTITY_BASE_URL as string | undefined
+  )?.trim();
+  if (configured) return configured;
+  if (import.meta.env.DEV) return "http://127.0.0.1:8788";
+  throw new Error(
+    "VITE_IDENTITY_BASE_URL is required in production builds.",
+  );
 }
 
 export function loadLastWorkspace(): LastWorkspacePreference | null {
@@ -117,6 +128,7 @@ export async function signInWithEmail(
       headers: { "content-type": "application/json" },
       credentials: "include",
       body: JSON.stringify({ email, password }),
+      signal: createRequestSignal(),
     },
   );
   if (!res.ok) {
@@ -139,6 +151,7 @@ export async function signUpWithEmail(
       headers: { "content-type": "application/json" },
       credentials: "include",
       body: JSON.stringify({ name, email, password }),
+      signal: createRequestSignal(),
     },
   );
   if (!res.ok) {
@@ -159,6 +172,7 @@ export async function signInWithGoogle(): Promise<void> {
       callbackURL: window.location.href,
       disableRedirect: true,
     }),
+    signal: createRequestSignal(),
   });
   const payload = await response.json().catch(() => null) as { url?: string } | null;
   const destination = payload?.url ? new URL(payload.url) : null;
@@ -169,15 +183,20 @@ export async function signInWithGoogle(): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
-  await fetch(`${getIdentityBaseUrl()}/api/auth/sign-out`, {
+  const res = await fetch(`${getIdentityBaseUrl()}/api/auth/sign-out`, {
     method: "POST",
     credentials: "include",
+    signal: createRequestSignal(),
   });
+  if (!res.ok) {
+    throw new Error(`Gagal keluar dari sesi (${res.status}). Coba lagi.`);
+  }
 }
 
 export async function fetchWorkspaceContext(params?: {
   returnTo?: string | null;
   lastWorkspace?: LastWorkspacePreference | null;
+  signal?: AbortSignal;
 }): Promise<WorkspaceContext | null> {
   const url = new URL("/v1/me/workspaces", getIdentityBaseUrl());
   if (params?.returnTo) url.searchParams.set("returnTo", params.returnTo);
@@ -197,6 +216,7 @@ export async function fetchWorkspaceContext(params?: {
   const res = await fetch(url.toString(), {
     method: "GET",
     credentials: "include",
+    signal: createRequestSignal(params?.signal),
   });
   if (res.status === 401) return null;
   if (!res.ok) throw new Error(`Gagal memuat workspace (${res.status})`);
@@ -212,6 +232,7 @@ export async function createOrganization(input: {
     headers: { "content-type": "application/json" },
     credentials: "include",
     body: JSON.stringify(input),
+    signal: createRequestSignal(),
   });
   if (!res.ok) {
     throw new Error("Gagal membuat bisnis baru. Pastikan slug unik.");
@@ -224,6 +245,7 @@ export async function acceptInvitation(token: string): Promise<void> {
     {
       method: "POST",
       credentials: "include",
+      signal: createRequestSignal(),
     },
   );
   if (!res.ok) {
